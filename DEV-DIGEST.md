@@ -2,10 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-28 (persona text check).
+Last updated: 2026-11-28 (installer with no HOME).
 
 ## On dev now
 
+- Fix: running the installer with no `HOME` set now gives one plain error line and exit 1, and `--help` still works. Before, it showed a shell error and exited 2. Normal installs are unchanged.
 - Fix: a custom question persona with bytes that are not valid text is now refused, instead of being saved into `profile.md`. Normal text, including accented and non-English text, is unchanged.
 - Docs and CI: the README said no eval results were published, but one full run is recorded. I fixed the sentence. A new CI check now fails if the scenario count differs between the README, the eval docs and the scenario files, or if the README denies recorded results.
 - Security: the MCP server's libraries had two high severity warnings from `npm audit`. I updated them. The server only talks over stdio, so the warnings probably did not apply, but a company scanner would have flagged them. All 13 tests pass. Question for you: should CI run `npm audit`? See Needs the owner 10.

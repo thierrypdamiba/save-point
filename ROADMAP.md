@@ -353,6 +353,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-persona.sh`. The new case fails on the old script (`FAIL invalid UTF-8 accepted`) and passes now. Without `iconv` the check is skipped, as in `check-due.sh`.
 - Size: small. Status: done (dev, see CHANGELOG).
 
+### 57. Installer must give a plain error when HOME is unset
+- What to change: `install.sh` used `${HOME:?...}` at the top, so with `HOME` unset it printed `install.sh: 11: HOME: HOME must be set` and exited 2, and `--help` failed too. Check after the options are read, print one plain line, exit 1. Found in the run 57 audit by running the installer with `env -u HOME`.
+- Who benefits: an IT admin who runs the installer from a service account or a minimal container, and anyone who runs `--help` first.
+- How to verify: `sh scripts/test-install.sh` runs 124 checks. 10 fail on the old installer (exit 2, shell noise, `--help` failing).
+- Size: small. Status: done (dev, see CHANGELOG).
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
