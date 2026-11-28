@@ -4,6 +4,9 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 
 ## Unreleased
 
+### Fixed
+- `check-persona.sh` now refuses a custom persona that holds bytes that are not valid UTF-8, when `iconv` is installed. Before, such bytes went into the stored value. Valid text is unchanged. New check in `scripts/test-persona.sh`.
+
 ### Docs
 - README no longer says no eval pass rates are published. It now points to the one recorded run in `eval/RESULTS.md` and says it is one run on one model. New CI step `scripts/test-check-eval-claims.sh` fails when the scenario count differs between the README, `eval/README.md` and `eval/scenarios`, or when the README denies results that `eval/RESULTS.md` records.
 
