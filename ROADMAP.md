@@ -369,7 +369,7 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What to change: `hash-source.sh` checks `[ -f ]` for each file but not `[ -r ]`. `hash-answer.sh` has both (item 40). By reading the code, a file that exists but cannot be read would stop the script with a raw shell error (`cannot open`) and a nonzero status that is not 1. Lines for earlier files would already be printed, and with `--snapshot` earlier files would already be copied. Add a `[ -r ]` check to the first loop so the script fails before any output or copy, with `error: cannot read: <path>` and exit 1. Output for readable files must not change.
 - Who benefits: an agent or person hashing the files an answer rests on in a document workspace. A half finished run could leave digests and snapshots for only some files, and the error text would read like a crash.
 - How to verify: a case in `scripts/test-hash-source.sh` with a mode 000 file in a temp directory: exit 1, empty stdout, no snapshot written, one stderr line. It must run as a non-root user, because root can read any file, so the case should skip with a printed note when `id -u` is 0. Not reproduced yet: this audit ran as root and could not drop privileges, so the defect is from reading the code, not from a failing run.
-- Size: small. Status: ready.
+- Size: small. Status: done (dev, see CHANGELOG). The check is in the first loop, so nothing is printed or copied before the error. The test runs as user 65534 through `setpriv` when run as root, and skips with a note if that is not possible. It failed on the old script (printed a digest for the readable file) and passes now.
 
 ## Needs the owner
 

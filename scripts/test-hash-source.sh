@@ -59,6 +59,26 @@ if o=$(sh "$H" --snapshot never a nope 2>/dev/null); then fail "missing file wit
 mkdir dir
 if sh "$H" dir >/dev/null 2>&1; then fail "directory exited 0"; fi
 ok
+# An unreadable file fails before any output or copy. Root can read anything,
+# so as root the case runs as user 65534 through setpriv, or is skipped.
+mkdir ur && chmod 755 ur && cp a ur/ok && printf 'secret\n' > ur/locked && chmod 000 ur/locked
+chmod 755 "$d"
+runas=""
+if [ "$(id -u)" != "0" ]; then runas="env"
+elif command -v setpriv >/dev/null 2>&1 && setpriv --reuid=65534 --regid=65534 --clear-groups true 2>/dev/null; then
+  runas="setpriv --reuid=65534 --regid=65534 --clear-groups"
+  chmod 777 ur
+fi
+if [ -n "$runas" ] && ! $runas sh -c 'cat ur/locked' >/dev/null 2>&1; then
+  if o=$($runas sh "$H" --snapshot ur/snap ur/ok ur/locked 2>ur.err); then fail "unreadable file exited 0"; fi
+  [ -z "$o" ] || fail "unreadable file printed stdout: $o"
+  [ ! -e ur/snap ] || fail "snapshot dir created for unreadable file"
+  [ "$(wc -l < ur.err | tr -d ' ')" = "1" ] || fail "unreadable file stderr lines"
+  case $(cat ur.err) in "error: cannot read: ur/locked") ;; *) fail "unreadable file message: $(cat ur.err)" ;; esac
+  ok
+else
+  echo "note: unreadable-file case skipped (cannot drop root privileges)"
+fi
 for args in "" "--snapshot" "--snapshot snap"; do
   # shellcheck disable=SC2086
   if o=$(sh "$H" $args 2>&1); then fail "usage case '$args' exited 0"; fi

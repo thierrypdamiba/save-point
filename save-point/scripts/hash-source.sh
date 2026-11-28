@@ -21,6 +21,7 @@ fi
 
 for f in "$@"; do
   [ -f "$f" ] || { echo "error: not a file: $f" >&2; exit 1; }
+  [ -r "$f" ] || { echo "error: cannot read: $f" >&2; exit 1; }
 done
 
 if [ -n "$snap" ]; then
