@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 54 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 56 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -346,6 +346,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: an engineer at a company who reads the README first and then finds a results table that says the opposite. The README is where trust is decided.
 - How to verify: `sh scripts/test-check-eval-claims.sh`. Five broken fixtures fail and the repository passes. Before the README fix the check failed on this repository.
 - Size: small. Status: done (dev, see CHANGELOG). The check only compares counts and one phrase. It cannot judge other claims.
+
+### 56. Custom persona must be valid UTF-8
+- What to change: `check-persona.sh` accepted bytes that are not UTF-8 in a custom description (for example `\377`) and printed them into the value stored in `profile.md`. It now refuses them with `invalid persona: a custom description is valid UTF-8 text` when `iconv` is present. Valid text, including accented and Japanese text, is unchanged. Found in the run 55 audit by feeding the script odd bytes.
+- Who benefits: a person who sets a custom persona from a non-UTF-8 terminal or editor. The persona is copied into the agent's context, so broken bytes there are noise on every session.
+- How to verify: `sh scripts/test-persona.sh`. The new case fails on the old script (`FAIL invalid UTF-8 accepted`) and passes now. Without `iconv` the check is skipped, as in `check-due.sh`.
+- Size: small. Status: done (dev, see CHANGELOG).
 
 ## Needs the owner
 

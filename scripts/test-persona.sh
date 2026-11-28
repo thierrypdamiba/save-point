@@ -25,4 +25,10 @@ for bad in '' 'boss' 'customer' 'custom' 'custom   ' 'custom a "quoted" role' 'c
   test -z "$out" || { echo "FAIL illegal persona printed a value: '$bad'"; exit 1; }
   sh $p "$bad" 2>&1 | grep -q '^invalid persona: ' || { echo "FAIL no reason given for: '$bad'"; exit 1; }
 done
+# Bytes that are not UTF-8 are refused when iconv is present. Valid UTF-8 still passes (checked above).
+if command -v iconv >/dev/null 2>&1; then
+  bad8=$(printf 'custom a\377\376b')
+  if out=$(sh $p "$bad8" 2>/dev/null); then echo "FAIL invalid UTF-8 accepted: $out"; exit 1; fi
+  sh $p "$bad8" 2>&1 | grep -q '^invalid persona: .*UTF-8' || { echo "FAIL no UTF-8 reason"; exit 1; }
+else echo "iconv missing: invalid UTF-8 check not run"; fi
 grep -q '^persona: default$' save-point/assets/profile.md || { echo "FAIL profile template default"; exit 1; }

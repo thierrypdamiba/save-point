@@ -32,6 +32,10 @@ case "$first" in
         echo "invalid persona: a custom description holds no control characters" >&2; exit 1
       fi
     fi
+    # Refuse bytes that are not valid UTF-8, so profile.md stays readable text. Skipped when iconv is missing.
+    if command -v iconv >/dev/null 2>&1 && ! printf '%s' "$text" | iconv -f UTF-8 -t UTF-8 >/dev/null 2>&1; then
+      echo "invalid persona: a custom description is valid UTF-8 text" >&2; exit 1
+    fi
     text=$(printf '%s' "$text" | sed -e 's/  */ /g' -e 's/^ //' -e 's/ $//')
     [ -n "$text" ] || { echo "invalid persona: the custom description is empty; say in one line who is asking" >&2; exit 1; }
     case "$text" in
