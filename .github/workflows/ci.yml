@@ -141,6 +141,8 @@ jobs:
         run: sh scripts/test-hash-source.sh
       - name: verify Markdown links
         run: sh scripts/test-check-links.sh
+      - name: verify eval claims match the harness
+        run: sh scripts/test-check-eval-claims.sh
       - name: verify script modes
         run: sh scripts/test-check-modes.sh
       - name: verify requirements section
