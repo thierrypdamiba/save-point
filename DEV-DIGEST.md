@@ -2,10 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-28 (MCP dependency update).
+Last updated: 2026-11-28 (README and eval results check).
 
 ## On dev now
 
+- Docs and CI: the README said no eval results were published, but one full run is recorded. I fixed the sentence. A new CI check now fails if the scenario count differs between the README, the eval docs and the scenario files, or if the README denies recorded results.
 - Security: the MCP server's libraries had two high severity warnings from `npm audit`. I updated them. The server only talks over stdio, so the warnings probably did not apply, but a company scanner would have flagged them. All 13 tests pass. Question for you: should CI run `npm audit`? See Needs the owner 10.
 - Docs: the quickstart now says what Save Point needs (which shell tools, python3 only for the hook install, Node 20 for the MCP server) and which systems are tested. Linux is tested. macOS is untested. Windows is not supported. A CI check keeps the list true. No script changed.
 - Fix: the stats script, run with no argument, now prints one usage line and exits 1 like the other scripts. Before, it printed a shell error and exited 2. Correct calls are unchanged.

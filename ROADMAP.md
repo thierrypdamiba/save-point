@@ -340,6 +340,13 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Verify: `npm audit` reports 0 vulnerabilities, `npm run check` passes, and all 13 tests pass. Node 20 is checked by the `mcp-node20` CI job.
 - Size: small. Status: done (dev, see CHANGELOG). Not done: a CI step that runs `npm audit`. It needs the network and would fail unrelated pull requests when a new advisory appears, so it is a call for the owner (Needs the owner 10).
 
+### 55. README must not contradict the eval results or miscount scenarios
+
+- What to change: the README said "No pass rates are published yet" while `eval/RESULTS.md` held a recorded 15 of 15 run. Fix the sentence and add a CI check that the scenario count agrees across the README, `eval/README.md` and `eval/scenarios`, and that the README does not deny published results.
+- Who benefits: an engineer at a company who reads the README first and then finds a results table that says the opposite. The README is where trust is decided.
+- How to verify: `sh scripts/test-check-eval-claims.sh`. Five broken fixtures fail and the repository passes. Before the README fix the check failed on this repository.
+- Size: small. Status: done (dev, see CHANGELOG). The check only compares counts and one phrase. It cannot judge other claims.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
