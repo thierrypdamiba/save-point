@@ -67,3 +67,12 @@ for args in "$x $x" "--doc $x $x"; do
   test "$(wc -l < "$x.err" | tr -d ' ')" = 1 || { echo "FAIL extra args '$args' stderr not one line"; exit 1; }
   grep -q '^usage: derive-repo-id.sh' "$x.err" || { echo "FAIL extra args '$args' message"; exit 1; }
 done
+
+# An empty repo-dir argument is refused, not read as the current directory.
+rc=0; out=$(sh "$script" "" 2>"$x.err") || rc=$?
+test "$rc" = 1 || { echo "FAIL empty arg exit $rc"; exit 1; }
+test -z "$out" || { echo "FAIL empty arg stdout"; exit 1; }
+test "$(wc -l < "$x.err" | tr -d ' ')" = 1 || { echo "FAIL empty arg stderr not one line"; exit 1; }
+grep -q '^usage: derive-repo-id.sh' "$x.err" || { echo "FAIL empty arg message"; exit 1; }
+# No argument still means the current directory.
+sh "$script" >/dev/null || { echo "FAIL no-arg form broke"; exit 1; }

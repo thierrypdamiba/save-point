@@ -359,6 +359,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-install.sh` runs 124 checks. 10 fail on the old installer (exit 2, shell noise, `--help` failing).
 - Size: small. Status: done (dev, see CHANGELOG).
 
+### 58. derive-repo-id.sh must refuse an empty directory argument
+- What to change: `derive-repo-id.sh ""` read the empty string as the current directory and printed that repository's ID. A caller with an unset variable would file state under the wrong repository. It now prints one usage line and exits 1. No argument still means the current directory. Found in the run 58 audit by probing scripts with empty arguments.
+- Who benefits: anyone whose agent or wrapper script builds the call from a variable, and so a client whose repositories must stay separate.
+- How to verify: `sh scripts/test-repo-id.sh`. The new group fails on the old script (exit 0, an ID on stdout).
+- Size: small. Status: done (dev, see CHANGELOG).
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

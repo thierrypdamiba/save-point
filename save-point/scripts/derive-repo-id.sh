@@ -24,6 +24,9 @@ if [ "${1:-}" = "--doc" ]; then
   url=""
 else
   [ $# -le 1 ] || { echo "usage: derive-repo-id.sh [repo-dir] | --doc <file-or-folder>" >&2; exit 1; }
+  # An empty argument (a caller's unset variable) must not fall back to the current directory:
+  # that would file state under the wrong repository.
+  [ "${1-x}" != "" ] || { echo "usage: derive-repo-id.sh [repo-dir] | --doc <file-or-folder> (the repo-dir argument is empty)" >&2; exit 1; }
   root=$(cd "${1:-.}" 2>/dev/null && git rev-parse --show-toplevel 2>/dev/null) || {
     echo "derive-repo-id.sh: not a git repository: ${1:-.} (for a folder of documents, use --doc <file-or-folder>)" >&2; exit 1
   }
