@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 56 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 59 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -364,6 +364,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: anyone whose agent or wrapper script builds the call from a variable, and so a client whose repositories must stay separate.
 - How to verify: `sh scripts/test-repo-id.sh`. The new group fails on the old script (exit 0, an ID on stdout).
 - Size: small. Status: done (dev, see CHANGELOG).
+
+### 59. hash-source.sh must check that each file is readable
+- What to change: `hash-source.sh` checks `[ -f ]` for each file but not `[ -r ]`. `hash-answer.sh` has both (item 40). By reading the code, a file that exists but cannot be read would stop the script with a raw shell error (`cannot open`) and a nonzero status that is not 1. Lines for earlier files would already be printed, and with `--snapshot` earlier files would already be copied. Add a `[ -r ]` check to the first loop so the script fails before any output or copy, with `error: cannot read: <path>` and exit 1. Output for readable files must not change.
+- Who benefits: an agent or person hashing the files an answer rests on in a document workspace. A half finished run could leave digests and snapshots for only some files, and the error text would read like a crash.
+- How to verify: a case in `scripts/test-hash-source.sh` with a mode 000 file in a temp directory: exit 1, empty stdout, no snapshot written, one stderr line. It must run as a non-root user, because root can read any file, so the case should skip with a printed note when `id -u` is 0. Not reproduced yet: this audit ran as root and could not drop privileges, so the defect is from reading the code, not from a failing run.
+- Size: small. Status: ready.
 
 ## Needs the owner
 
