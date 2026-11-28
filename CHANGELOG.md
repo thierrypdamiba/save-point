@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Fixed
+- `install.sh` with `HOME` unset now prints `error: HOME is not set; ...` and exits 1. Before, it printed a shell error with a file and line number and exited 2, and `--help` failed too. The check now runs after the options are read, so `--help` works. Nothing is written. 10 new checks in `scripts/test-install.sh`.
 - `check-persona.sh` now refuses a custom persona that holds bytes that are not valid UTF-8, when `iconv` is installed. Before, such bytes went into the stored value. Valid text is unchanged. New check in `scripts/test-persona.sh`.
 
 ### Docs

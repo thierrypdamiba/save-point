@@ -219,5 +219,18 @@ inst claude >/dev/null 2>&1
 check "reinstall after a failed copy works" test -f "$HOME/.claude/skills/save-point/SKILL.md" -a ! -e "$HOME/.claude/skills/save-point/MARKER"
 check "reinstall leaves no stage folder" nostage "$HOME/.claude/skills"
 
+# HOME unset: one plain line, exit 1, nothing written. --help still works.
+newhome; keep=$HOME
+for args in "claude" "--dry-run claude" "--uninstall claude"; do
+  # shellcheck disable=SC2086
+  out=$(env -u HOME sh "$root/install.sh" $args 2>&1 >/dev/null); r=$?
+  ok "$([ "$r" = 1 ] && echo 0 || echo 1)" "'$args' with HOME unset exits 1 (got $r)"
+  check "'$args' with HOME unset names HOME" sh -c "printf '%s' \"\$1\" | grep -q 'HOME is not set'" _ "$out"
+  check "'$args' with HOME unset prints one line" test "$(printf '%s\n' "$out" | wc -l | tr -d ' ')" = 1
+  check "'$args' with HOME unset has no shell noise" sh -c "! printf '%s' \"\$1\" | grep -q 'install.sh:'" _ "$out"
+done
+env -u HOME sh "$root/install.sh" --help >/dev/null 2>&1; ok $? "--help works with HOME unset"
+check "HOME unset wrote nothing" test -z "$(ls -A "$keep")"
+
 echo "install tests: $run run, $pass passed, $fail failed"
 [ "$fail" = 0 ]

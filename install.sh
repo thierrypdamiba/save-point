@@ -8,7 +8,6 @@
 #   or:  curl -fsSL https://raw.githubusercontent.com/thierrypdamiba/save-point/main/install.sh | sh
 # When piped (no repo checkout alongside), it clones the repo to a temp dir first.
 set -eu
-: "${HOME:?HOME must be set}"
 
 mode=install
 ref=""
@@ -41,6 +40,7 @@ U
 done
 [ -z "$ref" ] || [ "$mode" = install ] || { echo "error: --ref does not apply to --uninstall" >&2; exit 1; }
 [ "$dry" = 0 ] || [ "$mode" = install ] || { echo "error: --dry-run does not apply to --uninstall" >&2; exit 1; }
+[ -n "${HOME:-}" ] || { echo "error: HOME is not set; the installer needs it to find your host folders" >&2; exit 1; }
 target=${1:-all}
 # Options go before the host. An option after it would otherwise be ignored, and
 # `install.sh claude --dry-run` would write a real install.
