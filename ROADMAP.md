@@ -461,6 +461,17 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Decision (run 2026-11-29): drop it. `settings` only prints the profile and writes nothing, so the only honest assert is "the profile file is unchanged". The profile can only change if the model writes to it, and the six other control scenarios already assert that the profile is untouched except for the one field each command sets. A scenario for `settings` would cost a model run each time and add almost no evidence. If a later change makes `settings` write state, add a scenario then.
 - Size: small. Status: done (dev, see CHANGELOG). Docs only, no code changed.
 
+### 75. Audit note: second pass that found no defect (no change)
+- What was tried on 2026-11-29 (run after item 74): a new-user install of Claude Code into a clean `HOME` with an existing `settings.json` (hook added once, a rerun said `already registered`, uninstall removed only its own entry and left the other hook intact); install over a symlinked `settings.json` (the link was kept); a `settings.json` of `{}` with mode 600 (mode kept); uninstall from a file the installer created (leaves `{}`); `--dry-run`; a read of `check-due.sh`, `reschedule.sh`, `stats.sh`, `derive-repo-id.sh`, `hash-answer.sh` and `mcp-server/src/skill-catalog.ts` for unguarded input. `npm ci`, `npm run check`, `npm test` gave 14 of 14. Nothing to fix. Listed so the next audit does not repeat them.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
+### 76. Installer should accept more than one host in one command
+- What to change: `./install.sh codex goose` stops with `unexpected argument: goose`. That refusal was added on purpose (item 28) so a flag after the host is not silently ignored. Let the installer take one or more host names (`claude`, `codex`, `goose`) after the options, and keep refusing anything that is not a host name. With no host it still installs for every host it finds. Applies to install, `--uninstall` and `--dry-run`. Do not change the single-host output.
+- Who benefits: an admin who rolls Save Point out to a team that uses two of the three hosts, and wants one command and one exit status instead of a loop.
+- Verify: new cases in `scripts/test-install.sh`. `claude codex` installs both and exits 0. `claude bogus` writes nothing and exits 1. `claude --dry-run` is still refused. `--uninstall codex goose` removes both. Single-host cases give the same output as before.
+- Size: small. Status: ready. Low value: a shell loop does the same today. Take it only if no better item exists.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
