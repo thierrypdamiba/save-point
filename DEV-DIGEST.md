@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (item 72, snooze scenario).
+Last updated: 2026-11-29 (item 74, settings decision).
 
 ## On dev now
+
+- Docs only: decided not to add an eval scenario for `/save-point settings`, since it only prints and writes nothing. Roadmap items 72 and 74 are closed. No ready items are left, so the next run does a fresh audit. Nothing you run changed.
 
 - Tests only: a new eval scenario checks that choosing "Later" on a due question sets a snooze about four hours out, records no failure, and changes nothing else. It passed once, 1 of 1, and is in the results table. Only `settings` has no scenario left, and it may not need one (roadmap item 74). Nothing you run changed.
 

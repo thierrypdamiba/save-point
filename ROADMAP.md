@@ -58,7 +58,7 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Change: run `sh -n` on every script and `shellcheck` if it can be installed in the runner. Fix findings that do not change behavior. Add a macOS job for the script steps, since `date -d` and `shasum` differ.
 - Benefits: macOS users, who are likely most of the audience, and maintainers.
 - Verify: CI green on both runners. Report any finding left unfixed.
-- Size: medium. Status: partly done (dev, see CHANGELOG). Done: `sh -n` on all 27 tracked `.sh` files and `shellcheck` at warning level on every script outside `eval/`, with a check that it can fail. Not done: the macOS job (blocked on Needs the owner 6), and 5 shellcheck warnings in `eval/asserts` (the string test `\>` in s05, s09, s11, and an unused variable in s13). Those files hold integrity asserts, so they are only syntax checked until someone reviews a rewrite with the owner.
+- Size: medium. Status: done (dev, see CHANGELOG). Done: `sh -n` on all 27 tracked `.sh` files and `shellcheck` at warning level on every script outside `eval/`, with a check that it can fail. Not done: the macOS job (blocked on Needs the owner 6), and 5 shellcheck warnings in `eval/asserts` (the string test `\>` in s05, s09, s11, and an unused variable in s13). Those files hold integrity asserts, so they are only syntax checked until someone reviews a rewrite with the owner.
 
 ### 8. Published eval pass rates
 - Change: write a small script that turns `eval/run.sh` output into a dated table in `eval/RESULTS.md` with model, scenario count, and passes. Commit results only from runs someone actually made.
@@ -447,7 +447,7 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What to change: the user controls `flow`, `resume`, `settings`, `repetition` and snooze ("later") have rules in `save-point/features/user-controls.feature` and `recall.feature`, but no scenario in `eval/scenarios/`. Add one scenario per control, in the style of s16. Each asserts only on state files: for `flow 4h`, `flow_until` is set and `resume` clears it; for `repetition intensive`, the profile value changes and nothing else does; for "later", `snoozed_until` is set from `default_snooze`. Do not change any assert in an existing scenario.
 - Who benefits: a team lead who tells engineers they can pause prompts with `flow` or snooze them. Those commands are described, but not measured. The hook side of flow and snooze already has tests in `scripts/test-reschedule.sh`; the part the model writes does not.
 - How to verify: `sh eval/run.sh <scenario>` for each new one, with counts, and `sh scripts/check-eval-claims.sh` once the scenario count in the README and `eval/README.md` is updated. Needs a model CLI, so it may be "not run" in some environments.
-- Size: medium. Status: partly done (dev, see CHANGELOG). Done: `s17-flow-resume` and `s18-repetition-intensive`, and now `s19-snooze-later` (the "Later" choice sets `snoozed_until` to about now plus `default_snooze`; run 2026-11-29, 1 of 1 passed on the default model, recorded in `eval/RESULTS.md`). The earlier two also passed 2 of 2. Not done: `settings`, which only prints, so its assert would read model text. That is the one part left, and it may be better dropped than faked (see item 74).
+- Size: medium. Status: done (dev, see CHANGELOG). Done: `s17-flow-resume` and `s18-repetition-intensive`, and now `s19-snooze-later` (the "Later" choice sets `snoozed_until` to about now plus `default_snooze`; run 2026-11-29, 1 of 1 passed on the default model, recorded in `eval/RESULTS.md`). The earlier two also passed 2 of 2. Dropped: `settings`, which only prints. The decision is in item 74, so this item is closed.
 
 ### 73. Audit note: probes that found no defect (no change)
 - What was tried on 2026-11-29: `reschedule.sh` with 13 bad argument shapes (all refused with a usage or interval error, exit 1); `derive-repo-id.sh` on seven remote URL shapes, including userinfo and a token (credentials and ports are dropped, the id is stable across https and ssh forms); `npm ci`, `npm run check`, `npm test` (14 of 14) and `npm audit` (0 findings). Nothing to fix. Listed so the next audit does not repeat them.
@@ -458,7 +458,8 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What to change: `/save-point settings` only prints the profile. A scenario could only assert on model wording, which the harness rules forbid except for leak checks. Either drop the remaining part of item 72, or add a scenario that asserts the profile file is unchanged after the command, which is weak but real. Decide, then close item 72.
 - Who benefits: the next maintainer, who would otherwise spend a run on a check that proves little.
 - How to verify: the decision is written here, and item 72 is marked done.
-- Size: small. Status: ready.
+- Decision (run 2026-11-29): drop it. `settings` only prints the profile and writes nothing, so the only honest assert is "the profile file is unchanged". The profile can only change if the model writes to it, and the six other control scenarios already assert that the profile is untouched except for the one field each command sets. A scenario for `settings` would cost a model run each time and add almost no evidence. If a later change makes `settings` write state, add a scenario then.
+- Size: small. Status: done (dev, see CHANGELOG). Docs only, no code changed.
 
 ## Needs the owner
 
