@@ -127,6 +127,20 @@ printf -- '---\nlast_prompt_at: 2999-01-01T00:00:00Z\n---\n' > "$S/scheduler.md"
 chk "last_prompt_at in the future" nudge
 printf -- '---\nlast_prompt_at: %s\n---\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$S/scheduler.md"
 chk "last_prompt_at just now" quiet
+# Timestamps must be the ISO form the skill writes. Words and loose numbers must read as unset.
+rm -f "$S/profile.md"
+for w in tomorrow yesterday 5 2026-11-30 'next friday'; do
+  printf -- '---\nrepository_name: a\nnext_due_at: 2020-01-01T00:00:00Z\n---\n' > "$S/repositories/x/recall.md"
+  printf -- '---\nflow_until: %s\n---\n' "$w" > "$S/scheduler.md"
+  chk "flow_until: $w is not a time" nudge
+  printf -- '---\nlast_prompt_at: %s\n---\n' "$w" > "$S/scheduler.md"
+  chk "last_prompt_at: $w is not a time" nudge
+  printf -- '---\nrepository_name: a\nnext_due_at: %s\n---\n' "$w" > "$S/repositories/x/recall.md"
+  rm -f "$S/scheduler.md"
+  rm -rf "$S/repositories/$id"
+  chk "next_due_at: $w is not a time" quiet
+done
+printf -- '---\nrepository_name: a\nnext_due_at: 2020-01-01T00:00:00Z\n---\n' > "$S/repositories/x/recall.md"
 # Hand-edited profile values: YAML quotes and a trailing comment must read the same as the bare value.
 rm -f "$S/scheduler.md"
 for v in 'interruption_style: "manual_only"' "interruption_style: 'manual_only'" 'interruption_style: manual_only # off' \

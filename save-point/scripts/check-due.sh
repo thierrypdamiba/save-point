@@ -48,7 +48,12 @@ utf8_clean() {
 }
 
 iso_to_epoch() {
-  [ -n "$1" ] || { echo 0; return; }
+  # Only the form the skill writes (YYYY-MM-DDTHH:MM:SSZ). GNU date also reads words such as
+  # `tomorrow` and loose numbers, and the result would differ between date flavours.
+  case "$1" in
+    [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z) ;;
+    *) echo 0; return ;;
+  esac
   date -u -j -f %Y-%m-%dT%H:%M:%SZ "$1" +%s 2>/dev/null || date -u -d "$1" +%s 2>/dev/null || echo 0
 }
 
