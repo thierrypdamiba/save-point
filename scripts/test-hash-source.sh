@@ -79,6 +79,12 @@ if [ -n "$runas" ] && ! $runas sh -c 'cat ur/locked' >/dev/null 2>&1; then
 else
   echo "note: unreadable-file case skipped (cannot drop root privileges)"
 fi
+# An existing snapshot folder keeps its mode (only a folder this run creates is set to 0700).
+mkdir keep && chmod 755 keep
+sh "$H" --snapshot keep a >/dev/null
+[ "$(stat -c %a keep 2>/dev/null || stat -f %Lp keep)" = "755" ] || fail "existing snapshot dir mode changed"
+[ -f "keep/$(sh "$H" a | cut -d' ' -f1)" ] || fail "snapshot not written into existing dir"
+ok
 for args in "" "--snapshot" "--snapshot snap"; do
   # shellcheck disable=SC2086
   if o=$(sh "$H" $args 2>&1); then fail "usage case '$args' exited 0"; fi

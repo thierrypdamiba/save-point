@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Fixed
+- `hash-source.sh --snapshot <dir>` now sets mode 0700 only on a folder it creates. Before, it also changed the mode of a folder that already existed, so `--snapshot .` made the current folder private to its owner. A new snapshot folder is still 0700 and copies are still 0600. New check in `scripts/test-hash-source.sh` (12 check groups).
 - The recall hook now reads `flow_until`, `last_prompt_at` and `next_due_at` only in the form the skill writes, `YYYY-MM-DDTHH:MM:SSZ`. Before, GNU `date` also read words and loose numbers, so `flow_until: tomorrow` silenced the hook and `next_due_at: yesterday` made a repository due. Any other value now reads as unset. Valid timestamps give the same output. 15 new checks in `scripts/test-reschedule.sh`.
 - `hash-source.sh` now checks that each file is readable before it prints or copies anything. A file that cannot be read gives `error: cannot read: <path>` and exit 1. Before, earlier files were already hashed or copied to the snapshot, and the error was a raw shell message. Readable files give the same output. New check in `scripts/test-hash-source.sh`.
 - `derive-repo-id.sh ""` now prints one usage line and exits 1. Before, an empty directory argument was read as the current directory, so a caller with an unset variable got the wrong repository ID. No argument still means the current directory. New checks in `scripts/test-repo-id.sh`.
