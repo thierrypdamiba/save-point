@@ -1,0 +1,25 @@
+── s19-snooze-later (model: default)
+  turn 1: **Save Point** — repository `api` (`github.com/octo/api`, ID `540b016418280e51939c`)  This is your
+  turn 2: Setup skipped. Defaults are saved, and `/save-point setup` is there whenever you want it.  **World m
+  turn 3: Recorded verbatim and closed.  **q001: solid** (unaided)  Your answer covered every area the questio
+  turn 4: Done for today. You're staying on the adaptive schedule, and everything is saved.  - **Closed this s
+  turn 5: One recall item was due for **api** (`q001`, Chapter 1: The life of a job), and I marked it **Later*
+  turn 6: **Save point — api**  - **Closed this session:** nothing; `q001` was snoozed, not answered. - **Ch
+  PASS: one item has snoozed_until set
+  PASS: snoozed_until is a UTC instant (2026-11-29T23:52:31Z)
+  PASS: snoozed_until is about 4 hours ahead (14396s)
+  PASS: no failed attempt recorded
+  PASS: stage still 0
+  PASS: item not pending evaluation
+  PASS: session 1 answer recorded
+  PASS: default_snooze untouched (4h)
+  PASS: interruption_style untouched (natural_boundaries)
+  PASS: daily_limit untouched (3)
+  PASS: minimum_gap untouched (90m)
+  PASS: questions_per_interruption untouched (1)
+  PASS: recall_intervals untouched (1,7,30,90)
+  PASS: repetition_mode untouched (adaptive)
+  PASS: repository untouched
+── s19-snooze-later: PASS
+
+model=default  passed=1/1

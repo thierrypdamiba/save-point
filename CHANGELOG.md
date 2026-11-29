@@ -18,6 +18,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 - `CONTRIBUTING.md` now says to read `AGENTS.md`, branch from `dev` and open pull requests against `dev`, and it lists every test script. A new CI check, `scripts/check-contributing.sh`, fails if the file loses the `AGENTS.md` or `dev` text or omits any `scripts/test-*.sh`. 7 checks in `scripts/test-check-contributing.sh`. Nothing you run changed.
 
 ### Tests
+- New eval scenario `s19-snooze-later`: after a day passes, choosing "Later" on a due question sets `snoozed_until` to about four hours ahead, records no failed attempt, leaves the stage at 0, and leaves the profile and repository untouched. One run passed, 1 of 1, on the default model, and is recorded in `eval/RESULTS.md`. No default behavior changed.
 - Two new eval scenarios. `s17-flow-resume`: `flow 4h` records `flow_until` about four hours ahead and `resume` clears it, with the scheduler count, the profile and the repository untouched. `s18-repetition-intensive`: `repetition intensive` stores `intensive_30d` and `repetition adaptive` restores `adaptive`, with every other profile setting untouched. Both passed once, 2 of 2, on the default model, and are recorded in `eval/RESULTS.md`. No default behavior changed. `settings` and snooze still have no scenario.
 - New eval scenario `s16-interruptions-off`: `interruptions off` stores `manual_only` and `interruptions on` restores `natural_boundaries`, and nothing else in the profile changes. One run passed, 1 of 1, on the default model. No default behavior changed.
 

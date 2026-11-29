@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (item 72, flow and repetition scenarios).
+Last updated: 2026-11-29 (item 72, snooze scenario).
 
 ## On dev now
+
+- Tests only: a new eval scenario checks that choosing "Later" on a due question sets a snooze about four hours out, records no failure, and changes nothing else. It passed once, 1 of 1, and is in the results table. Only `settings` has no scenario left, and it may not need one (roadmap item 74). Nothing you run changed.
 
 - Tests only: two new eval scenarios check that `flow 4h` and `resume` set and clear the pause, and that `repetition intensive` and `adaptive` switch the mode and change nothing else. Both passed once, 2 of 2, and are in the results table. `settings` and snooze still have no scenario. Nothing you run changed.
 

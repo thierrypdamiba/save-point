@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 73 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 74 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -447,12 +447,18 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What to change: the user controls `flow`, `resume`, `settings`, `repetition` and snooze ("later") have rules in `save-point/features/user-controls.feature` and `recall.feature`, but no scenario in `eval/scenarios/`. Add one scenario per control, in the style of s16. Each asserts only on state files: for `flow 4h`, `flow_until` is set and `resume` clears it; for `repetition intensive`, the profile value changes and nothing else does; for "later", `snoozed_until` is set from `default_snooze`. Do not change any assert in an existing scenario.
 - Who benefits: a team lead who tells engineers they can pause prompts with `flow` or snooze them. Those commands are described, but not measured. The hook side of flow and snooze already has tests in `scripts/test-reschedule.sh`; the part the model writes does not.
 - How to verify: `sh eval/run.sh <scenario>` for each new one, with counts, and `sh scripts/check-eval-claims.sh` once the scenario count in the README and `eval/README.md` is updated. Needs a model CLI, so it may be "not run" in some environments.
-- Size: medium. Status: partly done (dev, see CHANGELOG). Done: `s17-flow-resume` and `s18-repetition-intensive`, run 2026-11-29, 2 of 2 passed on the default model, recorded in `eval/RESULTS.md`. Not done: `settings` and snooze ("later"). Snooze needs an open question first and a scripted deferral, so it is a larger scenario. `settings` only prints, so its assert would read model text. Both stay ready as the remaining part of this item.
+- Size: medium. Status: partly done (dev, see CHANGELOG). Done: `s17-flow-resume` and `s18-repetition-intensive`, and now `s19-snooze-later` (the "Later" choice sets `snoozed_until` to about now plus `default_snooze`; run 2026-11-29, 1 of 1 passed on the default model, recorded in `eval/RESULTS.md`). The earlier two also passed 2 of 2. Not done: `settings`, which only prints, so its assert would read model text. That is the one part left, and it may be better dropped than faked (see item 74).
 
 ### 73. Audit note: probes that found no defect (no change)
 - What was tried on 2026-11-29: `reschedule.sh` with 13 bad argument shapes (all refused with a usage or interval error, exit 1); `derive-repo-id.sh` on seven remote URL shapes, including userinfo and a token (credentials and ports are dropped, the id is stable across https and ssh forms); `npm ci`, `npm run check`, `npm test` (14 of 14) and `npm audit` (0 findings). Nothing to fix. Listed so the next audit does not repeat them.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 74. Decide whether `settings` needs an eval scenario
+- What to change: `/save-point settings` only prints the profile. A scenario could only assert on model wording, which the harness rules forbid except for leak checks. Either drop the remaining part of item 72, or add a scenario that asserts the profile file is unchanged after the command, which is weak but real. Decide, then close item 72.
+- Who benefits: the next maintainer, who would otherwise spend a run on a check that proves little.
+- How to verify: the decision is written here, and item 72 is marked done.
+- Size: small. Status: ready.
 
 ## Needs the owner
 
