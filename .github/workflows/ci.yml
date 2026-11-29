@@ -145,6 +145,8 @@ jobs:
         run: sh scripts/test-check-eval-claims.sh
       - name: verify script modes
         run: sh scripts/test-check-modes.sh
+      - name: verify plugin install files
+        run: sh scripts/test-check-plugin.sh
       - name: verify requirements section
         run: |
           sh scripts/check-requirements.sh

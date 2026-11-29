@@ -393,7 +393,7 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What to change: add `scripts/check-plugin.sh` and a test. It checks that `.claude-plugin/plugin.json`, `marketplace.json` and `hooks/hooks.json` are valid JSON, that each `skills` path in `marketplace.json` holds a `SKILL.md`, that the script named in `hooks/hooks.json` exists under `save-point/scripts/` and is executable, and that the marketplace and plugin names match. The test breaks each of these in a temp copy and expects a failure. Found in the run 63 audit: CI checks the plugin version number and the hook quoting in `install.sh`, but nothing reads these three files as a whole. A comma error or a renamed script would pass CI and break `/plugin install`.
 - Who benefits: anyone who installs through the plugin marketplace, and the owner at promotion time.
 - How to verify: `sh scripts/test-check-plugin.sh` passes on the repo and fails on each broken copy. The new CI step runs both scripts.
-- Size: small. Status: ready.
+- Size: small. Status: done (dev, see CHANGELOG). 11 checks in `scripts/test-check-plugin.sh`. The check needs python3, which is present on CI runners; it is not a runtime need.
 
 ## Needs the owner
 

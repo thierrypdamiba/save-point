@@ -2,10 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (plugin manifest audit).
+Last updated: 2026-11-29 (plugin install check).
 
 ## On dev now
 
+- CI only: a new check reads the plugin install files together. A comma error, a renamed hook script or a lost executable bit would have broken `/plugin install` and passed CI. It now fails CI. Nothing you run changed.
 - Docs only: a fresh audit found that CI never checks the plugin install files (manifests and the hook script path). A typo there would break `/plugin install` and pass CI. Added to the roadmap as item 63, ready. Nothing you run changed.
 - Fix: `hash-source.sh --snapshot <dir>` used to change the mode of a folder that already existed. `--snapshot .` made the current folder owner-only. It now sets owner-only mode just on a folder it creates. Snapshots in new folders are unchanged.
 - Fix: the recall hook now reads only proper timestamps (`2026-11-30T09:00:00Z`) in `scheduler.md` and `recall.md`. Before, a hand-typed word like `tomorrow` could silence the hook or make a repository due, and macOS would have read it differently. Real files written by the skill are unchanged.
