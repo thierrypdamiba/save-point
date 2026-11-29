@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 67 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 68 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -418,6 +418,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: a team lead who tells engineers they can silence prompts with one command. The command is now measured, not only described.
 - Verify: `sh eval/run.sh s16-interruptions-off` and `sh scripts/check-eval-claims.sh`.
 - Size: small. Status: done (dev). One run, 1 of 1 passed on the default model. Not yet recorded in `eval/RESULTS.md`, and not run on other models. Other controls with no scenario: `snooze`, `settings`, `repetition`.
+
+### 68. CONTRIBUTING.md points contributors the wrong way
+- What to change: `CONTRIBUTING.md` never says to branch from `dev` and open the pull request against `dev`, and it never names `AGENTS.md`. A new contributor who follows it opens a pull request against the default branch. The Checks section also names 4 of the 14 `scripts/test-*.sh` files. Rewrite the section so it names `AGENTS.md`, the `dev` branch rule, and every test script. Add `scripts/check-contributing.sh` (with a test) that fails CI when `CONTRIBUTING.md` lacks `AGENTS.md` or `dev`, or omits any `scripts/test-*.sh` file. Found in the run 68 audit by reading the repository as an outside contributor would.
+- Who benefits: an engineer at a company who wants to send a fix, and the owner, who would otherwise get pull requests aimed at `main` that break the two-track rule.
+- How to verify: `sh scripts/test-check-contributing.sh` fails on today's `CONTRIBUTING.md` (14 scripts exist, the file names a few) and passes after the rewrite. The CI run shows the new step.
+- Size: small. Status: ready.
 
 ## Needs the owner
 
