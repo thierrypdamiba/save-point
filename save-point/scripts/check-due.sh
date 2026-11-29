@@ -36,7 +36,10 @@ frontmatter() {
 # one pair of surrounding quotes and a trailing " # comment" are dropped. Without this,
 # `interruption_style: "manual_only"` or `daily_limit: 0 # none` would be ignored and the hook would still nudge.
 setting() {
-  frontmatter "$1" "$2" | sed -e 's/[ \t][ \t]*#.*$//' -e 's/[ \t]*$//' \
+  # The tab is a real byte: BSD sed (macOS) reads \t inside [...] as a backslash or the letter t,
+  # which would cut the last letter t from a value such as a repository name.
+  tab=$(printf '\t')
+  frontmatter "$1" "$2" | sed -e "s/[ $tab][ $tab]*#.*\$//" -e "s/[ $tab]*\$//" \
     -e 's/^"\(.*\)"$/\1/' -e "s/^'\(.*\)'\$/\1/"
 }
 
