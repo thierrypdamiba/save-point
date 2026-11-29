@@ -190,7 +190,7 @@ for flag in --help -h; do
 done
 
 # 17. extra arguments after the host are refused, not ignored (a trailing --dry-run must not install)
-for args in "claude --dry-run" "claude --uninstall" "claude codex" "all --ref v0.9.0"; do
+for args in "claude --dry-run" "claude --uninstall" "all --ref v0.9.0"; do
   newhome; mkdir "$HOME/.claude"
   # shellcheck disable=SC2086
   nocheck "'$args' exits nonzero" inst $args
@@ -265,6 +265,31 @@ newhome; mkdir "$HOME/.codex"
 check "--require-hook with codex only exits 0" inst --require-hook codex
 nocheck "--require-hook is refused with --uninstall" inst --uninstall --require-hook claude
 check "--help names --require-hook" sh -c "sh '$root/install.sh' --help | grep -q -e --require-hook"
+
+# Several hosts in one command.
+newhome; mkdir "$HOME/.claude" "$HOME/.codex" "$HOME/.agents"
+check "claude codex installs both and exits 0" inst claude codex
+check "multi: claude skill present" test -f "$HOME/.claude/skills/save-point/SKILL.md"
+check "multi: codex skill present" test -f "$HOME/.codex/skills/save-point/SKILL.md"
+check "multi: goose skill not installed" test ! -d "$HOME/.agents/skills/save-point"
+check "multi: hook registered once" test "$(hookcount "$HOME/.claude/settings.json")" = 1
+check "--uninstall codex goose exits 0" inst --uninstall codex goose
+check "multi uninstall removed codex" test ! -d "$HOME/.codex/skills/save-point"
+check "multi uninstall kept claude" test -f "$HOME/.claude/skills/save-point/SKILL.md"
+newhome
+nocheck "claude bogus exits nonzero" inst claude bogus
+check "claude bogus writes nothing" test -z "$(ls -A "$HOME")"
+nocheck "claude --dry-run still refused" inst claude --dry-run
+nocheck "codex claude --bogus refused" inst codex claude --bogus
+check "refused multi writes nothing" test -z "$(ls -A "$HOME")"
+newhome; mkdir "$HOME/.claude" "$HOME/.codex"
+before=$(ls -A "$HOME/.claude" "$HOME/.codex")
+out=$(inst --dry-run claude codex 2>&1); r=$?
+check "--dry-run claude codex exits 0" test "$r" = 0
+check "multi dry run names both hosts" sh -c "printf '%s' \"\$1\" | grep -q 'for Claude Code' && printf '%s' \"\$1\" | grep -q 'for Codex'" _ "$out"
+check "multi dry run writes nothing" test "$(ls -A "$HOME/.claude" "$HOME/.codex")" = "$before"
+check "all with a host installs every detected host" inst claude all
+check "claude claude installs once" inst claude claude
 
 echo "install tests: $run run, $pass passed, $fail failed"
 [ "$fail" = 0 ]

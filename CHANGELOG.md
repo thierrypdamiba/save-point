@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- `./install.sh` now takes more than one host, for example `./install.sh claude codex`. It works for install, `--uninstall` and `--dry-run`. Any name that is not a host stops the run before anything is written, and an option after a host (`claude --dry-run`) is still refused. With no host it installs for every host it finds, as before. Single-host output is unchanged. Before, `claude codex` was refused with `unexpected argument`. 15 new checks in `scripts/test-install.sh` (165 total), documented in `docs/quickstart.md`, `docs/teams.md` and `--help`.
 - `eval/RESULTS.md` now has a row for scenario 16 (`s16-interruptions-off`): 1 of 1 passed on the default model, 2026-11-29. The raw log is in `eval/results/`. The README no longer says the run is missing. Docs and evidence only.
 
 ### Fixed

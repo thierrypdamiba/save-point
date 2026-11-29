@@ -470,7 +470,7 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What to change: `./install.sh codex goose` stops with `unexpected argument: goose`. That refusal was added on purpose (item 28) so a flag after the host is not silently ignored. Let the installer take one or more host names (`claude`, `codex`, `goose`) after the options, and keep refusing anything that is not a host name. With no host it still installs for every host it finds. Applies to install, `--uninstall` and `--dry-run`. Do not change the single-host output.
 - Who benefits: an admin who rolls Save Point out to a team that uses two of the three hosts, and wants one command and one exit status instead of a loop.
 - Verify: new cases in `scripts/test-install.sh`. `claude codex` installs both and exits 0. `claude bogus` writes nothing and exits 1. `claude --dry-run` is still refused. `--uninstall codex goose` removes both. Single-host cases give the same output as before.
-- Size: small. Status: ready. Low value: a shell loop does the same today. Take it only if no better item exists.
+- Size: small. Status: done (dev, see CHANGELOG). 15 new checks in `scripts/test-install.sh` (165 total). 10 of them fail on the old installer. One old case (`claude codex` must be refused) was replaced by the new rule. Every other refusal case is unchanged: a dash argument after a host, and `all --ref`.
 
 ## Needs the owner
 

@@ -46,6 +46,8 @@ Give everyone the same version so they ask and record the same way:
 cat ~/.claude/skills/save-point/VERSION
 ```
 
+To install for two hosts in one command, name both: `./install.sh claude codex`. The exit status is 1 if any name is not a host, and nothing is written.
+
 Run `./install.sh --version` in a checkout to see which version it would install, without installing. Ask people to send you the contents of that `VERSION` file if you need to confirm. To upgrade or roll back, run the same command with another ref. Their `~/.save-point` is not touched. Tags exist only when the owner publishes one, so check the repository's tags before you promise a version.
 
 ## Rolling out with a script

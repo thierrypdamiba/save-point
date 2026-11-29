@@ -106,7 +106,7 @@ Start a new session after installing. Then check the file exists: `ls ~/.claude/
 None of `~/.claude`, `~/.codex` or `~/.agents` exists. Name a host: `./install.sh claude`.
 
 **The installer says "unknown host".**
-Use `claude`, `codex`, `goose`, or no argument.
+Use `claude`, `codex`, `goose`, `all`, or no argument. You can name more than one: `./install.sh claude codex`. Options such as `--dry-run` go before the host names.
 
 **The installer says python3 was not found.**
 The skill is installed. Only the hook registration was skipped. Add the entry by hand from the [README](../README.md#unsolicited-recall-is-on-by-default-claude-code), or ignore it. Without the hook, run `/save-point recall` yourself.
