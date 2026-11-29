@@ -4,6 +4,9 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 
 ## Unreleased
 
+### Changed
+- `eval/RESULTS.md` now has a row for scenario 16 (`s16-interruptions-off`): 1 of 1 passed on the default model, 2026-11-29. The raw log is in `eval/results/`. The README no longer says the run is missing. Docs and evidence only.
+
 ### Fixed
 - `hash-answer.sh` and `check-due.sh` no longer give sed an escape that only GNU sed reads. BSD sed on macOS does not read `\r` in a pattern, and reads `\t` inside `[...]` as a backslash or the letter t. The answer digest could differ there for an answer ending in r, and the recall nudge could cut the last letter t from a repository name. Output on Linux is unchanged. Not run on macOS: no BSD sed was available. A new CI check, `scripts/check-sed-escapes.sh`, fails if a shipped script uses such an escape again. 25 checks in `scripts/test-check-sed-escapes.sh`.
 
