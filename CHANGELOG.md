@@ -4,6 +4,9 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 
 ## Unreleased
 
+### Added
+- CI now reads the plugin install files as a whole (`scripts/check-plugin.sh`, tested by `scripts/test-check-plugin.sh`): the three JSON files are valid, the skills path holds a `SKILL.md`, the hook script exists and is executable, and the names match. CI and tests only. No file you run changed.
+
 ### Fixed
 - `hash-source.sh --snapshot <dir>` now sets mode 0700 only on a folder it creates. Before, it also changed the mode of a folder that already existed, so `--snapshot .` made the current folder private to its owner. A new snapshot folder is still 0700 and copies are still 0600. New check in `scripts/test-hash-source.sh` (12 check groups).
 - The recall hook now reads `flow_until`, `last_prompt_at` and `next_due_at` only in the form the skill writes, `YYYY-MM-DDTHH:MM:SSZ`. Before, GNU `date` also read words and loose numbers, so `flow_until: tomorrow` silenced the hook and `next_due_at: yesterday` made a repository due. Any other value now reads as unset. Valid timestamps give the same output. 15 new checks in `scripts/test-reschedule.sh`.
