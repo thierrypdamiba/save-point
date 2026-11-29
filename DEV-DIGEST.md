@@ -2,10 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (plugin install check).
+Last updated: 2026-11-29 (audit: installer version, MCP digests).
 
 ## On dev now
 
+- Docs only: a fresh audit added two small roadmap items. The installer has no `--version` flag (item 64). The MCP server hashes skill files after decoding them as text, so a non-text file would get a digest that does not match the file (item 65, reproduced with node). Both are ready. Question 12 for you: Dependabot, CODEOWNERS and branch protection on `main`. No code changed.
 - CI only: a new check reads the plugin install files together. A comma error, a renamed hook script or a lost executable bit would have broken `/plugin install` and passed CI. It now fails CI. Nothing you run changed.
 - Docs only: a fresh audit found that CI never checks the plugin install files (manifests and the hook script path). A typo there would break `/plugin install` and pass CI. Added to the roadmap as item 63, ready. Nothing you run changed.
 - Fix: `hash-source.sh --snapshot <dir>` used to change the mode of a folder that already existed. `--snapshot .` made the current folder owner-only. It now sets owner-only mode just on a folder it creates. Snapshots in new folders are unchanged.

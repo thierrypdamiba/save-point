@@ -4,6 +4,9 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 
 ## Unreleased
 
+### Docs
+- ROADMAP.md: new items 64 (`install.sh --version`) and 65 (MCP skill digests hash decoded text, not file bytes), and a new question for the owner, item 12 (Dependabot, CODEOWNERS, branch protection). No code changed.
+
 ### Added
 - CI now reads the plugin install files as a whole (`scripts/check-plugin.sh`, tested by `scripts/test-check-plugin.sh`): the three JSON files are valid, the skills path holds a `SKILL.md`, the hook script exists and is executable, and the names match. CI and tests only. No file you run changed.
 
