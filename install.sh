@@ -16,9 +16,15 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --uninstall) mode=uninstall; shift ;;
     --dry-run) dry=1; shift ;;
+    --version)
+      # Version of the checkout this script sits in. Needs no HOME and writes nothing.
+      v=$(sed -n 's/^[[:space:]]*"version":[[:space:]]*"\([^"]*\)".*/\1/p' "$(dirname "$0")/.claude-plugin/plugin.json" 2>/dev/null | head -1)
+      [ -n "$v" ] || { echo "error: no plugin.json beside install.sh; run --version from a checkout" >&2; exit 1; }
+      echo "$v"; exit 0 ;;
     -h|--help)
       cat <<'U'
 Usage: ./install.sh [--ref <tag|branch>] [--dry-run] [claude|codex|goose|all]
+       ./install.sh --version
        ./install.sh --uninstall [claude|codex|goose|all]
 
 Installs the Save Point skill. With no host it installs for every host it finds.
@@ -27,6 +33,7 @@ Installs the Save Point skill. With no host it installs for every host it finds.
   --dry-run           print what would be written and write nothing
   --uninstall         remove the skill and the recall hook entry (Claude Code)
                       Your records in ~/.save-point are never touched.
+  --version           print the version of this checkout and exit
   -h, --help          show this text
 
 Hosts: claude, codex, goose, all

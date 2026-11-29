@@ -8,6 +8,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 - ROADMAP.md: new items 64 (`install.sh --version`) and 65 (MCP skill digests hash decoded text, not file bytes), and a new question for the owner, item 12 (Dependabot, CODEOWNERS, branch protection). No code changed.
 
 ### Added
+- `./install.sh --version` prints the version of the checkout and exits 0. It needs no `HOME` and writes nothing. Before, it was refused as an unknown host. Nothing else about the installer changed. 7 new checks in `scripts/test-install.sh` (131 total).
 - CI now reads the plugin install files as a whole (`scripts/check-plugin.sh`, tested by `scripts/test-check-plugin.sh`): the three JSON files are valid, the skills path holds a `SKILL.md`, the hook script exists and is executable, and the names match. CI and tests only. No file you run changed.
 
 ### Fixed
