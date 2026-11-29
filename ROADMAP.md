@@ -472,6 +472,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Verify: new cases in `scripts/test-install.sh`. `claude codex` installs both and exits 0. `claude bogus` writes nothing and exits 1. `claude --dry-run` is still refused. `--uninstall codex goose` removes both. Single-host cases give the same output as before.
 - Size: small. Status: done (dev, see CHANGELOG). 15 new checks in `scripts/test-install.sh` (165 total). 10 of them fail on the old installer. One old case (`claude codex` must be refused) was replaced by the new rule. Every other refusal case is unchanged: a dash argument after a host, and `all --ref`.
 
+### 77. Audit note: third pass that found no defect (no change)
+- What was tried on 2026-11-29 (run after item 76): `install.sh --dry-run` with repeated and mixed host names (`claude claude`, `all claude`, `claude all`, `codex codex`: each host is installed once, `all` plus a host does not double up); a real install and uninstall with `claude claude` (both exit 0, one hook entry added and removed); `check-persona.sh` with an empty value, extra words, a newline, a tab, an escape byte, a double quote, `---` and a mixed-case built-in name (each accepted or refused as documented). `--help` text matches `docs/quickstart.md` and `docs/teams.md`. Nothing to fix. Listed so the next audit does not repeat them. One small gap seen and left: the README install section (line 74) says "pick one" and does not mention that two hosts can be named. The quickstart and teams guide do. Not worth a change on its own.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
