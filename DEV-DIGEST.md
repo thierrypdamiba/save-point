@@ -2,10 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (snapshot keeps dir mode).
+Last updated: 2026-11-29 (plugin manifest audit).
 
 ## On dev now
 
+- Docs only: a fresh audit found that CI never checks the plugin install files (manifests and the hook script path). A typo there would break `/plugin install` and pass CI. Added to the roadmap as item 63, ready. Nothing you run changed.
 - Fix: `hash-source.sh --snapshot <dir>` used to change the mode of a folder that already existed. `--snapshot .` made the current folder owner-only. It now sets owner-only mode just on a folder it creates. Snapshots in new folders are unchanged.
 - Fix: the recall hook now reads only proper timestamps (`2026-11-30T09:00:00Z`) in `scheduler.md` and `recall.md`. Before, a hand-typed word like `tomorrow` could silence the hook or make a repository due, and macOS would have read it differently. Real files written by the skill are unchanged.
 - Docs only: a fresh audit found two gaps and added them to the roadmap. The recall hook reads loose words like `tomorrow` in a timestamp field, so a hand edit can silence it (item 60, ready). The stats script counts skipped and deferred entries as closes, though SKILL.md says they are not (item 61). That one is your call: Needs the owner 11. Nothing you run changed.
