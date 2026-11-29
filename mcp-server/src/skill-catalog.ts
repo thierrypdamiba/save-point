@@ -35,11 +35,12 @@ export async function registerSkillCatalog(server: McpServer, skillRoot: string)
   const resources: SkillResource[] = [];
 
   for (const path of filePaths) {
-    const content = await readFile(path, "utf8");
+    const bytes = await readFile(path);
+    const content = bytes.toString("utf8");
     const relativePath = relative(resolvedRoot, path).split(sep).join("/");
     resources.push({
       uri: `${CATALOG_PREFIX}/${relativePath}`,
-      digest: `sha256:${createHash("sha256").update(Buffer.from(content, "utf8")).digest("hex")}`,
+      digest: `sha256:${createHash("sha256").update(bytes).digest("hex")}`,
       path,
       content,
     });

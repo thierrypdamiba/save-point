@@ -94,3 +94,31 @@ test("advertises and serves the complete Save Point skill", async () => {
     await server.close();
   }
 });
+
+test("digest is the hash of the file bytes, even when the file is not valid UTF-8", async () => {
+  const { mkdtemp, writeFile, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const dir = await mkdtemp(join(tmpdir(), "sp-digest-"));
+  const raw = Buffer.from([0x61, 0xff, 0x62]);
+  await writeFile(join(dir, "SKILL.md"), "---\nname: save-point\ndescription: test skill\n---\nbody\n");
+  await writeFile(join(dir, "odd.txt"), raw);
+  const server = await createCatalogServer(dir);
+  const client = new Client({ name: "save-point-test", version: "1.0.0" }, { versionNegotiation: { mode: "auto" } });
+  const [c, s] = InMemoryTransport.createLinkedPair();
+  await server.connect(s);
+  await client.connect(c);
+  try {
+    const catalog = await client.request(
+      { method: "skills/list", params: {} },
+      z.object({ skills: z.array(z.object({ resources: z.array(z.object({ uri: z.string(), digest: z.string() })) })) }),
+    );
+    const entry = catalog.skills[0].resources.find((r) => r.uri.endsWith("/odd.txt"));
+    assert.ok(entry);
+    assert.equal(entry.digest, `sha256:${createHash("sha256").update(raw).digest("hex")}`);
+  } finally {
+    await client.close();
+    await server.close();
+    await rm(dir, { recursive: true, force: true });
+  }
+});
