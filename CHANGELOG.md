@@ -4,6 +4,9 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 
 ## Unreleased
 
+### Added
+- `./install.sh --require-hook` exits 1 if the recall hook could not be registered, and sends the note to stderr. The skill is still installed and the settings file is left as it was. Without the flag nothing changes: the note is on stdout and the exit status is 0. It is refused with `--uninstall`. Documented in `docs/teams.md`, `docs/quickstart.md` and `--help`. 19 new checks in `scripts/test-install.sh` (150 total).
+
 ### Docs
 - `CONTRIBUTING.md` now says to read `AGENTS.md`, branch from `dev` and open pull requests against `dev`, and it lists every test script. A new CI check, `scripts/check-contributing.sh`, fails if the file loses the `AGENTS.md` or `dev` text or omits any `scripts/test-*.sh`. 7 checks in `scripts/test-check-contributing.sh`. Nothing you run changed.
 

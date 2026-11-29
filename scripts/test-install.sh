@@ -244,5 +244,27 @@ check "--version writes nothing to HOME" test -z "$(ls -A "$HOME")"
 check "--version works with HOME unset" test "$(env -u HOME sh "$root/install.sh" --version 2>&1)" = "$pv"
 check "--help names --version" sh -c "inst() { sh '$root/install.sh' \"\$@\"; }; inst --help | grep -q -e --version"
 
+# --require-hook: exit 1 when the hook cannot be registered; skill still installed; default unchanged.
+for bad in '{ not json' '{"hooks":[]}'; do
+  newhome; mkdir "$HOME/.claude"; printf '%s' "$bad" > "$HOME/.claude/settings.json"
+  before=$(cat "$HOME/.claude/settings.json")
+  out=$(inst --require-hook claude 2>"$HOME/err"); r=$?
+  ok "$([ "$r" = 1 ] && echo 0 || echo 1)" "--require-hook with bad settings '$bad' exits 1 (got $r)"
+  check "--require-hook still installs the skill" test -f "$HOME/.claude/skills/save-point/SKILL.md"
+  check "--require-hook sends the note to stderr" grep -q 'could not update' "$HOME/err"
+  check "--require-hook keeps the note off stdout" sh -c "! printf '%s' \"\$1\" | grep -q 'could not update'" _ "$out"
+  check "--require-hook does not print done" sh -c "! printf '%s' \"\$1\" | grep -q '^done'" _ "$out"
+  check "--require-hook leaves settings untouched" test "$(cat "$HOME/.claude/settings.json")" = "$before"
+  inst claude >/dev/null 2>&1; r=$?
+  ok "$([ "$r" = 0 ] && echo 0 || echo 1)" "without the flag, bad settings '$bad' still exits 0 (got $r)"
+done
+newhome; mkdir "$HOME/.claude"
+check "--require-hook on a good install exits 0" inst --require-hook claude
+check "--require-hook registers the hook" test "$(hookcount "$HOME/.claude/settings.json")" = 1
+newhome; mkdir "$HOME/.codex"
+check "--require-hook with codex only exits 0" inst --require-hook codex
+nocheck "--require-hook is refused with --uninstall" inst --uninstall --require-hook claude
+check "--help names --require-hook" sh -c "sh '$root/install.sh' --help | grep -q -e --require-hook"
+
 echo "install tests: $run run, $pass passed, $fail failed"
 [ "$fail" = 0 ]
