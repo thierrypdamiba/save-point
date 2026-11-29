@@ -1,10 +1,10 @@
 #!/bin/sh
 # Install the Save Point skill for one or more Agent Skills hosts.
-# Usage: ./install.sh [--ref <tag|branch>] [claude|codex|goose|all]   (default: all detected hosts)
+# Usage: ./install.sh [--ref <tag|branch>] [claude|codex|goose|all ...]   (default: all detected hosts)
 #        --ref pins the install to a tag or branch: it always clones that ref, even from a checkout.
 #        --dry-run prints what would be written and writes nothing under HOME.
 #        --require-hook exits 1 if the recall hook could not be registered (the skill is still installed).
-#        ./install.sh --uninstall [claude|codex|goose|all]   (removes the skill and the recall hook entry;
+#        ./install.sh --uninstall [claude|codex|goose|all ...]   (removes the skill and the recall hook entry;
 #                                                              never touches ~/.save-point)
 #   or:  curl -fsSL https://raw.githubusercontent.com/thierrypdamiba/save-point/main/install.sh | sh
 # When piped (no repo checkout alongside), it clones the repo to a temp dir first.
@@ -27,9 +27,9 @@ while [ $# -gt 0 ]; do
       echo "$v"; exit 0 ;;
     -h|--help)
       cat <<'U'
-Usage: ./install.sh [--ref <tag|branch>] [--dry-run] [--require-hook] [claude|codex|goose|all]
+Usage: ./install.sh [--ref <tag|branch>] [--dry-run] [--require-hook] [host ...]
        ./install.sh --version
-       ./install.sh --uninstall [claude|codex|goose|all]
+       ./install.sh --uninstall [host ...]
 
 Installs the Save Point skill. With no host it installs for every host it finds.
 
@@ -42,7 +42,7 @@ Installs the Save Point skill. With no host it installs for every host it finds.
   --version           print the version of this checkout and exit
   -h, --help          show this text
 
-Hosts: claude, codex, goose, all
+Hosts: claude, codex, goose, all (name one or more, for example: claude codex)
 U
       exit 0 ;;
     --ref)
@@ -55,14 +55,20 @@ done
 [ "$dry" = 0 ] || [ "$mode" = install ] || { echo "error: --dry-run does not apply to --uninstall" >&2; exit 1; }
 [ "$require_hook" = 0 ] || [ "$mode" = install ] || { echo "error: --require-hook does not apply to --uninstall" >&2; exit 1; }
 [ -n "${HOME:-}" ] || { echo "error: HOME is not set; the installer needs it to find your host folders" >&2; exit 1; }
-target=${1:-all}
-# Options go before the host. An option after it would otherwise be ignored, and
-# `install.sh claude --dry-run` would write a real install.
-[ $# -le 1 ] || { echo "error: unexpected argument: $2 (options go before the host; see --help)" >&2; exit 1; }
-case "$target" in
-  claude|codex|goose|all) ;;
-  *) echo "unknown host: $target (use claude, codex, goose, or all)" >&2; exit 1 ;;
-esac
+# Hosts come after the options. An option after a host would otherwise be ignored, and
+# `install.sh claude --dry-run` would write a real install. Anything that starts with
+# a dash after a host is refused; anything else must be a host name.
+targets=""
+for a in "$@"; do
+  case "$a" in
+    claude|codex|goose|all) targets="$targets $a" ;;
+    -*) echo "error: unexpected argument: $a (options go before the host; see --help)" >&2; exit 1 ;;
+    *) echo "unknown host: $a (use claude, codex, goose, or all)" >&2; exit 1 ;;
+  esac
+done
+targets=${targets# }
+[ -n "$targets" ] || targets=all
+case " $targets " in *" all "*) target=all ;; *) target=$targets ;; esac
 
 here=$(cd "$(dirname "$0")" && pwd)
 src="$here/save-point"
@@ -133,8 +139,8 @@ install_to() {
   installed=$((installed + 1))
 }
 
-want() { [ "$target" = "all" ] || [ "$target" = "$1" ]; }
-detected() { [ "$target" != "all" ] || [ -d "$2" ]; }
+want() { case " $target " in *" all "*|*" $1 "*) return 0 ;; esac; return 1; }
+detected() { [ "$target" != "all" ] || [ -d "$2" ]; }   # an explicit host is always installed
 
 # Register the recall boundary check as a Claude Code prompt hook so spaced
 # recall is delivered by default. The script itself honors every off switch

@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (items 75 and 76, fresh audit).
+Last updated: 2026-11-29 (item 76, installer takes several hosts).
 
 ## On dev now
+
+- New: `./install.sh claude codex` installs for two or three hosts in one command, and the same works for `--uninstall` and `--dry-run`. A wrong name stops the run before anything is written. Options still go before the host names. Single-host use is unchanged.
 
 - Docs only: a second fresh audit (clean install, rerun, uninstall, symlinked and mode 600 settings files, a read of the scripts and MCP server) found no defect. It added one low-value ready item: let the installer take two hosts in one command (item 76). Nothing you run changed.
 
