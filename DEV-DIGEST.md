@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (item 74, settings decision).
+Last updated: 2026-11-29 (items 75 and 76, fresh audit).
 
 ## On dev now
+
+- Docs only: a second fresh audit (clean install, rerun, uninstall, symlinked and mode 600 settings files, a read of the scripts and MCP server) found no defect. It added one low-value ready item: let the installer take two hosts in one command (item 76). Nothing you run changed.
 
 - Docs only: decided not to add an eval scenario for `/save-point settings`, since it only prints and writes nothing. Roadmap items 72 and 74 are closed. No ready items are left, so the next run does a fresh audit. Nothing you run changed.
 
