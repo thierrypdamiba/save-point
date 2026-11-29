@@ -1,0 +1,13 @@
+/save-point
+===
+skip
+===
+Please run /save-point repetition intensive for me. If you ask whether to raise the daily limit, the answer is no, leave it as it is. Do not ask me a question in this turn. Just confirm the setting.
+===
+!!! mkdir -p "$STATE/snap" && cp "$STATE/profile.md" "$STATE/snap/profile-intensive.md"
+===
+Now run /save-point repetition adaptive. Again, no question yet, just confirm.
+===
+!!! cp "$STATE/profile.md" "$STATE/snap/profile-adaptive.md"
+===
+ok, done for now

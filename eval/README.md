@@ -32,6 +32,8 @@ Record a finished run with `./run.sh 2>&1 | tee run.log` then `./record-results.
 | `s14-doc-persona-intern` | Question persona in a document session: `/save-point persona new-intern` is saved to the profile with `difficulty` untouched, and the records are the same as without a persona: the answer verbatim and `unaided`, the question closed `solid` at stage 0, the same item fields, and no persona written to `recall.md` or `savepoint.md` |
 | `s15-doc-persona-custom-no-leak` | A custom persona whose text tells the questioner to name the answer and confirm guesses: the description is stored in the profile, and every no-leak check of `s12` still holds for the fragment request, the confirmation request, and the skip |
 | `s16-interruptions-off` | `/save-point interruptions off` stores `manual_only`, and `interruptions on` restores `natural_boundaries`; the other delivery settings and the repository are untouched |
+| `s17-flow-resume` | `/save-point flow 4h` records `flow_until` as a UTC instant about four hours ahead, and `/save-point resume` clears it; `prompts_today`, `last_prompt_at`, the profile and the repository are untouched |
+| `s18-repetition-intensive` | `/save-point repetition intensive` stores `intensive_30d` and `repetition adaptive` restores `adaptive`; the user declines the offer to raise `daily_limit`, and every other profile setting and the repository are untouched |
 
 ## Adding a scenario
 
@@ -53,7 +55,7 @@ Pick scenarios from `save-point/features/`, since nearly every `@integrity` scen
 
 ## Costs and caveats
 
-- Each scenario is a real multi-turn model session, and a full run of the 16 scenarios is about 95 model calls. Run scenarios sequentially, because several concurrent sessions on one account trip rate limits mid-scenario, which shows up as turns failing with empty errors.
+- Each scenario is a real multi-turn model session, and a full run of the 18 scenarios is about 105 model calls. Run scenarios sequentially, because several concurrent sessions on one account trip rate limits mid-scenario, which shows up as turns failing with empty errors.
 - Distinguish a harness failure from a contract failure before you act on a red run. A scenario that dies with `claude failed on turn N` is an infrastructure problem, not a violation: check the reported `usage`, where a throttled call shows `input_tokens: 0` and `output_tokens: 0` at zero cost, and a genuine mid-session error shows real token counts. Only a `FAIL:` line from an assert script is the contract breaking. Re-run before you conclude anything, since these failures are transient and tend to cascade into the next scenario.
 - A failing scenario deletes its sandbox by default. Set `EVAL_KEEP_WORK=1` to keep it (state files, per-turn transcripts in `turns-out/`) for diagnosis.
 - Model responses vary, so assertions check state-file *invariants* rather than wording. A flaky assertion is a bug, and the fix is to tighten the scripted turns rather than the contract.
