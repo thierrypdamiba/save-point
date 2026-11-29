@@ -232,5 +232,17 @@ done
 env -u HOME sh "$root/install.sh" --help >/dev/null 2>&1; ok $? "--help works with HOME unset"
 check "HOME unset wrote nothing" test -z "$(ls -A "$keep")"
 
+# --version prints the plugin.json version, exits 0 and writes nothing. Works with HOME unset.
+newhome
+pv=$(sed -n 's/^[[:space:]]*"version":[[:space:]]*"\([^"]*\)".*/\1/p' "$root/.claude-plugin/plugin.json" | head -1)
+check "plugin.json has a version" test -n "$pv"
+check "--version exits 0" inst --version
+out=$(inst --version 2>&1)
+check "--version prints the plugin.json version" test "$out" = "$pv"
+check "--version prints one line" test "$(printf '%s\n' "$out" | wc -l | tr -d ' ')" = 1
+check "--version writes nothing to HOME" test -z "$(ls -A "$HOME")"
+check "--version works with HOME unset" test "$(env -u HOME sh "$root/install.sh" --version 2>&1)" = "$pv"
+check "--help names --version" sh -c "inst() { sh '$root/install.sh' \"\$@\"; }; inst --help | grep -q -e --version"
+
 echo "install tests: $run run, $pass passed, $fail failed"
 [ "$fail" = 0 ]

@@ -46,7 +46,7 @@ Give everyone the same version so they ask and record the same way:
 cat ~/.claude/skills/save-point/VERSION
 ```
 
-Ask people to send you the contents of that `VERSION` file if you need to confirm. To upgrade or roll back, run the same command with another ref. Their `~/.save-point` is not touched. Tags exist only when the owner publishes one, so check the repository's tags before you promise a version.
+Run `./install.sh --version` in a checkout to see which version it would install, without installing. Ask people to send you the contents of that `VERSION` file if you need to confirm. To upgrade or roll back, run the same command with another ref. Their `~/.save-point` is not touched. Tags exist only when the owner publishes one, so check the repository's tags before you promise a version.
 
 The curl one-liner in the README installs whatever is on `main` at that moment. For a team, clone the repository, review it, and run `./install.sh` from the checkout, or use `--ref`.
 
