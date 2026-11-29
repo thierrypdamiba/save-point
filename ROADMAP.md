@@ -405,7 +405,7 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What to change: `mcp-server/src/skill-catalog.ts` reads each skill file as a UTF-8 string and hashes `Buffer.from(content, "utf8")`. A byte that is not valid UTF-8 becomes U+FFFD, so the published `sha256:` digest is not the digest of the file on disk. Reproduced with node: bytes `61 ff 62` give `01ce0241...` as a file and `05087813...` through the string. Read the file as a Buffer, hash the Buffer, and decode it for the resource text separately. Every file in the skill today is plain text, so published digests do not change.
 - Who benefits: a security reviewer who checks the published digests against the files with `sha256sum`, and a maintainer who ever adds a non-text asset to the skill folder.
 - How to verify: a new test in `mcp-server/test/catalog.test.ts` that points the server at a temp skill folder holding a file with an invalid byte and compares the listed digest with `createHash` over the raw bytes. It fails on the current code. The existing 13 tests still pass, and the digests of the real skill files are the same before and after.
-- Size: small. Status: ready.
+- Size: small. Status: done (dev, see CHANGELOG). New test in `mcp-server/test/catalog.test.ts` (14 tests total). It failed on the old code and passes now. Digests of the real skill files are unchanged, since the existing test still matches them.
 
 ## Needs the owner
 

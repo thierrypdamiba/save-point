@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (installer --version).
+Last updated: 2026-11-29 (MCP digest bytes).
 
 ## On dev now
+
+- Fix: the MCP server's skill digests are now the hash of the file bytes, so `sha256sum` on a file matches the published digest. Today's files are plain text, so no digest changed.
 
 - New: `./install.sh --version` prints the version of the checkout and installs nothing. Useful before you roll it out to a team. Other installer behavior is unchanged.
 - Docs only: a fresh audit added two small roadmap items. The installer has no `--version` flag (item 64). The MCP server hashes skill files after decoding them as text, so a non-text file would get a digest that does not match the file (item 65, reproduced with node). Both are ready. Question 12 for you: Dependabot, CODEOWNERS and branch protection on `main`. No code changed.
