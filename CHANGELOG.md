@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Fixed
+- The recall hook now reads `flow_until`, `last_prompt_at` and `next_due_at` only in the form the skill writes, `YYYY-MM-DDTHH:MM:SSZ`. Before, GNU `date` also read words and loose numbers, so `flow_until: tomorrow` silenced the hook and `next_due_at: yesterday` made a repository due. Any other value now reads as unset. Valid timestamps give the same output. 15 new checks in `scripts/test-reschedule.sh`.
 - `hash-source.sh` now checks that each file is readable before it prints or copies anything. A file that cannot be read gives `error: cannot read: <path>` and exit 1. Before, earlier files were already hashed or copied to the snapshot, and the error was a raw shell message. Readable files give the same output. New check in `scripts/test-hash-source.sh`.
 - `derive-repo-id.sh ""` now prints one usage line and exits 1. Before, an empty directory argument was read as the current directory, so a caller with an unset variable got the wrong repository ID. No argument still means the current directory. New checks in `scripts/test-repo-id.sh`.
 - `install.sh` with `HOME` unset now prints `error: HOME is not set; ...` and exits 1. Before, it printed a shell error with a file and line number and exited 2, and `--help` failed too. The check now runs after the options are read, so `--help` works. Nothing is written. 10 new checks in `scripts/test-install.sh`.
