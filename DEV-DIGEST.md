@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (contributing fix).
+Last updated: 2026-11-29 (audit, item 69).
 
 ## On dev now
+
+- Docs only: a fresh audit found that `install.sh` prints `done` and exits 0 even when it could not register the recall hook, so a rollout script cannot see the failure. Added as roadmap item 69, ready, as an opt-in `--require-hook` flag. No code changed.
 
 - Docs and CI: `CONTRIBUTING.md` now tells outside contributors to read `AGENTS.md` and open pull requests against `dev`, and lists every test script. A new CI check keeps it that way. Nothing you run changed.
 

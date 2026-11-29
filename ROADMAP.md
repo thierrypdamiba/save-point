@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 68 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 69 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -424,6 +424,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: an engineer at a company who wants to send a fix, and the owner, who would otherwise get pull requests aimed at `main` that break the two-track rule.
 - How to verify: `sh scripts/test-check-contributing.sh` fails on today's `CONTRIBUTING.md` (14 scripts exist, the file names a few) and passes after the rewrite. The CI run shows the new step.
 - Size: small. Status: done (dev, see CHANGELOG). 7 checks in `scripts/test-check-contributing.sh`; the repository case failed on the old file (it named 4 of 15 test scripts, there are now 15 with the new one). The check matches script names, so a new `scripts/test-*.sh` must be added to `CONTRIBUTING.md`.
+
+### 69. Installer cannot tell a script that the hook was not registered
+- What to change: when `install.sh` cannot update `settings.json` safely (for example the file is not valid JSON, or `hooks` is not an object), it prints a note on stdout, then prints `done`, and exits 0. Reproduced in the run 69 audit with a settings file holding `{ not json` and one holding `{"hooks":[]}`. An engineer reading the screen sees the note, but a device-management script sees success. Add an opt-in flag `--require-hook` that exits 1 in that case, send the note to stderr, and document the flag in `docs/teams.md`. Default exit codes stay as they are, so no existing user sees a change.
+- Who benefits: an IT admin who rolls Save Point out to many laptops with a script and needs a failure to show up in the rollout report.
+- How to verify: new cases in `scripts/test-install.sh`: with `--require-hook` and an invalid settings file the exit status is 1 and the skill folder is still installed; without the flag the exit status stays 0. `sh -n install.sh` and the CI run pass.
+- Size: small. Status: ready.
 
 ## Needs the owner
 
