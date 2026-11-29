@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 62 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 66 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -407,6 +407,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: a new test in `mcp-server/test/catalog.test.ts` that points the server at a temp skill folder holding a file with an invalid byte and compares the listed digest with `createHash` over the raw bytes. It fails on the current code. The existing 13 tests still pass, and the digests of the real skill files are the same before and after.
 - Size: small. Status: done (dev, see CHANGELOG). New test in `mcp-server/test/catalog.test.ts` (14 tests total). It failed on the old code and passes now. Digests of the real skill files are unchanged, since the existing test still matches them.
 
+### 66. CI workflow must limit its token to read access
+- What to change: `.github/workflows/ci.yml` had no `permissions:` block, so the job token got the repository default, which can include write access. CI only reads the checkout. Add `permissions: contents: read` at the top of the workflow, and add `scripts/check-workflow-permissions.sh` with a test that fails when a workflow has no top-level block or grants a write scope. Found in a fresh audit by reading the workflow as a company security reviewer would.
+- Who benefits: a security reviewer who checks the pipeline of a tool they are asked to approve, and the owner, since a change to a dependency or action could otherwise act with write access to the repository.
+- How to verify: `sh scripts/test-check-workflow-permissions.sh` runs 7 checks. The repository case failed before the workflow change (`NO PERMISSIONS BLOCK`) and passes now. The pull request CI run shows the block is accepted.
+- Size: small. Status: done (dev, see CHANGELOG). Not done: pinning actions to commit SHAs (Needs the owner 13).
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
@@ -421,3 +427,4 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 10. Whether CI should run `npm audit --omit=dev --audit-level=high` (found in the run 54 audit). It would catch new advisories early, but it needs the network and would turn CI red on pull requests that did not cause the finding. A scheduled weekly job is another option.
 11. Whether `skipped` and `deferred` entries should count as closes in `stats.sh` and the HUD (item 61). Today they do, and SKILL.md says they are not closes. Changing it alters the HUD number and anything that compares counts across versions.
 12. Whether to add `.github/dependabot.yml` (npm for `mcp-server`, and GitHub Actions) with `target-branch: dev`, and `.github/CODEOWNERS` that names you for `install.sh`, `hooks/`, `.claude-plugin/` and `save-point/scripts/`. Both are repository settings for you to own. Dependabot opens its own pull requests, so it changes how much noise the repository makes. Branch protection on `main` (a required review and required CI) is also a setting only you can turn on. Found in the run 64 audit.
+13. Whether CI actions should be pinned to full commit SHAs instead of `@v4` tags (found in the run 65 audit). SHA pins stop a moved tag from changing what CI runs, but they need a lookup of each SHA and a way to update them, which is usually Dependabot (see item 12). The actions used are `actions/checkout` and `actions/setup-node`, both from GitHub.
