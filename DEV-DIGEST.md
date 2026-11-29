@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (item 70 done).
+Last updated: 2026-11-29 (audit, items 71 to 73).
 
 ## On dev now
+
+- Docs only: a fresh audit found no code defect. It found two gaps in the measuring. Scenario 16 has no row in the results table (item 71). The `flow`, `resume`, `settings`, `repetition` and snooze controls have no eval scenario (item 72). Both need a model command line tool to finish. Nothing you run changed.
 
 - Fix for macOS, not run on a Mac: two scripts used sed syntax that macOS sed reads differently. One is the answer hash script. The other is the recall hook, which could cut a trailing letter t from a repository name in the nudge. Linux output is unchanged. A new CI check stops the pattern coming back.
 
