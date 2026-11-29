@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 70 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 73 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -436,6 +436,23 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: a macOS user. On macOS the answer digest of an answer that ends in the letter r could differ from the one Linux gives, and a repository name ending in t could lose its last letter in the recall nudge. That is my reading of BSD sed, not something I ran, because no macOS machine is available here.
 - Verify: `scripts/test-check-sed-escapes.sh` (25 checks). The real-repository check failed on the old scripts and passes now. Output on GNU sed is unchanged: the existing hash and hook tests still pass.
 - Size: small. Status: done (dev, see CHANGELOG). Not verified on macOS (no BSD sed here). The check reads only lines that hold the word `sed`, so an expression continued on a line without it is not checked. It does not cover other GNU-only tools such as `sed -i` or `date -d`, which the scripts already guard.
+
+### 71. Record eval scenario s16 in the results table
+- What to change: `eval/RESULTS.md` has one full run (15 of 15) that came before s16 existed. The README says s16 passed once on its own, but no row or raw log holds that run. Run `sh eval/run.sh s16-interruptions-off` where a model command line tool exists, then add the row with `eval/record-results.sh`. Do not edit the table by hand. If no tool is available, leave the item open.
+- Who benefits: an engineer at a company who reads the README claim and looks for the evidence, and finds none for the 16th scenario.
+- How to verify: the new row names a raw log in `eval/results/` that matches it, and `sh scripts/test-record-results.sh` and `sh scripts/check-eval-claims.sh` pass.
+- Size: small. Status: ready (needs a model CLI; the 2026-11-29 audit run had `claude` on PATH but did not run it).
+
+### 72. Eval scenarios for controls that have none
+- What to change: the user controls `flow`, `resume`, `settings`, `repetition` and snooze ("later") have rules in `save-point/features/user-controls.feature` and `recall.feature`, but no scenario in `eval/scenarios/`. Add one scenario per control, in the style of s16. Each asserts only on state files: for `flow 4h`, `flow_until` is set and `resume` clears it; for `repetition intensive`, the profile value changes and nothing else does; for "later", `snoozed_until` is set from `default_snooze`. Do not change any assert in an existing scenario.
+- Who benefits: a team lead who tells engineers they can pause prompts with `flow` or snooze them. Those commands are described, but not measured. The hook side of flow and snooze already has tests in `scripts/test-reschedule.sh`; the part the model writes does not.
+- How to verify: `sh eval/run.sh <scenario>` for each new one, with counts, and `sh scripts/check-eval-claims.sh` once the scenario count in the README and `eval/README.md` is updated. Needs a model CLI, so it may be "not run" in some environments.
+- Size: medium. Status: ready.
+
+### 73. Audit note: probes that found no defect (no change)
+- What was tried on 2026-11-29: `reschedule.sh` with 13 bad argument shapes (all refused with a usage or interval error, exit 1); `derive-repo-id.sh` on seven remote URL shapes, including userinfo and a token (credentials and ports are dropped, the id is stable across https and ssh forms); `npm ci`, `npm run check`, `npm test` (14 of 14) and `npm audit` (0 findings). Nothing to fix. Listed so the next audit does not repeat them.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
 
 ## Needs the owner
 
