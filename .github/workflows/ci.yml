@@ -151,6 +151,10 @@ jobs:
         run: sh scripts/test-check-modes.sh
       - name: verify workflow token permissions
         run: sh scripts/test-check-workflow-permissions.sh
+      - name: verify CONTRIBUTING.md
+        run: |
+          sh scripts/check-contributing.sh
+          sh scripts/test-check-contributing.sh
       - name: verify plugin install files
         run: sh scripts/test-check-plugin.sh
       - name: verify requirements section
