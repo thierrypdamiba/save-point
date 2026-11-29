@@ -149,6 +149,10 @@ jobs:
         run: sh scripts/test-check-eval-claims.sh
       - name: verify script modes
         run: sh scripts/test-check-modes.sh
+      - name: verify scripts avoid GNU-only sed escapes
+        run: |
+          sh scripts/check-sed-escapes.sh
+          sh scripts/test-check-sed-escapes.sh
       - name: verify workflow token permissions
         run: sh scripts/test-check-workflow-permissions.sh
       - name: verify CONTRIBUTING.md

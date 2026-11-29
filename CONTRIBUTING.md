@@ -26,6 +26,7 @@ Read [`AGENTS.md`](AGENTS.md) first. Branch from `dev` and open your pull reques
   - `test-check-modes.sh`
   - `test-check-plugin.sh`
   - `test-check-requirements.sh`
+  - `test-check-sed-escapes.sh`
   - `test-check-workflow-permissions.sh`
   - `test-hash-answer.sh`
   - `test-hash-source.sh`

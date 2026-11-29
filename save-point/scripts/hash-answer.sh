@@ -9,7 +9,9 @@ set -eu
 [ $# -le 1 ] || { echo "usage: hash-answer.sh [file]" >&2; exit 1; }
 
 sha256() { if command -v shasum >/dev/null 2>&1; then shasum -a 256; else sha256sum; fi; }
-canon() { sed -e 's/\r$//' -e 's/^> \{0,1\}//' -e 's/^>$//'; }
+# BSD sed (macOS) does not read \r in a pattern, so the carriage return is a real byte here.
+cr=$(printf '\r')
+canon() { sed -e "s/$cr\$//" -e 's/^> \{0,1\}//' -e 's/^>$//'; }
 
 if [ $# -ge 1 ] && [ "$1" != "-" ]; then
   [ -f "$1" ] || { echo "hash-answer.sh: not a file: $1" >&2; exit 1; }
