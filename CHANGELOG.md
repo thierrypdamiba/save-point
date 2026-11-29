@@ -4,6 +4,9 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 
 ## Unreleased
 
+### Tests
+- New eval scenario `s16-interruptions-off`: `interruptions off` stores `manual_only` and `interruptions on` restores `natural_boundaries`, and nothing else in the profile changes. One run passed, 1 of 1, on the default model. No default behavior changed.
+
 ### Security
 - CI now declares `permissions: contents: read` for the workflow. Before, the job token got the repository default. A new check, `scripts/check-workflow-permissions.sh`, fails CI if a workflow loses the block or grants a write scope. 7 checks in `scripts/test-check-workflow-permissions.sh`. Nothing you run changed.
 

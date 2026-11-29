@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (CI token permissions).
+Last updated: 2026-11-29 (eval scenario for interruptions).
 
 ## On dev now
+
+- Tests only: a new eval scenario checks that `/save-point interruptions off` and `on` work and change nothing else. It passed once, 1 of 1. It is not yet in the recorded results table.
 
 - Security, CI only: the CI workflow now asks for read-only access to the repository. Before, it used the repository default, which can allow writes. A new check fails CI if that setting is removed or a write scope is added. Nothing you run changed. Question 13 for you: pin CI actions to commit SHAs?
 

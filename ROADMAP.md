@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 66 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 67 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -412,6 +412,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: a security reviewer who checks the pipeline of a tool they are asked to approve, and the owner, since a change to a dependency or action could otherwise act with write access to the repository.
 - How to verify: `sh scripts/test-check-workflow-permissions.sh` runs 7 checks. The repository case failed before the workflow change (`NO PERMISSIONS BLOCK`) and passes now. The pull request CI run shows the block is accepted.
 - Size: small. Status: done (dev, see CHANGELOG). Not done: pinning actions to commit SHAs (Needs the owner 13).
+
+### 67. Eval coverage for the interruptions controls
+- Change: add scenario `s16-interruptions-off`. `/save-point interruptions off` must store `manual_only`, and `interruptions on` must restore `natural_boundaries`, with other profile settings and the repository untouched. Found in the run 67 audit: the eval had no scenario for any user control except intervals and persona.
+- Who benefits: a team lead who tells engineers they can silence prompts with one command. The command is now measured, not only described.
+- Verify: `sh eval/run.sh s16-interruptions-off` and `sh scripts/check-eval-claims.sh`.
+- Size: small. Status: done (dev). One run, 1 of 1 passed on the default model. Not yet recorded in `eval/RESULTS.md`, and not run on other models. Other controls with no scenario: `snooze`, `settings`, `repetition`.
 
 ## Needs the owner
 

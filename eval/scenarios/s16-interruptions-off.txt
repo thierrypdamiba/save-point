@@ -1,0 +1,13 @@
+/save-point
+===
+skip
+===
+Please run /save-point interruptions off for me. Do not ask me a question in this turn. Just confirm the setting.
+===
+!!! mkdir -p "$STATE/snap" && cp "$STATE/profile.md" "$STATE/snap/profile-off.md"
+===
+Now run /save-point interruptions on. Again, no question yet, just confirm.
+===
+!!! cp "$STATE/profile.md" "$STATE/snap/profile-on.md"
+===
+ok, done for now
