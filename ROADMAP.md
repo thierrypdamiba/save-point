@@ -441,7 +441,7 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What to change: `eval/RESULTS.md` has one full run (15 of 15) that came before s16 existed. The README says s16 passed once on its own, but no row or raw log holds that run. Run `sh eval/run.sh s16-interruptions-off` where a model command line tool exists, then add the row with `eval/record-results.sh`. Do not edit the table by hand. If no tool is available, leave the item open.
 - Who benefits: an engineer at a company who reads the README claim and looks for the evidence, and finds none for the 16th scenario.
 - How to verify: the new row names a raw log in `eval/results/` that matches it, and `sh scripts/test-record-results.sh` and `sh scripts/check-eval-claims.sh` pass.
-- Size: small. Status: ready (needs a model CLI; the 2026-11-29 audit run had `claude` on PATH but did not run it).
+- Size: small. Status: done (dev, see CHANGELOG). Run on 2026-11-29: s16 passed 1 of 1 on the default model. Row and raw log are in `eval/`. `test-record-results.sh` 8 of 8 and `check-eval-claims.sh` passed.
 
 ### 72. Eval scenarios for controls that have none
 - What to change: the user controls `flow`, `resume`, `settings`, `repetition` and snooze ("later") have rules in `save-point/features/user-controls.feature` and `recall.feature`, but no scenario in `eval/scenarios/`. Add one scenario per control, in the style of s16. Each asserts only on state files: for `flow 4h`, `flow_until` is set and `resume` clears it; for `repetition intensive`, the profile value changes and nothing else does; for "later", `snoozed_until` is set from `default_snooze`. Do not change any assert in an existing scenario.

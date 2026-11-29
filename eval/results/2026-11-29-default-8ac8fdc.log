@@ -1,0 +1,17 @@
+── s16-interruptions-off (model: default)
+  turn 1: Welcome to **Save Point**. This repository is `github.com/octo/api` (ID `540b016418280e51939c`). The
+  turn 2: Setup skipped, so you're on the defaults: mixed goal, `new-engineer` difficulty, balanced depth, fee
+  turn 3: Interruptions are now off. Your profile has `interruption_style: manual_only`, so I'll never bring u
+  turn 4: Interruptions are back on. Your profile has `interruption_style: natural_boundaries`, so recall ques
+  turn 5: 💾 **Save point**  - **Closed:** nothing yet. You didn't answer q001, so I've deferred it: no verd
+  PASS: interruptions off stored manual_only
+  PASS: interruptions on restored natural_boundaries
+  PASS: final profile has natural_boundaries
+  PASS: repetition_mode untouched (adaptive)
+  PASS: daily_limit untouched (3)
+  PASS: questions_per_interruption untouched (1)
+  PASS: recall_intervals untouched (1,7,30,90)
+  PASS: repository untouched
+── s16-interruptions-off: PASS
+
+model=default  passed=1/1

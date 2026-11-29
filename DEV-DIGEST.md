@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (audit, items 71 to 73).
+Last updated: 2026-11-29 (item 71, s16 result recorded).
 
 ## On dev now
+
+- Evidence only: scenario 16 now has a recorded run in the results table, 1 of 1 passed on the default model. Nothing you run changed.
 
 - Docs only: a fresh audit found no code defect. It found two gaps in the measuring. Scenario 16 has no row in the results table (item 71). The `flow`, `resume`, `settings`, `repetition` and snooze controls have no eval scenario (item 72). Both need a model command line tool to finish. Nothing you run changed.
 
