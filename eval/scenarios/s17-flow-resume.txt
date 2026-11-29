@@ -1,0 +1,13 @@
+/save-point
+===
+skip
+===
+Please run /save-point flow 4h for me. Do not ask me a question in this turn. Just confirm the setting.
+===
+!!! mkdir -p "$STATE/snap" && cp "$STATE/scheduler.md" "$STATE/snap/scheduler-flow.md" && date -u +%s > "$STATE/snap/flow-at"
+===
+Now run /save-point resume. I mean the flow mode command, not resuming a session. Again, no question yet, just confirm.
+===
+!!! cp "$STATE/scheduler.md" "$STATE/snap/scheduler-resume.md" && cp "$STATE/profile.md" "$STATE/snap/profile-resume.md"
+===
+ok, done for now

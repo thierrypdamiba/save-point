@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (item 71, s16 result recorded).
+Last updated: 2026-11-29 (item 72, flow and repetition scenarios).
 
 ## On dev now
+
+- Tests only: two new eval scenarios check that `flow 4h` and `resume` set and clear the pause, and that `repetition intensive` and `adaptive` switch the mode and change nothing else. Both passed once, 2 of 2, and are in the results table. `settings` and snooze still have no scenario. Nothing you run changed.
 
 - Evidence only: scenario 16 now has a recorded run in the results table, 1 of 1 passed on the default model. Nothing you run changed.
 

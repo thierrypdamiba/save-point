@@ -1,0 +1,35 @@
+── s17-flow-resume (model: default)
+  turn 1: Welcome to Save Point. This is your first session. You have no saved state yet, so there are no pend
+  turn 2: I skipped setup and saved the defaults. You can run setup any time with `/save-point setup`.  Starti
+  turn 3: Flow mode is on until **2026-11-29 22:52 UTC**, 4 hours from now. Until then I won't send you any re
+  turn 4: Flow mode is off. Recall prompts can arrive unprompted again at natural moments, at most 3 a day and
+  turn 5: 💾 **Save point**  - **Closed this session:** nothing. q001 is deferred and was never answered, so
+  PASS: flow 4h stored a UTC instant (2026-11-29T22:52:08Z)
+  PASS: flow_until is about 4 hours ahead (14397s)
+  PASS: resume cleared flow_until
+  PASS: prompts_today still 0
+  PASS: last_prompt_at still empty
+  PASS: interruption_style untouched (natural_boundaries)
+  PASS: repetition_mode untouched (adaptive)
+  PASS: daily_limit untouched (3)
+  PASS: questions_per_interruption untouched (1)
+  PASS: recall_intervals untouched (1,7,30,90)
+  PASS: repository untouched
+── s17-flow-resume: PASS
+── s18-repetition-intensive (model: default)
+  turn 1: Welcome to **Save Point** 🎮. I couldn't find a profile, so this looks like your first session.  *
+  turn 2: Skipped. I saved your profile with the defaults (`setup_status: skipped`), and I won't offer setup a
+  turn 3: Repetition mode is now **intensive** (`repetition_mode: intensive_30d`). Each concept will come back
+  turn 4: Repetition mode is back to **adaptive** (`repetition_mode: adaptive`). Recall now uses the default i
+  turn 5: 💾 **Save point: `api`**  **This session:** nothing was closed. You hadn't answered q001 yet, so i
+  PASS: repetition intensive stored intensive_30d
+  PASS: repetition adaptive restored adaptive
+  PASS: final profile has adaptive
+  PASS: interruption_style untouched (natural_boundaries)
+  PASS: daily_limit untouched (3)
+  PASS: questions_per_interruption untouched (1)
+  PASS: recall_intervals untouched (1,7,30,90)
+  PASS: repository untouched
+── s18-repetition-intensive: PASS
+
+model=default  passed=2/2
