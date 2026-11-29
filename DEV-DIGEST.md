@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (contributing audit).
+Last updated: 2026-11-29 (contributing fix).
 
 ## On dev now
+
+- Docs and CI: `CONTRIBUTING.md` now tells outside contributors to read `AGENTS.md` and open pull requests against `dev`, and lists every test script. A new CI check keeps it that way. Nothing you run changed.
 
 - Docs only: a fresh audit found that `CONTRIBUTING.md` never tells an outside contributor to open pull requests against `dev`, and lists only some test scripts. Added as roadmap item 68, ready. Nothing you run changed.
 

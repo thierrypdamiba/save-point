@@ -4,6 +4,9 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 
 ## Unreleased
 
+### Docs
+- `CONTRIBUTING.md` now says to read `AGENTS.md`, branch from `dev` and open pull requests against `dev`, and it lists every test script. A new CI check, `scripts/check-contributing.sh`, fails if the file loses the `AGENTS.md` or `dev` text or omits any `scripts/test-*.sh`. 7 checks in `scripts/test-check-contributing.sh`. Nothing you run changed.
+
 ### Tests
 - New eval scenario `s16-interruptions-off`: `interruptions off` stores `manual_only` and `interruptions on` restores `natural_boundaries`, and nothing else in the profile changes. One run passed, 1 of 1, on the default model. No default behavior changed.
 

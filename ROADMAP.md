@@ -423,7 +423,7 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What to change: `CONTRIBUTING.md` never says to branch from `dev` and open the pull request against `dev`, and it never names `AGENTS.md`. A new contributor who follows it opens a pull request against the default branch. The Checks section also names 4 of the 14 `scripts/test-*.sh` files. Rewrite the section so it names `AGENTS.md`, the `dev` branch rule, and every test script. Add `scripts/check-contributing.sh` (with a test) that fails CI when `CONTRIBUTING.md` lacks `AGENTS.md` or `dev`, or omits any `scripts/test-*.sh` file. Found in the run 68 audit by reading the repository as an outside contributor would.
 - Who benefits: an engineer at a company who wants to send a fix, and the owner, who would otherwise get pull requests aimed at `main` that break the two-track rule.
 - How to verify: `sh scripts/test-check-contributing.sh` fails on today's `CONTRIBUTING.md` (14 scripts exist, the file names a few) and passes after the rewrite. The CI run shows the new step.
-- Size: small. Status: ready.
+- Size: small. Status: done (dev, see CHANGELOG). 7 checks in `scripts/test-check-contributing.sh`; the repository case failed on the old file (it named 4 of 15 test scripts, there are now 15 with the new one). The check matches script names, so a new `scripts/test-*.sh` must be added to `CONTRIBUTING.md`.
 
 ## Needs the owner
 
