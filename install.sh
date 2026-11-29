@@ -3,6 +3,7 @@
 # Usage: ./install.sh [--ref <tag|branch>] [claude|codex|goose|all]   (default: all detected hosts)
 #        --ref pins the install to a tag or branch: it always clones that ref, even from a checkout.
 #        --dry-run prints what would be written and writes nothing under HOME.
+#        --require-hook exits 1 if the recall hook could not be registered (the skill is still installed).
 #        ./install.sh --uninstall [claude|codex|goose|all]   (removes the skill and the recall hook entry;
 #                                                              never touches ~/.save-point)
 #   or:  curl -fsSL https://raw.githubusercontent.com/thierrypdamiba/save-point/main/install.sh | sh
@@ -12,10 +13,13 @@ set -eu
 mode=install
 ref=""
 dry=0
+require_hook=0
+hook_failed=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --uninstall) mode=uninstall; shift ;;
     --dry-run) dry=1; shift ;;
+    --require-hook) require_hook=1; shift ;;
     --version)
       # Version of the checkout this script sits in. Needs no HOME and writes nothing.
       v=$(sed -n 's/^[[:space:]]*"version":[[:space:]]*"\([^"]*\)".*/\1/p' "$(dirname "$0")/.claude-plugin/plugin.json" 2>/dev/null | head -1)
@@ -23,7 +27,7 @@ while [ $# -gt 0 ]; do
       echo "$v"; exit 0 ;;
     -h|--help)
       cat <<'U'
-Usage: ./install.sh [--ref <tag|branch>] [--dry-run] [claude|codex|goose|all]
+Usage: ./install.sh [--ref <tag|branch>] [--dry-run] [--require-hook] [claude|codex|goose|all]
        ./install.sh --version
        ./install.sh --uninstall [claude|codex|goose|all]
 
@@ -31,6 +35,8 @@ Installs the Save Point skill. With no host it installs for every host it finds.
 
   --ref <tag|branch>  pin the install to a tag or branch (always clones it)
   --dry-run           print what would be written and write nothing
+  --require-hook      exit 1 if the recall hook could not be registered;
+                      the skill is still installed and the note goes to stderr
   --uninstall         remove the skill and the recall hook entry (Claude Code)
                       Your records in ~/.save-point are never touched.
   --version           print the version of this checkout and exit
@@ -47,6 +53,7 @@ U
 done
 [ -z "$ref" ] || [ "$mode" = install ] || { echo "error: --ref does not apply to --uninstall" >&2; exit 1; }
 [ "$dry" = 0 ] || [ "$mode" = install ] || { echo "error: --dry-run does not apply to --uninstall" >&2; exit 1; }
+[ "$require_hook" = 0 ] || [ "$mode" = install ] || { echo "error: --require-hook does not apply to --uninstall" >&2; exit 1; }
 [ -n "${HOME:-}" ] || { echo "error: HOME is not set; the installer needs it to find your host folders" >&2; exit 1; }
 target=${1:-all}
 # Options go before the host. An option after it would otherwise be ignored, and
@@ -79,6 +86,18 @@ version=$(sed -n 's/^[[:space:]]*"version":[[:space:]]*"\([^"]*\)".*/\1/p' "$(di
 version=${version:-unknown}
 
 installed=0
+
+# Say that the recall hook was not registered. By default this is a note on
+# stdout and the exit status stays 0. With --require-hook it goes to stderr
+# and the run exits 1 at the end.
+hook_note() {
+  if [ "$require_hook" = 1 ]; then
+    echo "$1" >&2
+    hook_failed=1
+  else
+    echo "$1"
+  fi
+}
 
 install_to() {
   host=$1; base=$2
@@ -132,13 +151,13 @@ register_claude_hook() {
     return 0
   fi
   if ! command -v python3 >/dev/null 2>&1; then
-    echo "note: python3 not found — register the recall hook manually (snippet in the README)"
+    hook_note "note: python3 not found — register the recall hook manually (snippet in the README)"
     return 0
   fi
   # A literal $HOME keeps the settings file portable; the shell expands it
   # when the hook runs. The path is quoted so a HOME with a space still works.
   python3 - "$settings" '"$HOME/.claude/skills/save-point/scripts/check-due.sh"' <<'PY' 2>/dev/null \
-    || echo "note: could not update $settings safely — register the recall hook manually (snippet in the README)"
+    || hook_note "note: could not update $settings safely — register the recall hook manually (snippet in the README)"
 import json, os, sys, tempfile
 path, cmd = sys.argv[1], sys.argv[2]
 path = os.path.realpath(path)            # a symlinked settings file (dotfile managers) stays a symlink
@@ -248,5 +267,9 @@ fi
 if [ "$dry" = 1 ]; then
   echo "dry run done, nothing was written. Your records in ~/.save-point are never touched."
   exit 0
+fi
+if [ "$hook_failed" = 1 ]; then
+  echo "error: the recall hook was not registered (--require-hook). The skill is installed." >&2
+  exit 1
 fi
 echo "done — say /save-point inside any repository"

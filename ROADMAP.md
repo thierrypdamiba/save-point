@@ -429,7 +429,7 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What to change: when `install.sh` cannot update `settings.json` safely (for example the file is not valid JSON, or `hooks` is not an object), it prints a note on stdout, then prints `done`, and exits 0. Reproduced in the run 69 audit with a settings file holding `{ not json` and one holding `{"hooks":[]}`. An engineer reading the screen sees the note, but a device-management script sees success. Add an opt-in flag `--require-hook` that exits 1 in that case, send the note to stderr, and document the flag in `docs/teams.md`. Default exit codes stay as they are, so no existing user sees a change.
 - Who benefits: an IT admin who rolls Save Point out to many laptops with a script and needs a failure to show up in the rollout report.
 - How to verify: new cases in `scripts/test-install.sh`: with `--require-hook` and an invalid settings file the exit status is 1 and the skill folder is still installed; without the flag the exit status stays 0. `sh -n install.sh` and the CI run pass.
-- Size: small. Status: ready.
+- Size: small. Status: done (dev, see CHANGELOG). 19 new checks in `scripts/test-install.sh` (150 total); 8 of them fail on the old installer. Both bad files in the item exit 1 with the flag and 0 without. Covered: note on stderr, no `done` line, skill installed, settings bytes unchanged.
 
 ## Needs the owner
 

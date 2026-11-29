@@ -20,7 +20,7 @@ recall hook registered in ~/.claude/settings.json  (say 'interruptions off' to s
 done — say /save-point inside any repository
 ```
 
-Run `./install.sh --help` to see every flag and host. `./install.sh --version` prints the version of your checkout and installs nothing. `--dry-run` shows what an install would write and writes nothing.
+Run `./install.sh --help` to see every flag and host. `./install.sh --version` prints the version of your checkout and installs nothing. `--dry-run` shows what an install would write and writes nothing. `--require-hook` makes the installer exit 1 if it could not register the recall hook, which helps a rollout script see the failure.
 
 The recall hook is Claude Code only. It is a small script that reads scheduling data and tells the session when a question is due. It makes no network calls.
 

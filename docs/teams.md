@@ -48,6 +48,16 @@ cat ~/.claude/skills/save-point/VERSION
 
 Run `./install.sh --version` in a checkout to see which version it would install, without installing. Ask people to send you the contents of that `VERSION` file if you need to confirm. To upgrade or roll back, run the same command with another ref. Their `~/.save-point` is not touched. Tags exist only when the owner publishes one, so check the repository's tags before you promise a version.
 
+## Rolling out with a script
+
+Add `--require-hook` when a script installs Save Point on many machines:
+
+```sh
+./install.sh --require-hook claude
+```
+
+The installer copies the skill, then tries to register the recall hook in `~/.claude/settings.json`. If it cannot (the file is not valid JSON, `hooks` is not an object, or `python3` is missing), the default run prints a note and still exits 0. With `--require-hook` the note goes to stderr and the exit status is 1. The skill is still installed and the settings file is left as it was. Without the flag nothing changes. The flag does not apply to `--uninstall`.
+
 The curl one-liner in the README installs whatever is on `main` at that moment. For a team, clone the repository, review it, and run `./install.sh` from the checkout, or use `--ref`.
 
 ## If you are using the answers for research
