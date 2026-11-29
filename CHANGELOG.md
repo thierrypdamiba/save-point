@@ -11,6 +11,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 - CI now declares `permissions: contents: read` for the workflow. Before, the job token got the repository default. A new check, `scripts/check-workflow-permissions.sh`, fails CI if a workflow loses the block or grants a write scope. 7 checks in `scripts/test-check-workflow-permissions.sh`. Nothing you run changed.
 
 ### Docs
+- ROADMAP.md: new item 68. `CONTRIBUTING.md` does not mention the `dev` branch or `AGENTS.md`, and lists only some of the test scripts. No code changed. A probe of `check-due.sh` with odd values (`1.5h`, `+2`, a bad day, a bad month) found no defect.
 - ROADMAP.md: new items 64 (`install.sh --version`) and 65 (MCP skill digests hash decoded text, not file bytes), and a new question for the owner, item 12 (Dependabot, CODEOWNERS, branch protection). No code changed.
 
 ### Added
