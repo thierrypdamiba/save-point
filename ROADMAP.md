@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 59 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 61 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -371,6 +371,18 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: a case in `scripts/test-hash-source.sh` with a mode 000 file in a temp directory: exit 1, empty stdout, no snapshot written, one stderr line. It must run as a non-root user, because root can read any file, so the case should skip with a printed note when `id -u` is 0. Not reproduced yet: this audit ran as root and could not drop privileges, so the defect is from reading the code, not from a failing run.
 - Size: small. Status: done (dev, see CHANGELOG). The check is in the first loop, so nothing is printed or copied before the error. The test runs as user 65534 through `setpriv` when run as root, and skips with a note if that is not possible. It failed on the old script (printed a digest for the readable file) and passes now.
 
+### 60. Recall hook must read only ISO timestamps
+- What to change: `check-due.sh` passes `flow_until`, `last_prompt_at` and `next_due_at` to GNU `date -d`, which accepts words and loose numbers. Found in the run 61 audit by running the hook. `flow_until: tomorrow` silenced the hook for a due repository. `next_due_at: yesterday` made a repository due. `last_prompt_at: 5` read as 5 o'clock today. The skill writes `YYYY-MM-DDTHH:MM:SSZ` only. Make `iso_to_epoch` return 0 for any value that does not match that shape, as it already does for a value `date` cannot parse. Valid timestamps give the same output.
+- Who benefits: a person who hand-edits `scheduler.md` or `recall.md` and types a word. The result today depends on the `date` flavour, and macOS `date -j` reads the same file differently from Linux. The hook runs on every prompt.
+- How to verify: new cases in `scripts/test-reschedule.sh` for `tomorrow`, `yesterday`, `5` and `2026-11-30` (date only). The first fails on the current script (`tomorrow` mutes the hook). Valid ISO values in existing cases are unchanged. A date-only value changes from a read value to 0, so check that no existing case or doc writes one.
+- Size: small. Status: ready.
+
+### 61. Stats script counts skipped and deferred entries as closes (open question, no change yet)
+- What to change: `stats.sh` counts every heading status except `open`, `pending-evaluation` and `amended` as a close, so `skipped` and `deferred` entries raise `closes` and the HUD line `N closes`. SKILL.md says a skip or defer "ends work without a close". Found in the run 61 audit by feeding the script one entry of each status (`closes: 4`, with 1 skipped and 1 deferred). Decide whether `closes` should leave them out and report them on their own lines, and what the HUD should say. This changes a number shown to people and read by the study, so it waits for the owner.
+- Who benefits: a person who reads the HUD, and the study analyst who compares counts across versions.
+- How to verify: a `scripts/test-stats.sh` case with one entry of each status that matches the decision.
+- Size: small. Status: blocked on the owner (Needs the owner 11).
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
@@ -383,3 +395,4 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 8. What a non-numeric `daily_limit` such as `off`, `none` or `-1` should mean (item 38): no unsolicited prompts, or the default of 3. Today it is the default. It only affects hand-edited files.
 9. How the recall hook should behave when its nudge is not acted on (found in the run 40 audit). The hook writes nothing, and the skill updates `last_prompt_at` only when it delivers a question. If the agent holds back (tests failing, user mid-task), `last_prompt_at` does not move, so the nudge is added again on every later prompt until a question is delivered. That costs tokens and may annoy. Options: leave it (the hook stays write-free, as `docs/security-and-privacy.md` says), have the skill record a suppressed check in `scheduler.md` so the gap applies, or let the hook write one small stamp. The last two change delivery behavior and the hook's "writes nothing" statement, so this is yours to decide.
 10. Whether CI should run `npm audit --omit=dev --audit-level=high` (found in the run 54 audit). It would catch new advisories early, but it needs the network and would turn CI red on pull requests that did not cause the finding. A scheduled weekly job is another option.
+11. Whether `skipped` and `deferred` entries should count as closes in `stats.sh` and the HUD (item 61). Today they do, and SKILL.md says they are not closes. Changing it alters the HUD number and anything that compares counts across versions.
