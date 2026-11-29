@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (MCP digest bytes).
+Last updated: 2026-11-29 (CI token permissions).
 
 ## On dev now
+
+- Security, CI only: the CI workflow now asks for read-only access to the repository. Before, it used the repository default, which can allow writes. A new check fails CI if that setting is removed or a write scope is added. Nothing you run changed. Question 13 for you: pin CI actions to commit SHAs?
 
 - Fix: the MCP server's skill digests are now the hash of the file bytes, so `sha256sum` on a file matches the published digest. Today's files are plain text, so no digest changed.
 

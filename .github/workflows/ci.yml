@@ -5,6 +5,10 @@ on:
     branches: [main, dev]
   pull_request:
 
+# CI only reads the checkout. Without this block the token gets the repository default.
+permissions:
+  contents: read
+
 jobs:
   mcp-node20:
     # package.json says node >=20, so test the oldest supported Node too.
@@ -145,6 +149,8 @@ jobs:
         run: sh scripts/test-check-eval-claims.sh
       - name: verify script modes
         run: sh scripts/test-check-modes.sh
+      - name: verify workflow token permissions
+        run: sh scripts/test-check-workflow-permissions.sh
       - name: verify plugin install files
         run: sh scripts/test-check-plugin.sh
       - name: verify requirements section
