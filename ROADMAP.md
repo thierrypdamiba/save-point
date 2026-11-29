@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 61 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 62 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -382,6 +382,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: a person who reads the HUD, and the study analyst who compares counts across versions.
 - How to verify: a `scripts/test-stats.sh` case with one entry of each status that matches the decision.
 - Size: small. Status: blocked on the owner (Needs the owner 11).
+
+### 62. hash-source.sh must not change the mode of an existing snapshot folder
+- What to change: `hash-source.sh --snapshot <dir>` ran `chmod 700` on `<dir>` even when it already existed. `--snapshot .` set the current folder to 700. Found in the run 62 audit by passing `.` as the folder. Now only a folder the script creates is set to 700.
+- Who benefits: an agent or person who passes the wrong folder, such as a project root or a shared folder, and would otherwise lock other users out of it.
+- How to verify: `sh scripts/test-hash-source.sh` (12 check groups). The new group fails on the old script (`existing snapshot dir mode changed`).
+- Size: small. Status: done (dev, see CHANGELOG). An existing snapshot folder with loose permissions is now left as it is. The skill creates its folders under `~/.save-point` as 0700, so this only matters for a folder made by hand.
 
 ## Needs the owner
 

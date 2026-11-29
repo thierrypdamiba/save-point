@@ -25,8 +25,11 @@ for f in "$@"; do
 done
 
 if [ -n "$snap" ]; then
-  mkdir -p "$snap"
-  chmod 700 "$snap"
+  # Set 0700 only on a directory this run creates. An existing folder keeps its mode.
+  if [ ! -d "$snap" ]; then
+    mkdir -p "$snap"
+    chmod 700 "$snap"
+  fi
 fi
 
 for f in "$@"; do
