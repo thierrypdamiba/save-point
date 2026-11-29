@@ -395,6 +395,18 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-check-plugin.sh` passes on the repo and fails on each broken copy. The new CI step runs both scripts.
 - Size: small. Status: done (dev, see CHANGELOG). 11 checks in `scripts/test-check-plugin.sh`. The check needs python3, which is present on CI runners; it is not a runtime need.
 
+### 64. Installer should print its version without installing
+- What to change: `install.sh --version` should print the version of the source it would install (the value `--dry-run` already reads from `.claude-plugin/plugin.json`) and exit 0. Today it prints `unknown host: --version (use claude, codex, goose, or all)` and exits 1. Found in the run 64 audit by running the installer as a new user with each common flag. `--help` and `--dry-run` are unchanged.
+- Who benefits: an admin who downloads `install.sh` and wants to confirm which version it is before running it on a team's machines, and a new person who types `--version` first.
+- How to verify: a new case in `scripts/test-install.sh`: `--version` prints one line holding the plugin.json version, exits 0, and writes nothing under HOME. It fails on the current script (exit 1). The usage text in `--help` and `docs/teams.md` name the flag.
+- Size: small. Status: ready.
+
+### 65. MCP skill digests must hash file bytes, not decoded text
+- What to change: `mcp-server/src/skill-catalog.ts` reads each skill file as a UTF-8 string and hashes `Buffer.from(content, "utf8")`. A byte that is not valid UTF-8 becomes U+FFFD, so the published `sha256:` digest is not the digest of the file on disk. Reproduced with node: bytes `61 ff 62` give `01ce0241...` as a file and `05087813...` through the string. Read the file as a Buffer, hash the Buffer, and decode it for the resource text separately. Every file in the skill today is plain text, so published digests do not change.
+- Who benefits: a security reviewer who checks the published digests against the files with `sha256sum`, and a maintainer who ever adds a non-text asset to the skill folder.
+- How to verify: a new test in `mcp-server/test/catalog.test.ts` that points the server at a temp skill folder holding a file with an invalid byte and compares the listed digest with `createHash` over the raw bytes. It fails on the current code. The existing 13 tests still pass, and the digests of the real skill files are the same before and after.
+- Size: small. Status: ready.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
@@ -408,3 +420,4 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 9. How the recall hook should behave when its nudge is not acted on (found in the run 40 audit). The hook writes nothing, and the skill updates `last_prompt_at` only when it delivers a question. If the agent holds back (tests failing, user mid-task), `last_prompt_at` does not move, so the nudge is added again on every later prompt until a question is delivered. That costs tokens and may annoy. Options: leave it (the hook stays write-free, as `docs/security-and-privacy.md` says), have the skill record a suppressed check in `scheduler.md` so the gap applies, or let the hook write one small stamp. The last two change delivery behavior and the hook's "writes nothing" statement, so this is yours to decide.
 10. Whether CI should run `npm audit --omit=dev --audit-level=high` (found in the run 54 audit). It would catch new advisories early, but it needs the network and would turn CI red on pull requests that did not cause the finding. A scheduled weekly job is another option.
 11. Whether `skipped` and `deferred` entries should count as closes in `stats.sh` and the HUD (item 61). Today they do, and SKILL.md says they are not closes. Changing it alters the HUD number and anything that compares counts across versions.
+12. Whether to add `.github/dependabot.yml` (npm for `mcp-server`, and GitHub Actions) with `target-branch: dev`, and `.github/CODEOWNERS` that names you for `install.sh`, `hooks/`, `.claude-plugin/` and `save-point/scripts/`. Both are repository settings for you to own. Dependabot opens its own pull requests, so it changes how much noise the repository makes. Branch protection on `main` (a required review and required CI) is also a setting only you can turn on. Found in the run 64 audit.
