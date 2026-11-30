@@ -221,6 +221,23 @@ rm -f "$S/scheduler.md"
 printf '\357\273\277---\ninterruption_style: natural_boundaries\n---\n' > "$S/profile.md"
 chk "BOM profile, natural_boundaries" nudge
 rm -f "$S/profile.md"
+# A fence line with trailing spaces or a tab must still open and close the frontmatter. Before the fix
+# the opt-outs below were read as missing and the hook still nudged.
+rm -f "$S/profile.md" "$S/scheduler.md"
+printf -- '---\nrepository_name: a\nnext_due_at: 2020-01-01T00:00:00Z\n---\n' > "$S/repositories/x/recall.md"
+printf -- '--- \ninterruption_style: manual_only\n---\n' > "$S/profile.md"
+chk "fence trailing space, manual_only" quiet
+printf -- '---\t\ninterruption_style: manual_only\n---  \n' > "$S/profile.md"
+chk "fence trailing tab and spaces, manual_only" quiet
+printf -- '---  \r\ndaily_limit: 0\r\n---  \r\n' > "$S/profile.md"
+chk "fence trailing space with CRLF, daily_limit 0" quiet
+rm -f "$S/profile.md"
+printf -- '--- \nprompt_date: %s\nprompts_today: 3\n---\n' "$(date +%Y-%m-%d)" > "$S/scheduler.md"
+chk "scheduler fence trailing space, daily cap reached" quiet
+rm -f "$S/scheduler.md"
+printf -- '--- \ninterruption_style: natural_boundaries\n---\n' > "$S/profile.md"
+chk "fence trailing space, natural_boundaries" nudge
+rm -f "$S/profile.md"
 # The hook output must be valid JSON whatever a repository_name holds: quotes, backslashes,
 # angle brackets, UTF-8 and control bytes. A broken line here would reach every prompt.
 if command -v python3 >/dev/null 2>&1; then

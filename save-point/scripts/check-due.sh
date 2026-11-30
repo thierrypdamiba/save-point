@@ -24,7 +24,9 @@ frontmatter() {
   awk -v key="$2" '
     FNR == 1 { sub(/^\357\273\277/, "") }
     { sub(/\r$/, "") }
-    /^---$/ { fence++; next }
+    # A fence with trailing spaces or tabs (an editor adds them) is still a fence. Left unread, every
+    # setting read as missing and a `manual_only` opt-out was ignored.
+    /^---[ \t]*$/ { fence++; next }
     fence == 1 && index($0, key ":") == 1 {
       sub(/^[^:]*:[ ]*/, ""); sub(/[ \t]+$/, ""); print; exit
     }
