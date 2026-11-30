@@ -529,6 +529,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-reschedule.sh` has 5 new checks (profile and scheduler, space, tab, CRLF). The first fails on the old script.
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment. Not run on macOS (the awk pattern `[ \t]` is plain awk, already used elsewhere in the script). Left alone: a key with leading spaces, a different case, or a space before the colon is still read as missing. Those are different YAML keys or nesting, so reading them would be a guess.
 
+### 87. Audit note: sixth pass that found no defect (no change)
+- What was tried on 2026-11-30 (run after item 86): every `scripts/test-*.sh` and `scripts/check-*.sh` (25 scripts, all exit 0); `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); `check-due.sh` with two due repositories whose folder name holds a double quote and a backslash, and whose `repository_name` holds a quote, a backslash and a tab (output parsed as valid JSON, tab dropped); `check-due.sh` with a one-byte `profile.md`. Nothing to fix. Evals not run in this environment.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
