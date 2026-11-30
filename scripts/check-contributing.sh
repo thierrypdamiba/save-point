@@ -1,6 +1,7 @@
 #!/bin/sh
 # Fails when CONTRIBUTING.md does not name AGENTS.md, does not name the dev branch,
-# or omits any scripts/test-*.sh file. A contributor who follows a stale file
+# or omits any scripts/test-*.sh file, or when the public-issue notice is missing from
+# CONTRIBUTING.md or from an issue template. A contributor who follows a stale file
 # opens a pull request against the wrong branch or skips a check.
 # Usage: sh scripts/check-contributing.sh [repo-root]   (default: the repository this script is in)
 set -eu
@@ -10,6 +11,15 @@ f="$root/CONTRIBUTING.md"
 bad=0
 grep -q 'AGENTS\.md' "$f" || { echo "MISSING AGENTS.md"; bad=1; }
 grep -Eq '`dev`' "$f" || { echo "MISSING dev branch rule (name \`dev\` in backticks)"; bad=1; }
+notice='Issues here are public'
+grep -qF "$notice" "$f" || { echo "MISSING public-issue notice in CONTRIBUTING.md"; bad=1; }
+tpls=0
+for t in "$root"/.github/ISSUE_TEMPLATE/*.md; do
+  [ -f "$t" ] || continue
+  tpls=$((tpls + 1))
+  grep -qF "$notice" "$t" || { echo "MISSING public-issue notice in $(basename "$t")"; bad=1; }
+done
+[ "$tpls" -gt 0 ] || { echo "MISSING issue templates under $root/.github/ISSUE_TEMPLATE"; bad=1; }
 n=0
 for t in "$root"/scripts/test-*.sh; do
   [ -f "$t" ] || continue
