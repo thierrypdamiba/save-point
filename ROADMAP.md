@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 83 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 84 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -511,6 +511,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: the notice appears in the three files, and the new check fails on a copy of the template without it and passes on the repository. `sh scripts/test-check-contributing.sh` still passes.
 - Size: small. Status: done (dev, see CHANGELOG). The notice reads "Issues here are public." It is in both templates, `CONTRIBUTING.md` and `docs/security-and-privacy.md`. `check-contributing.sh` fails if it is missing from `CONTRIBUTING.md` or any template. `test-check-contributing.sh` has 10 checks (3 new, and those 3 fail on the old check).
 
+### 84. Recall hook reads only `Nm` and `Nh` for minimum_gap (open question, no change yet)
+- What to change: `minimum_gap: 1h30m`, `2d`, `90` and `1.5h` are all read as the 90 minute default, and `profile.md` lists only `90m` as an example. Found in the 2026-11-30 audit by running the hook with `1h30m` and 100 minutes since the last prompt: the hook nudged, which a 2 hour gap would not. Decide whether to document the two legal forms in `profile.md`, accept more forms, or read an unknown form as no unsolicited prompts (as items 31 and 32 do). Then test it. Not changed here because it touches a scheduling default.
+- Who benefits: a person or team admin who sets a longer gap in a natural way and gets more prompts than they asked for, with no message.
+- How to verify: cases in `scripts/test-reschedule.sh` for `1h30m`, `2d`, `90` and `1.5h` that match the decision.
+- Size: small. Status: blocked on the owner (Needs the owner 14).
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
@@ -526,3 +532,4 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 11. Whether `skipped` and `deferred` entries should count as closes in `stats.sh` and the HUD (item 61). Today they do, and SKILL.md says they are not closes. Changing it alters the HUD number and anything that compares counts across versions.
 12. Whether to add `.github/dependabot.yml` (npm for `mcp-server`, and GitHub Actions) with `target-branch: dev`, and `.github/CODEOWNERS` that names you for `install.sh`, `hooks/`, `.claude-plugin/` and `save-point/scripts/`. Both are repository settings for you to own. Dependabot opens its own pull requests, so it changes how much noise the repository makes. Branch protection on `main` (a required review and required CI) is also a setting only you can turn on. Found in the run 64 audit.
 13. Whether CI actions should be pinned to full commit SHAs instead of `@v4` tags (found in the run 65 audit). SHA pins stop a moved tag from changing what CI runs, but they need a lookup of each SHA and a way to update them, which is usually Dependabot (see item 12). The actions used are `actions/checkout` and `actions/setup-node`, both from GitHub.
+14. What an unrecognized `minimum_gap` such as `1h30m`, `2d` or `90` should mean (item 84): the 90 minute default (today), no unsolicited prompts, or more accepted forms. It only affects hand-edited files.
