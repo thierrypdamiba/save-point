@@ -308,3 +308,31 @@ printf -- '---\nrepository_name: bad\nnext_due_at: 2020-13-45T99:99:99Z\n---\n' 
 printf -- '---\nrepository_name: due\nnext_due_at: "2020-01-01T00:00:00Z" # note\n---\n' > "$S2/repositories/due/recall.md"
 out=$(SAVE_POINT_HOME=$S2 sh save-point/scripts/check-due.sh)
 case "$out" in *'1 repository/ies (due)'*) ;; *) echo "FAIL due repository missed or bad date counted: $out"; exit 1 ;; esac
+# Every input of reschedule.sh against an independent model of the SKILL.md "Schedule recall" rules.
+# The model is written as a table of rules, not a copy of the script, so a drift in either one fails.
+matrix=0
+for list in "" "1, 3, 7, 14, 90" "45, 90" "5"; do
+  for stage in 0 1 2 3 4 5 6 7; do
+    for quality in untested solid shaky failed superseded; do
+      for assisted in true false; do
+        for imp in 1 2 3 4 5; do
+          want=$(awk -v list="${list:-1 7 30 90}" -v stage="$stage" -v q="$quality" -v a="$assisted" -v imp="$imp" 'BEGIN {
+            gsub(/,/, " ", list); n = split(list, d, " "); last = n - 1
+            if (stage > last) stage = last
+            if (q == "superseded") stage = 0
+            else if (q == "failed") stage = (stage > 0 ? stage - 1 : 0)
+            else if (a == "true") stage = stage
+            else if (q == "solid") stage = (stage < last ? stage + 1 : last)
+            if (imp >= 4) { cap = 0; for (i = 0; i < n; i++) if (d[i + 1] <= 30) cap = i; if (stage > cap) stage = cap }
+            days = d[stage + 1]
+            if (imp >= 4 && days > 30) days = 30
+            print stage, days }')
+          if [ -n "$list" ]; then got=$(sched "$stage" "$quality" "$assisted" "$imp" "$list"); else got=$(sched "$stage" "$quality" "$assisted" "$imp"); fi
+          test "$got" = "$want" || { echo "FAIL reschedule matrix '$list' $stage $quality $assisted $imp: got '$got', want '$want'"; exit 1; }
+          matrix=$((matrix + 1))
+        done
+      done
+    done
+  done
+done
+echo "reschedule matrix: $matrix cases matched the SKILL.md rules"
