@@ -529,6 +529,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-reschedule.sh` has 5 new checks (profile and scheduler, space, tab, CRLF). The first fails on the old script.
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment. Not run on macOS (the awk pattern `[ \t]` is plain awk, already used elsewhere in the script). Left alone: a key with leading spaces, a different case, or a space before the colon is still read as missing. Those are different YAML keys or nesting, so reading them would be a guess.
 
+### 87. Audit note: sixth pass that found no defect (no change)
+- What was tried on 2026-11-30 (run after item 86): every `scripts/test-*.sh` and `scripts/check-*.sh` (25 scripts, all exit 0); `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); `check-due.sh` with two due repositories whose folder name holds a double quote and a backslash, and whose `repository_name` holds a quote, a backslash and a tab (output parsed as valid JSON, tab dropped); `check-due.sh` with a one-byte `profile.md`. Nothing to fix. Evals not run in this environment.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
@@ -545,8 +550,3 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 12. Whether to add `.github/dependabot.yml` (npm for `mcp-server`, and GitHub Actions) with `target-branch: dev`, and `.github/CODEOWNERS` that names you for `install.sh`, `hooks/`, `.claude-plugin/` and `save-point/scripts/`. Both are repository settings for you to own. Dependabot opens its own pull requests, so it changes how much noise the repository makes. Branch protection on `main` (a required review and required CI) is also a setting only you can turn on. Found in the run 64 audit.
 13. Whether CI actions should be pinned to full commit SHAs instead of `@v4` tags (found in the run 65 audit). SHA pins stop a moved tag from changing what CI runs, but they need a lookup of each SHA and a way to update them, which is usually Dependabot (see item 12). The actions used are `actions/checkout` and `actions/setup-node`, both from GitHub.
 14. What an unrecognized `minimum_gap` such as `1h30m`, `2d` or `90` should mean (item 84): the 90 minute default (today), no unsolicited prompts, or more accepted forms. It only affects hand-edited files.
-
-### 87. Audit note: sixth pass that found no defect (no change)
-- What was tried on 2026-11-30 (run after item 86): every `scripts/test-*.sh` and `scripts/check-*.sh` (25 scripts, all exit 0); `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); `check-due.sh` with two due repositories whose folder name holds a double quote and a backslash, and whose `repository_name` holds a quote, a backslash and a tab (output parsed as valid JSON, tab dropped); `check-due.sh` with a one-byte `profile.md`. Nothing to fix. Evals not run in this environment.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
