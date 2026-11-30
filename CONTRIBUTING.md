@@ -9,6 +9,7 @@ The scenarios in [`save-point/features/`](save-point/features) are the behavior 
 ## What's most useful
 
 - **War stories.** You ran it and the model leaked an answer, mislabeled assisted work, graded drift as forgetting, interrupted you mid-debug? That's a contract violation, so open an issue with the transcript. These are gold: each one becomes an eval scenario.
+  - **Issues here are public.** Before you paste a transcript or state file, remove file paths, repository names, client names and any answer you would not publish. Save Point's state files hold a map of each codebase's sensitive paths. For a security problem, do not open an issue. Follow [`SECURITY.md`](SECURITY.md).
 - **Eval scenarios.** [`eval/README.md`](eval/README.md) documents the harness (scripted turns, mechanical asserts on state files, harness actions for simulating time and code drift). Nearly every `@integrity` scenario is convertible, and coverage of a new one is a great first PR.
 - **Host reports.** Codex and Goose installs are wired but less battle-tested than Claude Code. A session report covering what worked and what didn't moves them forward.
 

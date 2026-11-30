@@ -36,6 +36,10 @@ Save Point does not write into the repository or document folder you are being q
 
 The helper scripts `check-due.sh`, `derive-repo-id.sh`, `reschedule.sh`, `check-persona.sh`, `stats.sh` and `hash-answer.sh` write nothing to disk.
 
+## Before you report a problem
+
+Issues and pull requests in this repository are public. Transcripts and state files (`savepoint.md`, `recall.md`) can hold file paths, repository names and your answers. Remove anything you would not publish before you paste it. Report a security problem through `SECURITY.md`, not as an issue.
+
 ## What it sends
 
 Nothing, by itself. There is no telemetry and no account. The scripts and the MCP server contain no network code. CI fails if a script in `save-point/scripts/`, `scripts/` or `hooks/` uses a network tool, or if the MCP server source imports a network or process module (step "verify no network use").

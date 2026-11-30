@@ -3,6 +3,8 @@ name: Contract violation (war story)
 about: The model broke a Save Point rule — leaked an answer, mislabeled work, interrupted badly
 labels: contract-violation
 ---
+**Issues here are public.** Before you paste anything, remove file paths, repository names, client names and any answer you would not publish. For a security problem, do not open an issue. Follow SECURITY.md in the repository.
+
 
 **What happened**
 
