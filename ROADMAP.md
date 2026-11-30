@@ -493,6 +493,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 81. DEV-DIGEST.md is no longer a two minute read
+- What to change: `DEV-DIGEST.md` has about 90 bullets in 126 lines, in no clear order. Sections such as "Decisions waiting for you" and "Next up" sit in the middle of the list, and audit-only notes are mixed with real changes. Rewrite it as a short summary grouped by kind (new options, fixes, CI and tests, docs), with counts, one line per group of related changes, and the decisions for the owner first. Keep every user visible change findable by its roadmap item number. Do not drop CHANGELOG.md entries. Add a rule to AGENTS.md or the digest header that new runs add one line to the right group and do not append audit-only passes.
+- Who benefits: the owner, who has two minutes to decide whether to promote `dev` to `main`, and cannot find the behavior changes among audit notes.
+- How to verify: the file is under 60 lines, every item that changes behavior (new flags, fixes) is named with its roadmap number, and the "Decisions" section comes first. A reader can list the behavior changes in two minutes.
+- Size: small. Status: ready. Found in the 2026-11-30 audit (run after item 80).
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
