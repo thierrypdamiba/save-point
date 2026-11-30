@@ -477,6 +477,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 78. Audit note: fourth pass that found no defect (no change)
+- What was tried on 2026-11-30 (run after item 77): `reschedule.sh` with no arguments, a dash, a word, a bad flag value, importance 0, 9 and `3x`, stage 0 and 99, and interval lists `1,2,x`, `0,1,2` and `,` (each gave the documented usage or interval message, and valid input gave a stage and a UTC date); `hash-answer.sh` with CRLF, a bare `>` line, empty input and a missing file (CRLF and LF digests match, empty and `>` match the empty digest as documented, a missing file exits 1); `stats.sh` on an empty folder, a missing folder and no argument (zero counts, exit 1 with a message, exit 1 with usage); `check-due.sh` with an empty state folder and a missing one (no output, exit 0). Baseline: `mcp-server` check clean, 14 of 14 tests pass. Nothing to fix. The scripts have now had four passes, so the next audit should look elsewhere (for example the eval harness on a second model, which needs the owner to choose one).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

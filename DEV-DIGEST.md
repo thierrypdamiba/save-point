@@ -2,10 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-29 (item 77, audit note).
+Last updated: 2026-11-30 (item 78, audit note).
 
 ## On dev now
 
+- Docs only: a fourth audit pass (scheduling, hashing, stats and due-check scripts with odd input) found no defect. Nothing you run changed.
 - Docs only: a third audit pass (repeated host names in the installer, odd input to the persona script) found no defect. No ready items are left. Nothing you run changed.
 
 - New: `./install.sh claude codex` installs for two or three hosts in one command, and the same works for `--uninstall` and `--dry-run`. A wrong name stops the run before anything is written. Options still go before the host names. Single-host use is unchanged.
