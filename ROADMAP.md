@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 86 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 88 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -533,6 +533,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What was tried on 2026-11-30 (run after item 86): every `scripts/test-*.sh` and `scripts/check-*.sh` (25 scripts, all exit 0); `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); `check-due.sh` with two due repositories whose folder name holds a double quote and a backslash, and whose `repository_name` holds a quote, a backslash and a tab (output parsed as valid JSON, tab dropped); `check-due.sh` with a one-byte `profile.md`. Nothing to fix. Evals not run in this environment.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 88. Recall hook cost grows with the number of repositories (measured)
+- What to change: `check-due.sh` runs on every prompt and starts about four processes per repository folder (a subshell, `awk`, `sed`, `date`), even when that repository is not due. Measured on 2026-11-30 on this Linux container with a fresh state folder of repositories that are not due: 10 repositories 0.08 s, 50 repositories 0.26 s, 100 repositories 0.50 s, and 400 due repositories 3.5 s, each run once. About 5 ms per repository: `date` about 1.5 ms, `awk` plus `sed` about 2.5 ms. Cut the per-repository work for a repository that is not due. ISO timestamps in the one accepted shape sort as text, so compare the value with the current UTC time as text and skip the `date` call and the `sed` pass. Read the name only for a due repository, as the script does now. Then say in `docs/security-and-privacy.md` or `docs/teams.md` that the hook reads every `recall.md` on each prompt, with the measured numbers. The nudge text, the five name limit and every quiet rule must not change.
+- Who benefits: a consultant or team member with many repositories under `~/.save-point`, who pays this delay before every prompt, and an admin who must tell a team what the hook costs.
+- How to verify: a timing case is flaky in CI, so verify by count instead: a test wraps `date` in a stub that counts calls and checks that 50 not-due repositories cause no `date` call per repository. All 25 existing scripts still pass, including every case in `scripts/test-reschedule.sh`, and the hook output is byte-identical for the same fixtures before and after. Report the new timings from the same fixture.
+- Size: small. Status: ready. Found in the 2026-11-30 audit by timing the hook with many repositories. Timings are one run on one machine, not a benchmark. Not run on macOS.
 
 ## Needs the owner
 
