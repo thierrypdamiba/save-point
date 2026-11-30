@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-30 (item 78, audit note).
+Last updated: 2026-11-30 (item 79, README fix).
 
 ## On dev now
+
+- Docs only: the README install section now says you can name more than one host. Nothing you run changed.
 
 - Docs only: a fourth audit pass (scheduling, hashing, stats and due-check scripts with odd input) found no defect. Nothing you run changed.
 - Docs only: a third audit pass (repeated host names in the installer, odd input to the persona script) found no defect. No ready items are left. Nothing you run changed.

@@ -482,6 +482,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 79. README install section must say that more than one host can be named
+- What to change: the README said "pick one" host. The installer takes one or more (item 76). Say so, with an example.
+- Who benefits: an admin who reads only the README and would loop the installer once per host.
+- How to verify: the README shows `./install.sh claude codex`, and `sh scripts/test-install.sh` still passes, which covers that command.
+- Size: small. Status: done (dev, see CHANGELOG). Found in the item 77 audit note.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
