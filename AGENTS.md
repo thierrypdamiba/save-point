@@ -29,3 +29,7 @@ Promotion is a pull request from `dev` into `main`, opened and merged by the own
 ## The research study
 
 The README describes a planned study. A study needs a fixed version of the tool. Do not change question selection, grading, scheduling defaults, or record formats in a way that would make results from two versions hard to compare, without flagging it under "Needs the owner".
+
+## The owner digest
+
+`DEV-DIGEST.md` stays under 60 lines. Add one line to the right group with the roadmap item number. Do not append audit-only passes to it.

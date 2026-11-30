@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- `DEV-DIGEST.md` rewritten as a grouped summary under 60 lines, decisions first, every behavior change named by roadmap number. Roadmap item 81 done. Docs only.
 - Roadmap item 81 added: the owner digest has grown too long to read in two minutes. Docs only.
 - Roadmap item 80: a fifth audit pass found no defect. Docs only.
 - README install section now says that more than one host can be named, with an example. Docs only.
