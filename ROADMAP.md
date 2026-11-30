@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 88 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 91 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -550,6 +550,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: a person whose due dates come from this script, and the study owner, since a drift between SKILL.md and the script would change when questions return.
 - How to verify: `sh scripts/test-reschedule.sh` prints `reschedule matrix: 1600 cases matched the SKILL.md rules`. Two changes to the script (importance cap from 4 to 5, day cap test changed to 60) each made the suite fail. No mismatch was found on the current script.
 - Size: small. Status: done (dev, see CHANGELOG). The suite now takes about 30 s. Evals not run in this environment.
+
+### 91. Eval harness must notice a write to the real state folder
+- What to change: `eval/run.sh` tells the model to use a sandbox state folder but runs it with the real `HOME` and Bash access. AGENTS.md rule 7 says to check the real `~/.save-point` before and after, and nothing did. Now the script fingerprints the real folder (names, owners, sizes, times, checksums) before the first scenario and after the last, and exits 3 with a message if it differs. Found in a fresh audit by reading the harness against AGENTS.md.
+- Who benefits: a contributor who runs evals on a machine where they keep real Save Point records. A model that ignored the sandbox path would have changed those records with no sign.
+- How to verify: `sh scripts/test-eval-run-args.sh` runs 19 checks with a stub `claude`. 5 fail on the old script: a write, a new folder, a removed folder, and a created folder when none existed.
+- Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment (no `claude` tool). A person using Save Point in another window during a run would cause a false alarm. The message says to check the folder.
 
 ## Needs the owner
 

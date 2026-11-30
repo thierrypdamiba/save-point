@@ -10,6 +10,8 @@ MODEL=<model> ./run.sh   # measure a specific model
 
 Every scenario name is checked before the first model call. An unknown name, or an option such as `--bogus`, stops the run with exit 2 and a usage line. `./run.sh --help` prints the usage and needs no `claude` login.
 
+The harness also compares your real state folder (`$SAVE_POINT_HOME`, or `~/.save-point`) before and after the run. If a model wrote there instead of the sandbox, the run exits 3 and names the folder. Scenario results are still printed first.
+
 Output ends with a per-model pass rate (`model=… passed=N/M`). Publishing these per model is the roadmap answer to "the contract is only as strong as the host model", which is to measure it rather than assert it.
 
 Record a finished run with `./run.sh 2>&1 | tee run.log` then `./record-results.sh run.log <model id>`. This adds a row to `RESULTS.md` and keeps the raw log in `results/`.
