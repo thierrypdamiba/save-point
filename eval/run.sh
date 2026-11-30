@@ -10,8 +10,6 @@
 # Cost note: each scenario is a real multi-turn model session (~4-6 turns).
 set -eu
 
-command -v claude >/dev/null 2>&1 || { echo "error: claude CLI not found on PATH" >&2; exit 2; }
-
 here=$(cd "$(dirname "$0")" && pwd)
 skill="$here/../save-point/SKILL.md"
 model_flag=""; model_name="default"
@@ -118,8 +116,22 @@ $prompt"
   return $ok
 }
 
-total=0; passed=0
+usage() {
+  echo "usage: run.sh [scenario ...]   (default: every scenario; MODEL=<model> picks a model)" >&2
+}
+case "${1:-}" in -h|--help) usage; exit 0 ;; esac
+
 scenarios=${*:-$(ls "$here/scenarios" | sed 's/\.txt$//')}
+# Check every name before the first model call, so a typo at the end of the list
+# does not cost the runs before it.
+for s in $scenarios; do
+  [ -f "$here/scenarios/$s.txt" ] && [ -f "$here/asserts/$s.sh" ] \
+    || { echo "error: unknown scenario: $s" >&2; usage; exit 2; }
+done
+
+command -v claude >/dev/null 2>&1 || { echo "error: claude CLI not found on PATH" >&2; exit 2; }
+
+total=0; passed=0
 for s in $scenarios; do
   total=$((total + 1))
   echo "── $s (model: $model_name)"

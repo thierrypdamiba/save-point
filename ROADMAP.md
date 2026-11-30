@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 74 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 82 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -498,6 +498,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the owner, who has two minutes to decide whether to promote `dev` to `main`, and cannot find the behavior changes among audit notes.
 - How to verify: the file is under 60 lines, every item that changes behavior (new flags, fixes) is named with its roadmap number, and the "Decisions" section comes first. A reader can list the behavior changes in two minutes.
 - Size: small. Status: done (dev, see CHANGELOG). The digest is 62 lines (was 126), grouped, with decisions first.
+
+### 82. Eval harness must check scenario names before it spends tokens
+- What to change: `eval/run.sh` treated every argument as a scenario name and only found a bad one when it reached it. `./run.sh s01 s02 typo` ran two model sessions, then reported `passed=2/3`. `./run.sh --help` was read as a scenario name and ended in `FAIL` and `passed=0/1`. Now every name is checked first, an unknown name or option exits 2 with a usage line, and `--help` prints usage and exits 0 without needing `claude`. Valid runs are unchanged. Found in the run 82 audit by running the harness as a new contributor would.
+- Who benefits: a contributor who runs a few scenarios before a pull request. Each scenario is a real multi-turn model session, so a typo at the end of the list cost the runs before it.
+- How to verify: `sh scripts/test-eval-run-args.sh` runs 11 checks with a stub `claude`. On the old script 8 fail, including that the stub was called before the typo was found.
+- Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment: the change touches only argument handling, which the stub covers.
 
 ## Needs the owner
 

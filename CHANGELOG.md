@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- `eval/run.sh` now checks every scenario name before the first model call. An unknown name or option stops the run with exit 2 and a usage line, and `--help` prints usage without needing `claude`. Valid runs are unchanged. Before, `./run.sh s01 s02 typo` ran two model sessions first. Roadmap item 82. 11 checks in the new `scripts/test-eval-run-args.sh`, run in CI.
 - `DEV-DIGEST.md` rewritten as a grouped summary under 60 lines, decisions first, every behavior change named by roadmap number. Roadmap item 81 done. Docs only.
 - Roadmap item 81 added: the owner digest has grown too long to read in two minutes. Docs only.
 - Roadmap item 80: a fifth audit pass found no defect. Docs only.
