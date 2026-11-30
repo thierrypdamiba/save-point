@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-30 (item 80, audit note).
+Last updated: 2026-11-30 (item 81, audit).
 
 ## On dev now
+
+- Docs only: a sixth audit looked at this digest itself. It is too long to read in two minutes. Added roadmap item 81 to shorten it. Nothing you run changed.
 
 - Docs only: a fifth audit pass (all test and check scripts, the MCP server tests, every quickstart step in a clean home folder) found no defect. Nothing you run changed.
 
