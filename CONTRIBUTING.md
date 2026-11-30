@@ -33,6 +33,7 @@ Read [`AGENTS.md`](AGENTS.md) first. Branch from `dev` and open your pull reques
   - `test-install.sh`
   - `test-persona.sh`
   - `test-record-results.sh`
+  - `test-eval-run-args.sh`
   - `test-repo-id.sh`
   - `test-reschedule.sh`
   - `test-stats.sh`

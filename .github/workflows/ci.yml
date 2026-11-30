@@ -118,6 +118,8 @@ jobs:
           grep -q 'docs/teams.md' README.md
       - name: verify eval results recorder
         run: sh scripts/test-record-results.sh
+      - name: verify eval harness argument handling
+        run: sh scripts/test-eval-run-args.sh
       - name: verify state format doc matches the templates
         run: |
           f=docs/state-formats.md
