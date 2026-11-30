@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 82 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 83 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -504,6 +504,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: a contributor who runs a few scenarios before a pull request. Each scenario is a real multi-turn model session, so a typo at the end of the list cost the runs before it.
 - How to verify: `sh scripts/test-eval-run-args.sh` runs 11 checks with a stub `claude`. On the old script 8 fail, including that the stub was called before the typo was found.
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment: the change touches only argument handling, which the stub covers.
+
+### 83. Issue templates and CONTRIBUTING must warn before a person pastes state files
+- What to change: `.github/ISSUE_TEMPLATE/contract-violation.md` asks for a transcript and for entries from `~/.save-point/repositories/<id>/savepoint.md` or `recall.md`. `CONTRIBUTING.md` line 11 asks for "the transcript". `SKILL.md` says those files are "a map of each codebase's sensitive paths", and the issues are public. Neither file warns about this. Add a short notice to the template, the bug template and `CONTRIBUTING.md`: issues are public, remove paths, repository names, client names and answers you would not publish, and send a security problem through `SECURITY.md`. Add a line to `docs/security-and-privacy.md` that says the same. Add a check to `scripts/check-contributing.sh` (or a new check) that fails if the contract-violation template loses the notice. Found in the run 83 audit by reading the repository as a company engineer who has just hit a bug at work.
+- Who benefits: an engineer at a company who files a war story from a work repository. Today the template asks for the exact material that exposes client or internal paths, with no hint to trim it beyond "sensitive details" in one comment line that is not rendered on GitHub.
+- How to verify: the notice appears in the three files, and the new check fails on a copy of the template without it and passes on the repository. `sh scripts/test-check-contributing.sh` still passes.
+- Size: small. Status: ready.
 
 ## Needs the owner
 
