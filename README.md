@@ -71,7 +71,8 @@ Or from a checkout. Save Point is a plain skill directory, and installing is cop
 git clone https://github.com/thierrypdamiba/save-point.git
 cd save-point
 ./install.sh          # installs for every host it detects
-./install.sh claude   # or pick one: claude | codex | goose
+./install.sh claude   # or name one or more: claude | codex | goose
+./install.sh claude codex
 ```
 
 | Host | Skill location |
