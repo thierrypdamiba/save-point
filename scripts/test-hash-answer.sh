@@ -53,4 +53,12 @@ out=$(sh "$H" "$d/a" "$d/a" 2>"$d/err") && { echo "FAIL two args exited 0"; exit
 [ "$(wc -l < "$d/err" | tr -d ' ')" -eq 1 ] || { echo "FAIL two args stderr not one line"; exit 1; }
 grep -q '^usage: hash-answer.sh' "$d/err" || { echo "FAIL two args message"; exit 1; }
 pass=$((pass + 3))
+# An answer with no text is refused, not hashed as the empty string.
+for empty in '' '\n\n' '>\n' '> \r\n'; do
+  if out=$(printf "$empty" | sh "$H" 2>"$d/err"); then echo "FAIL empty answer exited 0"; exit 1; fi
+  [ -z "$out" ] || { echo "FAIL empty answer printed a digest"; exit 1; }
+  [ "$(wc -l < "$d/err" | tr -d ' ')" -eq 1 ] || { echo "FAIL empty answer stderr not one line"; exit 1; }
+  grep -q 'no answer text' "$d/err" || { echo "FAIL empty answer message"; exit 1; }
+  pass=$((pass + 1))
+done
 echo "hash-answer: $pass checks passed"
