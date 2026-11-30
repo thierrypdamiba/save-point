@@ -488,6 +488,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: the README shows `./install.sh claude codex`, and `sh scripts/test-install.sh` still passes, which covers that command.
 - Size: small. Status: done (dev, see CHANGELOG). Found in the item 77 audit note.
 
+### 80. Audit note: fifth pass that found no defect (no change)
+- What was tried on 2026-11-30 (run after item 79): every `scripts/test-*.sh` and `scripts/check-*.sh` (16 test scripts and 9 check scripts, all exit 0; `test-install.sh` 165 of 165); `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); each step of `docs/quickstart.md` in a clean `HOME` (install, `VERSION` file reads 0.12.0, `--ref v0.9.0` replaces the install and `VERSION` reads 0.9.0, the hook is not added twice, the `build` script the troubleshooting section names exists). Nothing to fix. Only items 7, 11, 12 and 13 style owner decisions remain open, so further audit passes of the same kind have low value. The next run should look at something new, such as the eval harness on a second model, once the owner picks one.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
