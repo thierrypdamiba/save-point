@@ -517,6 +517,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: cases in `scripts/test-reschedule.sh` for `1h30m`, `2d`, `90` and `1.5h` that match the decision.
 - Size: small. Status: blocked on the owner (Needs the owner 14).
 
+### 85. Answer digest script must refuse an answer with no text
+- What to change: `hash-answer.sh` given empty input printed `e3b0c442...` (the digest of nothing) and exited 0. If the step that feeds it fails and sends nothing, that digest would be stored as `answer_sha256`. Now it exits 1 with one plain line and no digest. Digests of real answers are unchanged. Found in the 2026-11-30 audit by piping nothing into each script.
+- Who benefits: a person whose recorded answer is checked later. A stored digest of nothing would also match an answer later emptied by accident, so the tamper check would pass when it should not.
+- How to verify: `sh scripts/test-hash-answer.sh` has 4 new checks (empty, only newlines, a bare marker, a marker with CRLF). They fail on the old script.
+- Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment. No scenario records an empty answer.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

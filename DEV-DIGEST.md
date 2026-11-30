@@ -40,7 +40,7 @@ Installer (`install.sh`):
 Other scripts:
 - `stats.sh`: reads CRLF files, trailing notes, quotes, HTML comment headings; errors on a missing directory or no argument instead of printing zeros (11, 23, 33, 36, 44, 52).
 - `derive-repo-id.sh`: plain error outside git, refuses an empty path or extra arguments (22, 47, 58).
-- `hash-source.sh` and the answer digest script: refuse extra arguments, check files are readable, keep an existing folder's mode, plain error for a bad path (40, 47, 59, 62).
+- `hash-source.sh` and the answer digest script: refuse extra arguments, check files are readable, keep an existing folder's mode, plain error for a bad path, refuse an empty answer (40, 47, 59, 62, 85).
 - Persona: non-UTF-8 text refused, non-English text no longer wrongly too long (34, 56).
 - macOS sed escapes removed from two scripts. Not run on a Mac (70).
 - MCP server: starts on CRLF `SKILL.md`, fails clearly on a wrong folder, digests hash file bytes, dependencies updated for two high advisories (19, 42, 54, 65).
