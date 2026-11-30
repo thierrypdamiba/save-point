@@ -131,6 +131,16 @@ done
 
 command -v claude >/dev/null 2>&1 || { echo "error: claude CLI not found on PATH" >&2; exit 2; }
 
+# The model runs with the real HOME and is told to use a sandbox state folder. If it writes to the real
+# ~/.save-point anyway, the run must fail loudly, since that folder holds a person's records.
+real_state=${SAVE_POINT_HOME:-$HOME/.save-point}
+fingerprint() {
+  [ -d "$real_state" ] || { echo none; return 0; }
+  (cd "$real_state" && find . -exec ls -ldn {} + 2>/dev/null | awk '{print $1, $3, $4, $5, $6, $7, $8, $9}' | LC_ALL=C sort \
+    && find . -type f -exec cksum {} + 2>/dev/null | LC_ALL=C sort)
+}
+before=$(fingerprint)
+
 total=0; passed=0
 for s in $scenarios; do
   total=$((total + 1))
@@ -143,4 +153,8 @@ for s in $scenarios; do
 done
 echo
 echo "model=$model_name  passed=$passed/$total"
+if [ "$(fingerprint)" != "$before" ]; then
+  echo "error: $real_state changed during the run. A scenario wrote outside its sandbox. Check that folder." >&2
+  exit 3
+fi
 [ "$passed" -eq "$total" ]

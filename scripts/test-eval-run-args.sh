@@ -25,5 +25,29 @@ pass_if "valid name reaches the model call" status_is 1 "$good"
 pass_if "stub was called for the valid name" test -f "$t/calls"
 pass_if "summary counts the run" grep -q 'passed=0/1' "$t/out"
 
+# Guard on the real state folder (AGENTS.md rule 7). HOME points at a temp folder, never the real one.
+h="$t/home"; mkdir -p "$h/.save-point/repositories/x"; echo keep > "$h/.save-point/repositories/x/recall.md"
+home_run() { HOME="$h" PATH="$t/bin:$PATH" sh "$here/eval/run.sh" "$good" >"$t/out" 2>"$t/err"; }
+home_run; st=$?
+pass_if "untouched state folder gives no guard error (exit $st, want 1)" test "$st" -eq 1
+pass_if "no guard message when untouched" test -z "$(grep 'changed during the run' "$t/err")"
+printf '#!/bin/sh\necho x >> "$HOME/.save-point/repositories/x/recall.md"\nexit 1\n' > "$t/bin/claude"
+home_run; st=$?
+pass_if "write to the real state folder exits 3 (got $st)" test "$st" -eq 3
+pass_if "guard names the folder" grep -q "$h/.save-point changed during the run" "$t/err"
+printf '#!/bin/sh\nmkdir -p "$HOME/.save-point/new"\nexit 1\n' > "$t/bin/claude"
+home_run; st=$?
+pass_if "a new file in the real state folder exits 3 (got $st)" test "$st" -eq 3
+printf '#!/bin/sh\nrm -rf "$HOME/.save-point"\nexit 1\n' > "$t/bin/claude"
+home_run; st=$?
+pass_if "removing the real state folder exits 3 (got $st)" test "$st" -eq 3
+rm -rf "$h"; mkdir -p "$h"
+printf '#!/bin/sh\nmkdir -p "$HOME/.save-point"\nexit 1\n' > "$t/bin/claude"
+home_run; st=$?
+pass_if "creating the folder when none existed exits 3 (got $st)" test "$st" -eq 3
+printf '#!/bin/sh\nexit 1\n' > "$t/bin/claude"
+rm -rf "$h/.save-point"; home_run; st=$?
+pass_if "no folder before or after exits 1 (got $st)" test "$st" -eq 1
+
 echo "$ok of $run checks passed"
 [ "$ok" -eq "$run" ]
