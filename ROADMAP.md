@@ -540,6 +540,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: a timing case is flaky in CI, so verify by count instead: a test wraps `date` in a stub that counts calls and checks that 50 not-due repositories cause no `date` call per repository. All 25 existing scripts still pass, including every case in `scripts/test-reschedule.sh`, and the hook output is byte-identical for the same fixtures before and after. Report the new timings from the same fixture.
 - Size: small. Status: done (dev, see CHANGELOG). Done: a repository that is not due now costs one `awk`; the value is cleaned in the shell and compared as digits, and only a value that looks due reaches the real date check. Same fixture, one run each before and after: 10 repositories 0.09 s to 0.05 s, 50 0.33 s to 0.15 s, 100 0.64 s to 0.23 s. Output was byte-identical on a 9 repository fixture (quoted, commented, padded, bad, word, year 0000 and 1969 values). Found in the 2026-11-30 audit by timing the hook with many repositories. Timings are one run on one machine, not a benchmark. Not run on macOS.
 
+### 89. Audit note: seventh pass that found no defect (no change)
+- What was tried on 2026-11-30 (run after item 88): all 25 `scripts/test-*.sh` and `scripts/check-*.sh` (exit 0); `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); every relative link in the README, `docs/`, CONTRIBUTING and SECURITY (none broken); `install.sh --help`; a wrong host name (`claude-code`, refused with a plain line); install, uninstall and reinstall in a clean temp HOME with an existing settings file (other keys kept, hook added and removed); an install over a settings file holding invalid JSON (skill installed, file left byte for byte, manual step printed). Nothing to fix. Evals not run in this environment.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
