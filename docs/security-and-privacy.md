@@ -52,7 +52,7 @@ What the host sends is a separate matter. Your host model receives the questions
 - `repository_name` and `canonical_remote` in `recall.md` can include private hostnames.
 - Do not sync `~/.save-point` with dotfile tools or cloud folders unless you mean to. Sync tools ignore file permissions.
 - `cross_repo_recall: off` in `profile.md` stops one repository's questions from surfacing in another.
-- The recall hook runs `check-due.sh` on every prompt in Claude Code. It reads front matter only, and prints one line of JSON or nothing.
+- The recall hook runs `check-due.sh` on every prompt in Claude Code. It reads front matter only, and prints one line of JSON or nothing. It reads every `recall.md` on each prompt and starts one `awk` per repository folder. Measured once on one Linux container with repositories that are not due: 10 repositories 0.05 s, 50 repositories 0.15 s, 100 repositories 0.23 s. Not measured on macOS.
 - The installer replaces the installed skill folder with a fresh copy. It does not touch `~/.save-point`.
 - The curl one-liner installs whatever is on `main` at that moment. To review first, clone the repository and run `./install.sh` from the checkout.
 

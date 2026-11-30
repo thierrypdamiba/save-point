@@ -289,3 +289,22 @@ while [ "$n" -le 5 ]; do
 done
 out=$(cd_run) || exit 1
 case "$out" in *'5 repository/ies (p1, p2, p3, p4, p5).'*) echo "hook names: 60 due gives 5 names and a count; 5 due names all" ;; *) echo "FAIL five-repository nudge: $out"; exit 1 ;; esac
+# check-due.sh cost: a repository that is not due must not start a date process. A stub date
+# counts calls. The count with 50 not-due repositories must equal the count with none.
+B=$(mktemp -d); REAL=$(command -v date)
+printf '#!/bin/sh\necho x >> "%s/calls"\nexec %s "$@"\n' "$B" "$REAL" > "$B/date"; chmod +x "$B/date"
+S2=$(mktemp -d)
+date_calls() { : > "$B/calls"; PATH="$B:$PATH" SAVE_POINT_HOME=$S2 sh save-point/scripts/check-due.sh >/dev/null 2>&1; wc -l < "$B/calls" | tr -d ' '; }
+base=$(date_calls)
+i=0; while [ $i -lt 50 ]; do
+  mkdir -p "$S2/repositories/r$i"
+  printf -- '---\nrepository_name: r%s\nnext_due_at: 2999-01-01T00:00:00Z\n---\n' "$i" > "$S2/repositories/r$i/recall.md"
+  i=$((i + 1))
+done
+test "$(date_calls)" = "$base" || { echo "FAIL check-due starts date per not-due repository"; exit 1; }
+# Look-alike values still reach the real check, so the output is the same as before the shortcut.
+mkdir -p "$S2/repositories/bad" "$S2/repositories/due"
+printf -- '---\nrepository_name: bad\nnext_due_at: 2020-13-45T99:99:99Z\n---\n' > "$S2/repositories/bad/recall.md"
+printf -- '---\nrepository_name: due\nnext_due_at: "2020-01-01T00:00:00Z" # note\n---\n' > "$S2/repositories/due/recall.md"
+out=$(SAVE_POINT_HOME=$S2 sh save-point/scripts/check-due.sh)
+case "$out" in *'1 repository/ies (due)'*) ;; *) echo "FAIL due repository missed or bad date counted: $out"; exit 1 ;; esac

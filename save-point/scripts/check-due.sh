@@ -15,6 +15,9 @@ root=${SAVE_POINT_HOME:-"${HOME:-}/.save-point"}
 here=$(cd "$(dirname "$0")" && pwd)
 now=$(date +%s)
 today=$(date +%Y-%m-%d)
+# The same moment as digits (YYYYMMDDHHMMSS), for a cheap text check of each queue below.
+now_digits=$(date -u +%Y%m%d%H%M%S)
+tab=$(printf '\t')
 
 # frontmatter <file> <key> -> value (CRLF and byte-order-mark tolerant, trailing space trimmed; empty if missing)
 # A byte-order mark (Windows Notepad adds one) hid the opening fence, so every setting read as
@@ -124,7 +127,23 @@ for f in "$root"/repositories/*/recall.md; do
   if [ -n "$only_repo" ]; then
     case "$f" in */"$only_repo"/recall.md) ;; *) continue ;; esac
   fi
-  next=$(iso_to_epoch "$(setting "$f" next_due_at)")
+  # This loop runs on every prompt, so a repository that is not due costs one awk and nothing else.
+  # Clean the value as `setting` does, then compare it as digits with the current UTC time.
+  # Only a value that looks due goes on to iso_to_epoch, which still decides (it rejects a bad date).
+  raw=$(frontmatter "$f" next_due_at)
+  raw=${raw%%[ "$tab"]#*}
+  raw=${raw%"${raw##*[! "$tab"]}"}
+  case "$raw" in \"*\") raw=${raw#\"}; raw=${raw%\"} ;; \'*\') raw=${raw#\'}; raw=${raw%\'} ;; esac
+  case "$raw" in
+    [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z) ;;
+    *) continue ;;
+  esac
+  # A leading 1 keeps shell arithmetic from reading a year such as 0000 as octal.
+  d=${raw%Z}; y=${d%%-*}; d=${d#*-}; mo=${d%%-*}; d=${d#*-}; dy=${d%%T*}; d=${d#*T}
+  hh=${d%%:*}; d=${d#*:}; mi=${d%%:*}; ss=${d#*:}
+  digits="1$y$mo$dy$hh$mi$ss"
+  [ "$digits" -le "1$now_digits" ] || continue
+  next=$(iso_to_epoch "$raw")
   [ "$next" -gt 0 ] && [ "$next" -le "$now" ] || continue
   name=$(setting "$f" repository_name | tr -d '\000-\037\177' | utf8_clean | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')
   # Name at most 5 repositories. Every prompt carries this line, so a long list costs tokens each time.
