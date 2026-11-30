@@ -545,6 +545,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 90. Test reschedule.sh against the SKILL.md rules for every input
+- What to change: the existing cases covered about 25 inputs of `reschedule.sh`. Added a table driven check to `scripts/test-reschedule.sh`: 1600 inputs (4 interval lists, stages 0 to 7, 5 qualities, assisted or not, importance 1 to 5), each compared with a separate model of the "Schedule recall" rules written in awk. No script changed. Found in a fresh audit by asking which rule table had no full test.
+- Who benefits: a person whose due dates come from this script, and the study owner, since a drift between SKILL.md and the script would change when questions return.
+- How to verify: `sh scripts/test-reschedule.sh` prints `reschedule matrix: 1600 cases matched the SKILL.md rules`. Two changes to the script (importance cap from 4 to 5, day cap test changed to 60) each made the suite fail. No mismatch was found on the current script.
+- Size: small. Status: done (dev, see CHANGELOG). The suite now takes about 30 s. Evals not run in this environment.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
