@@ -2,9 +2,11 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-11-30 (item 79, README fix).
+Last updated: 2026-11-30 (item 80, audit note).
 
 ## On dev now
+
+- Docs only: a fifth audit pass (all test and check scripts, the MCP server tests, every quickstart step in a clean home folder) found no defect. Nothing you run changed.
 
 - Docs only: the README install section now says you can name more than one host. Nothing you run changed.
 
