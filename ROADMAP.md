@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 93 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 94 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -566,6 +566,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What was tried on 2026-12-01 (run after item 92): `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); `hash-source.sh` on a file named `-n.txt` and on a path with spaces (hashed through stdin, so a leading dash is safe; exit 0); `hash-source.sh` with `--` as an argument (refused as "not a file", which is the documented usage); `hash-answer.sh` with no input, with a CRLF and non-ASCII answer (hashed), and with a blank-only argument (refused as "not a file"). Nothing to fix. A path that holds a newline would break the one-line output of `hash-source.sh`; no workflow produces one, so this is recorded and not changed. Evals not run in this environment.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 94. Maintenance guide must say how to cut a release
+- What to change: `docs/maintenance.md` explained the version bump but not the rest of a release: promote, changelog heading, tag, release notes, pin check. Added a 10 step "Cutting a release (owner only)" list. It also records a gap: version 0.12.0, latest tag v0.9.0, and no changelog heading for 0.10.0 to 0.12.0. Found in a fresh audit by reading the docs as a maintainer who must ship a release.
+- Who benefits: the owner at release time, and a company that asks how versions are produced.
+- How to verify: `sh scripts/check-versions.sh` and `sh scripts/check-links.sh` pass. The pin check in step 9 was run in a temp HOME with `--ref v0.9.0` and wrote a `VERSION` file. Not run: the tag, release and merge-back steps, since they belong to the owner.
+- Size: small. Status: done (dev, see CHANGELOG). Docs only.
 
 ## Needs the owner
 

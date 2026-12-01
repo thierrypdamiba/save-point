@@ -25,6 +25,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 - `./install.sh --require-hook` exits 1 if the recall hook could not be registered, and sends the note to stderr. The skill is still installed and the settings file is left as it was. Without the flag nothing changes: the note is on stdout and the exit status is 0. It is refused with `--uninstall`. Documented in `docs/teams.md`, `docs/quickstart.md` and `--help`. 19 new checks in `scripts/test-install.sh` (150 total).
 
 ### Docs
+- `docs/maintenance.md` now has a 10 step release checklist for the owner (promote, version, changelog heading, tag, release notes, pin check, merge back) and names the 0.12.0 versus v0.9.0 gap. Nothing you run changed. Roadmap item 94.
 - Roadmap item 78 added: a fourth audit pass (scheduling, hashing, stats and due-check scripts with odd input) found no defect. Nothing you run changed.
 - Roadmap item 77 added: a third audit pass (repeated host names in the installer, the persona script with odd input) found no defect. Nothing you run changed.
 - Roadmap items 72 and 74 closed. `/save-point settings` only prints the profile, so no eval scenario will be added for it. The other user controls have scenarios. Nothing you run changed.
