@@ -76,3 +76,18 @@ test "$(wc -l < "$x.err" | tr -d ' ')" = 1 || { echo "FAIL empty arg stderr not 
 grep -q '^usage: derive-repo-id.sh' "$x.err" || { echo "FAIL empty arg message"; exit 1; }
 # No argument still means the current directory.
 sh "$script" >/dev/null || { echo "FAIL no-arg form broke"; exit 1; }
+# Worktrees: with a remote they share the main checkout's ID. With no remote each has its own, because the ID is the path.
+# docs/state-formats.md says so. This pins that behavior.
+w=$(mktemp -d)
+git -C "$w" init -q main
+git -C "$w/main" -c user.name=t -c user.email=t@t commit -q --allow-empty -m x
+git -C "$w/main" worktree add -q "$w/wt1" 2>/dev/null
+id_main=$(sh "$script" "$w/main" | tail -n 1)
+id_wt=$(sh "$script" "$w/wt1" | tail -n 1)
+test "$id_main" != "$id_wt" || { echo "FAIL no-remote worktree shares the main ID (update docs/state-formats.md if intended)"; exit 1; }
+git -C "$w/main" remote add origin https://github.com/octo/api.git
+id_main=$(sh "$script" "$w/main" | tail -n 1)
+id_wt=$(sh "$script" "$w/wt1" | tail -n 1)
+test "$id_main" = "$id_wt" || { echo "FAIL worktree with a remote has a different ID"; exit 1; }
+echo "worktree ids ok"
+grep -q 'git worktree' docs/state-formats.md || { echo "FAIL docs/state-formats.md does not describe worktree identity"; exit 1; }

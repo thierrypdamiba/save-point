@@ -591,6 +591,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: a case in `scripts/test-record-results.sh` records two logs with the same date, model and commit: two files exist, each row points at its own file, and the contents differ as written. It fails on the current script.
 - Size: small. Status: done (dev, see CHANGELOG). A second log with the same date, model and commit now gets `-2`, `-3` and so on. Two new cases in `scripts/test-record-results.sh` (6 checks) fail on the old script (3 of 14 failed) and pass now (14 of 14). The two earlier logs `...-run1.log` and `...-run2.log` keep their names.
 
+### 98. Say how a repository with no remote is identified
+- What to change: a repository with no remote is keyed by the absolute path of its checkout, so a git worktree or a second clone gets a different ID and no history. No user doc said so. Found in the run 98 audit by making a worktree of a local-only repository. Added a section to `docs/state-formats.md` and a test that pins the behavior. No script changed. Making worktrees share an ID would change how records are keyed, so it is Needs the owner 15.
+- Who benefits: a person who keeps a local-only repository and uses worktrees, who would otherwise see their questions and history seem to vanish, and a company reviewer asking how identity works.
+- How to verify: `sh scripts/test-repo-id.sh` prints `worktree ids ok`. It fails if the doc loses the worktree text or the behavior changes.
+- Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
@@ -607,3 +613,4 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 12. Whether to add `.github/dependabot.yml` (npm for `mcp-server`, and GitHub Actions) with `target-branch: dev`, and `.github/CODEOWNERS` that names you for `install.sh`, `hooks/`, `.claude-plugin/` and `save-point/scripts/`. Both are repository settings for you to own. Dependabot opens its own pull requests, so it changes how much noise the repository makes. Branch protection on `main` (a required review and required CI) is also a setting only you can turn on. Found in the run 64 audit.
 13. Whether CI actions should be pinned to full commit SHAs instead of `@v4` tags (found in the run 65 audit). SHA pins stop a moved tag from changing what CI runs, but they need a lookup of each SHA and a way to update them, which is usually Dependabot (see item 12). The actions used are `actions/checkout` and `actions/setup-node`, both from GitHub.
 14. What an unrecognized `minimum_gap` such as `1h30m`, `2d` or `90` should mean (item 84): the 90 minute default (today), no unsolicited prompts, or more accepted forms. It only affects hand-edited files.
+15. Whether a git worktree of a repository with no remote should share the main checkout's ID (item 98). Today it does not, because the ID is the path. Sharing would use the git common directory. It changes how records are keyed, so it touches comparability across study versions. Only local-only repositories are affected.

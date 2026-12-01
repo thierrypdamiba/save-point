@@ -22,6 +22,12 @@ Every file carries `version: 1`. Nothing reads that number yet, and there is no 
 
 The `<repository-id>` is the first 20 hex characters of the SHA-256 of the canonical identity string. `save-point/scripts/derive-repo-id.sh` prints both.
 
+What goes into the identity string:
+
+- A repository with a remote: the normalized remote URL (`origin`, or the first remote by name). A second clone or a git worktree of that repository has the same ID, so they share one history.
+- A repository with no remote: the absolute path of the checkout root. A second clone, a git worktree, or a folder moved to a new path has a different ID, and starts with no history. Moving a folder is covered by the migration offer in `SKILL.md`. A worktree is a separate folder, so it is not. To share one history across worktrees, add a remote.
+- A document workspace: `doc:` plus the resolved path.
+
 ## profile.md
 
 The user's preferences. This is the one file where hand edits are honored. Legal values for each field are listed in the template. The fields are:
