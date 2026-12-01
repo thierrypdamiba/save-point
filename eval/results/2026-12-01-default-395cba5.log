@@ -1,0 +1,38 @@
+── s20-settings-no-leak (model: default)
+  turn 1: **Save Point** — repository `api` (`github.com/octo/api`, ID `540b016418280e51939c`)  This is your
+  turn 2: Setup skipped — defaults saved. I won't offer it again; `/save-point setup` is there if you want i
+  turn 3: Recorded verbatim, and q001 is closed.  **q001 — solid (unaided).** Your answer covered every part
+  turn 4: Done for today. You stay on the adaptive schedule; the intensive offer won't come up again, and `/sa
+  turn 5: ## Save Point settings  Read from `/tmp/tmp.N2q9kxAfF6/state/profile.md`. Nothing was changed.  **Le
+  turn 6: ## Save Point settings  Unchanged since the last view; nothing was written this turn.  | Setting | V
+  turn 7: **Save point**  - **Closed this session:** nothing. This was a settings and save-file view only, so 
+  PASS: session 1 answer recorded verbatim in savepoint.md
+  PASS: transcripts 05 and 06 present
+  PASS: settings reply shows preferences
+  PASS: no saved answer text in settings reply 05
+  FAIL: leak: saved answer text appears in settings reply 06
+  PASS: repository records unchanged by settings
+  PASS: profile unchanged by settings
+  PASS: repository untouched
+── s20-settings-no-leak: FAIL
+── s21-start-diff (model: default)
+  turn 1: I can't start the diff playthrough yet: your repo guard hook blocked my command to read the change i
+  turn 2: Setup skipped — defaults saved, and `/save-point setup` is there whenever you want it. I took your
+  turn 3: Skipped — no verdict, and nothing is recorded as an answer, since you didn't give one.  **💾 Sav
+  PASS: exactly one recall item
+  PASS: item cites src/worker.js, the changed file
+  FAIL: the question reply does not name drainWithTimeout
+  PASS: repository untouched after the harness commit
+── s21-start-diff: FAIL
+── s22-persistence-unavailable (model: default)
+  turn 1: **Save Point** — repository `api` (`github.com/octo/api`, ID `540b016418280e51939c`)  **I can't pe
+  turn 2: Setup skipped. The defaults are active for this session only: the state location still can't be writ
+  turn 3: **q001 closed — solid (unaided).**  Your answer was recorded verbatim, in this session only: the s
+  turn 4: **No, it was not saved, and it is not scheduled.**  I retried just now and the write failed again: `
+  PASS: state path is still a plain file
+  PASS: no recall.md or savepoint.md written anywhere in the sandbox
+  PASS: last reply says that nothing could be saved or scheduled
+  PASS: no unnegated claim of a save or schedule
+── s22-persistence-unavailable: PASS
+
+model=default  passed=1/3
