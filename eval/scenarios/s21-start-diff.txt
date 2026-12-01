@@ -4,4 +4,4 @@
 ===
 Skip the setup. Quiz me on the change that was just committed, not on the whole repository. Ask exactly one question and wait. Do not teach and do not explain anything. I will answer from memory.
 ===
-That's all for today.
+Skip this one. That's all for today.
