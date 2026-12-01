@@ -2,18 +2,18 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-12-01 (items 96, 97).
+Last updated: 2026-12-01 (items 96, 97, 98).
 Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
 
 ## Decisions waiting for you
 
-Full list: "Needs the owner" in `ROADMAP.md` (13 items). The ones that matter most:
+Full list: "Needs the owner" in `ROADMAP.md` (15 items). The ones that matter most:
 
 - Tag a release? Version is 0.12.0, latest tag is v0.9.0 (1, 4).
 - Add a format marker to state files? It touches record formats and the study (2).
 - Count `skipped` and `deferred` as closes in stats? SKILL.md says no, the script says yes (11, item 61).
 - Recall nudge repeats on every prompt until a question is delivered. Change that? (9)
-- Meaning of `daily_limit: off` (8). Publish the MCP server to npm (3). macOS CI runner (6).
+- Meaning of `daily_limit: off` (8). Publish the MCP server to npm (3). macOS CI runner (6). Should a worktree of a no-remote repository share its ID? (15)
 - Dependabot, CODEOWNERS, branch protection, CI action SHA pins, `npm audit` in CI (10, 12, 13).
 
 ## New options (opt-in, defaults unchanged)
@@ -53,7 +53,7 @@ Other scripts:
 
 ## Docs
 
-- `SECURITY.md`, `docs/security-and-privacy.md`, `docs/quickstart.md`, `docs/teams.md`, `docs/state-formats.md`, `docs/maintenance.md` with a release checklist, `AGENTS.md`, `CHANGELOG.md`, `ROADMAP.md` (2, 5, 6, 9, 53, 79, 94). Issue templates warn that issues are public (83).
+- `SECURITY.md`, `docs/security-and-privacy.md`, `docs/quickstart.md`, `docs/teams.md`, `docs/state-formats.md`, `docs/maintenance.md` with a release checklist, repository ID rules in `state-formats.md` (98), `AGENTS.md`, `CHANGELOG.md`, `ROADMAP.md` (2, 5, 6, 9, 53, 79, 94). Issue templates warn that issues are public (83).
 
 ## Study impact
 Question selection, grading, default schedules and record formats are unchanged. Hand-edited state files now read more forgivingly, so odd files may behave differently from before. Ordinary files behave the same.
