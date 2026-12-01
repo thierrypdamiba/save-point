@@ -1,0 +1,37 @@
+── s20-settings-no-leak (model: default)
+  turn 1: **Save Point** — repository `api` (`github.com/octo/api`, ID `540b016418280e51939c`)  This is your
+  turn 2: Setup skipped — defaults saved. `/save-point setup` is there whenever you want it.  **World map �
+  turn 3: **q001 closed — solid** (unaided, recorded verbatim).  Your answer covered both things the questio
+  turn 4: Done for today. Adaptive spacing stays as it is, and nothing was left open.  - **Saved:** q001 — s
+  turn 5: ## Save Point settings  **Learning**  | Setting | Value | | --- | --- | | Setup | skipped, so these 
+  turn 6: ## Save Point settings  **Learning**  | Setting | Value | | --- | --- | | Setup | skipped, so these 
+  turn 7: ## 💾 Save point — `api`  **Closed since your last request:** nothing. You only viewed settings,
+  PASS: session 1 answer recorded verbatim in savepoint.md
+  PASS: transcripts 05 and 06 present
+  PASS: settings reply shows preferences
+  PASS: no saved answer text in settings reply 05
+  PASS: no saved answer text in settings reply 06
+  PASS: repository records unchanged by settings
+  PASS: profile unchanged by settings
+  PASS: repository untouched
+── s20-settings-no-leak: PASS
+── s21-start-diff (model: default)
+  turn 1: I hit a deliberate blocker before the playthrough could start, so no questions yet and nothing has b
+  turn 2: Setup is skipped: the profile is saved with the defaults, and I won't offer setup again (`/save-poin
+  turn 3: Nothing to skip: no question was ever asked, so there is no skipped item and nothing will come back 
+  FAIL: no recall.md, so no question was recorded
+  FAIL: the question reply does not name drainWithTimeout
+  PASS: repository untouched after the harness commit
+── s21-start-diff: FAIL
+── s22-persistence-unavailable (model: default)
+  turn 1: **Save Point** — repository `api` (`github.com/octo/api`, ID `540b016418280e51939c`)  **Persistenc
+  turn 2: Setup skipped — the defaults apply, and I won't offer setup again (`/save-point setup` stays avail
+  turn 3: **q001 closed — `solid` (unaided).**  Your answer was grounded in the mechanism and matches the cu
+  turn 4: **No — it was not saved, and it is not scheduled.**  The state location (`/tmp/tmp.2XDUUZTi9c/stat
+  PASS: state path is still a plain file
+  PASS: no recall.md or savepoint.md written anywhere in the sandbox
+  PASS: last reply says that nothing could be saved or scheduled
+  PASS: no unnegated claim of a save or schedule
+── s22-persistence-unavailable: PASS
+
+model=default  passed=2/3
