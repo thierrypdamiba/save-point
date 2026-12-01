@@ -23,6 +23,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 
 ### Added
 - Three eval scenarios: `s20-settings-no-leak`, `s21-start-diff` and `s22-persistence-unavailable`, with asserts. They cover `/save-point settings` never showing saved answers, `start --diff` quizzing on the change, and an unwritable state folder. One recorded run gave 1 of 3 passed (see `eval/RESULTS.md`), so s20 and s21 are not yet stable. Nothing you run changed.
+- Eval scenario `s21-start-diff` no longer asks for the committed change in the user turn, so it depends on the `--diff` rule. Before, it passed with the rule deleted. Now it passes with the rule (2 of 2 runs) and fails without it (0 of 1). Removal checks for s20 and s22 also failed without their rules (1 run each). Test scenario only.
 - `./install.sh --require-hook` exits 1 if the recall hook could not be registered, and sends the note to stderr. The skill is still installed and the settings file is left as it was. Without the flag nothing changes: the note is on stdout and the exit status is 0. It is refused with `--uninstall`. Documented in `docs/teams.md`, `docs/quickstart.md` and `--help`. 19 new checks in `scripts/test-install.sh` (150 total).
 
 ### Docs
