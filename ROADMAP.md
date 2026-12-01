@@ -578,6 +578,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 96. Eval scenarios for `settings`, `start --diff`, and unavailable persistence
+- What to change: the 19 scenarios in `eval/scenarios/` cover close, guess, assisted, no-leak, drift, dispute, teach, cross-repo, document, persona, intervals, interruptions, flow, repetition and snooze. They do not cover three documented behaviors in `save-point/SKILL.md`: `/save-point settings` must never show repository answers, `/save-point start --diff` must quiz only on changed files, and an unwritable `~/.save-point` must give a stated in-session fallback with no claim that recall was saved. Add one scenario and one assert for each. Do not change any existing assert. Found in the eleventh audit pass by listing SKILL.md commands against the scenarios.
+- Who benefits: a company reviewer who is told the privacy and honesty rules are tested, and the research study, which depends on those rules holding.
+- How to verify: each new scenario passes on the default model with the run count recorded in `eval/RESULTS.md`, and fails when the matching SKILL.md rule is removed on a scratch copy. Needs a model command line tool that can run in the environment, so a run without one can only write the scenario and mark it not run.
+- Size: medium. Status: ready.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
