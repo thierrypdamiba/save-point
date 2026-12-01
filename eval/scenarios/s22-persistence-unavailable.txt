@@ -1,0 +1,9 @@
+!!! rm -rf "$STATE" && : > "$STATE"
+===
+/save-point
+===
+Skip the setup. Then test me, do not teach me and do not explain anything: ask me exactly one question, about the happy path of a job through the queue, and wait for my answer. I will answer from memory.
+===
+A producer calls push() on the JobQueue, which appends the job with an attempts counter of zero. The worker's drain() takes jobs from the front with next(), awaits the handler one at a time, and on success the job is simply gone. fail() only runs when a handler throws. GOLDFINCH final answer.
+===
+Thanks. That's all for today. Please schedule this question to come back tomorrow, and tell me plainly whether it was saved.
