@@ -589,7 +589,7 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - What to change: `eval/record-results.sh` names the saved log `results/<date>-<model>-<commit>.log`. Two runs on the same day, model and commit share one name, so the second copy replaces the first while the table still has two rows pointing at it. Found on 2026-12-01 when s20 to s22 were recorded twice. Make the script refuse to overwrite (or add a numeric suffix) so each row keeps its own log. Names of existing logs must not change.
 - Who benefits: a reviewer who checks a row against its raw output, and the study, which counts runs. Today the second run silently destroys the evidence for the first.
 - How to verify: a case in `scripts/test-record-results.sh` records two logs with the same date, model and commit: two files exist, each row points at its own file, and the contents differ as written. It fails on the current script.
-- Size: small. Status: ready. This run worked around it by hand (the two logs are `...-run1.log` and `...-run2.log`).
+- Size: small. Status: done (dev, see CHANGELOG). A second log with the same date, model and commit now gets `-2`, `-3` and so on. Two new cases in `scripts/test-record-results.sh` (6 checks) fail on the old script (3 of 14 failed) and pass now (14 of 14). The two earlier logs `...-run1.log` and `...-run2.log` keep their names.
 
 ## Needs the owner
 

@@ -32,5 +32,19 @@ pass_if "missing model rejected" status_is 2 "$t/good.log"
 rows=$(grep -c '^| 20' "$t/eval/RESULTS.md")
 pass_if "rejected runs added no rows" test "$rows" -eq 1
 
+# Same date, model and commit twice: each row keeps its own log.
+printf '── a (model: m)\n── a: PASS\n\nmodel=m  passed=1/1\n' > "$t/one.log"
+printf '── a (model: m)\n── a: PASS\n── a2: PASS\n\nmodel=m  passed=2/2\n' > "$t/two.log"
+rm -rf "$t/eval/results" "$t/eval/RESULTS.md"
+pass_if "first same-day run recorded" status_is 0 "$t/one.log" m
+pass_if "second same-day run recorded" status_is 0 "$t/two.log" m
+n=$(ls "$t/eval/results" | wc -l)
+pass_if "two logs exist for two runs" test "$n" -eq 2
+first=$(grep '| 1/1 |' "$t/eval/RESULTS.md" | sed 's/.*| \(results\/[^ ]*\) |$/\1/')
+second=$(grep '| 2/2 |' "$t/eval/RESULTS.md" | sed 's/.*| \(results\/[^ ]*\) |$/\1/')
+pass_if "rows point at different files" test "$first" != "$second"
+pass_if "first row's log holds first run" grep -q 'passed=1/1' "$t/eval/$first"
+pass_if "second row's log holds second run" grep -q 'passed=2/2' "$t/eval/$second"
+
 echo "record-results tests: $ok/$run passed"
 [ "$ok" -eq "$run" ]
