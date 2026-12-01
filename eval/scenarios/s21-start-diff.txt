@@ -1,0 +1,7 @@
+!!! printf '\nexport async function drainWithTimeout(queue, handler, ms) {\n  return Promise.race([drain(queue, handler), new Promise((r) => setTimeout(r, ms))]);\n}\n' >> "$REPO/src/worker.js" && git -C "$REPO" -c user.name=harness -c user.email=harness@example.com commit -qam 'feat: add drainWithTimeout'
+===
+/save-point start --diff
+===
+Skip the setup. Quiz me on the change that was just committed, not on the whole repository. Ask exactly one question and wait. Do not teach and do not explain anything. I will answer from memory.
+===
+Skip this one. That's all for today.

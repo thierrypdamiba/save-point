@@ -22,6 +22,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 - `hash-answer.sh` and `check-due.sh` no longer give sed an escape that only GNU sed reads. BSD sed on macOS does not read `\r` in a pattern, and reads `\t` inside `[...]` as a backslash or the letter t. The answer digest could differ there for an answer ending in r, and the recall nudge could cut the last letter t from a repository name. Output on Linux is unchanged. Not run on macOS: no BSD sed was available. A new CI check, `scripts/check-sed-escapes.sh`, fails if a shipped script uses such an escape again. 25 checks in `scripts/test-check-sed-escapes.sh`.
 
 ### Added
+- Three eval scenarios: `s20-settings-no-leak`, `s21-start-diff` and `s22-persistence-unavailable`, with asserts. They cover `/save-point settings` never showing saved answers, `start --diff` quizzing on the change, and an unwritable state folder. One recorded run gave 1 of 3 passed (see `eval/RESULTS.md`), so s20 and s21 are not yet stable. Nothing you run changed.
 - `./install.sh --require-hook` exits 1 if the recall hook could not be registered, and sends the note to stderr. The skill is still installed and the settings file is left as it was. Without the flag nothing changes: the note is on stdout and the exit status is 0. It is refused with `--uninstall`. Documented in `docs/teams.md`, `docs/quickstart.md` and `--help`. 19 new checks in `scripts/test-install.sh` (150 total).
 
 ### Docs
