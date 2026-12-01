@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 94 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 99 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -596,6 +596,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: a person who keeps a local-only repository and uses worktrees, who would otherwise see their questions and history seem to vanish, and a company reviewer asking how identity works.
 - How to verify: `sh scripts/test-repo-id.sh` prints `worktree ids ok`. It fails if the doc loses the worktree text or the behavior changes.
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment.
+
+### 99. Audit note: twelfth pass that found no defect (no change)
+- What was tried on 2026-12-01 (run after item 98): `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); every `scripts/test-*.sh` run under `bash --posix` (17 of 17 exit 0), which stands in for the `sh` on macOS; the shell scripts and `install.sh` run with a `bash --posix` shebang on a scratch copy: `test-install.sh` 165 of 165, `test-reschedule.sh` 1600 cases matched, `test-hash-answer.sh` 25 of 25, `test-stats.sh`, `test-persona.sh` exit 0 (the repo id and unreadable-file cases only failed because the scratch copy had no `.git` and sat in a private temp folder, not because of a script defect); an install into four `HOME` values holding `$`, `'`, `"` and `\` (the hook entry uses `$HOME`, and it ran with exit 0 each time); a read of `skill-catalog.ts` (symlinks and dotfiles are skipped, directory reads are limited to the skill prefix); the README and SKILL.md command lists compared (every command in the README exists in SKILL.md). Nothing to fix. Evals not run in this environment (no `claude` tool). No item is `ready`. Open work is only in Needs the owner.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
 
 ## Needs the owner
 
