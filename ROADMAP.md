@@ -573,6 +573,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/check-versions.sh` and `sh scripts/check-links.sh` pass. The pin check in step 9 was run in a temp HOME with `--ref v0.9.0` and wrote a `VERSION` file. Not run: the tag, release and merge-back steps, since they belong to the owner.
 - Size: small. Status: done (dev, see CHANGELOG). Docs only.
 
+### 95. Audit note: tenth pass that found no defect (no change)
+- What was tried on 2026-12-01 (run after item 94): `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0); a search of every shell script for bashisms (only POSIX character classes matched); `stats.sh` on a `savepoint.md` with closed, open and pending headings (counts right) and on a directory with no `recall.md`; `hash-answer.sh` with empty input and with `-` (both refused, exit 1); `derive-repo-id.sh` on six remote shapes (scp style, `ssh://` with a port, upper case host, trailing slash, a token in the URL, a local path): the token is dropped and case and `.git` do not change the id. Nothing to fix. Evals not run in this environment (no `claude` tool). Open work is only in Needs the owner.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
