@@ -4,7 +4,7 @@ Ranked by what stands between today's Save Point and software a company could ad
 
 Status key: `ready` means a run can pick it up. `blocked` means it needs an owner decision first. `done` means merged to dev.
 
-Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 92 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
+Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 93 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
 ## Facts found in the audit
 
@@ -559,6 +559,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 
 ### 92. Audit note: eighth pass that found no defect (no change)
 - What was tried on 2026-12-01 (run after item 91): `mcp-server` `npm ci`, `npm run check`, `npm test` (14 of 14); the built server over real stdio with `initialize`, `tools/list`, `load_skill` (valid, empty arguments, unknown method, malformed JSON line: each answered or refused as documented, the server stayed up); `check-due.sh` on CRLF `recall.md` and `scheduler.md` (nudge when due, quiet after a recent prompt, quiet in flow mode); `install.sh claude` with `python3` off the PATH (skill installed, hook note printed, `settings.json` untouched, `--require-hook` exits 1); every path named in SKILL.md and the assets exists. Nothing to fix. One cosmetic wording seen and left: the nudge says `1 repository/ies`. Changing it would alter hook text that agents read, for no benefit to a person. Evals not run in this environment (no `claude` tool). The scripts, installer and server have now had eight passes. The next real gain needs an owner decision (see Needs the owner) or a second eval model.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
+### 93. Audit note: ninth pass that found no defect (no change)
+- What was tried on 2026-12-01 (run after item 92): `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); `hash-source.sh` on a file named `-n.txt` and on a path with spaces (hashed through stdin, so a leading dash is safe; exit 0); `hash-source.sh` with `--` as an argument (refused as "not a file", which is the documented usage); `hash-answer.sh` with no input, with a CRLF and non-ASCII answer (hashed), and with a blank-only argument (refused as "not a file"). Nothing to fix. A path that holds a newline would break the one-line output of `hash-source.sh`; no workflow produces one, so this is recorded and not changed. Evals not run in this environment.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
