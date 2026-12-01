@@ -29,6 +29,13 @@ day=$(date -u +%Y-%m-%d)
 safe=$(printf '%s' "$model" | tr -c 'A-Za-z0-9._-' '_')
 mkdir -p "$here/results"
 dest="$here/results/$day-$safe-$commit.log"
+# Never replace an earlier log: a second run on the same day, model and commit
+# gets a numeric suffix (-2, -3, ...). Existing names do not change.
+n=1
+while [ -e "$dest" ]; do
+  n=$((n + 1))
+  dest="$here/results/$day-$safe-$commit-$n.log"
+done
 cp "$log" "$dest"
 
 res="$here/RESULTS.md"
