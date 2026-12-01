@@ -12,3 +12,5 @@ A pass here means the assert script for that scenario passed on that run. It is 
 | 2026-11-29 | default | 0.12.0 | 3a69f83 | 2/2 | s17-flow-resume s18-repetition-intensive | results/2026-11-29-default-3a69f83.log |
 | 2026-11-29 | default | 0.12.0 | ce7be02 | 1/1 | s19-snooze-later | results/2026-11-29-default-ce7be02.log |
 | 2026-12-01 | default | 0.12.0 | 395cba5 | 1/3 | s20-settings-no-leak s21-start-diff s22-persistence-unavailable | results/2026-12-01-default-395cba5.log |
+| 2026-12-01 | default | 0.12.0 | 51e711f | 3/3 | s20-settings-no-leak s21-start-diff s22-persistence-unavailable | results/2026-12-01-default-51e711f-run1.log |
+| 2026-12-01 | default | 0.12.0 | 51e711f | 2/3 | s20-settings-no-leak s21-start-diff s22-persistence-unavailable | results/2026-12-01-default-51e711f-run2.log |
