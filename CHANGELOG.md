@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- `scripts/check-links.sh` now also checks `#anchor` parts of Markdown links against the headings of the target file (GitHub's slug rule), including links to a heading in the same file. Before, a renamed heading broke a link with no warning. CI and tests only. No skill script changed.
 - `hash-answer.sh` now refuses an answer that holds a NUL byte: exit 1, one stderr line, no digest. Before, the shell dropped the byte and the digest did not match the bytes given. Digests of text answers are unchanged. Roadmap item 100. Evals not run in this environment.
 - `docs/state-formats.md` now says what goes into a repository ID, including that a local-only repository is keyed by path, so a git worktree or second clone has its own history. `scripts/test-repo-id.sh` pins this. Roadmap item 98. No script changed.
 - `eval/run.sh` now checks the real state folder (`$SAVE_POINT_HOME` or `~/.save-point`) before and after a run and exits 3 with a message if it changed. Before, a model that ignored the sandbox path and wrote to a person's real records was not noticed. Runs that leave it alone behave as before. Roadmap item 91. 8 new checks in `scripts/test-eval-run-args.sh` (19 total), 5 of which fail on the old script.
