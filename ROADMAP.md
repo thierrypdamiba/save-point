@@ -620,6 +620,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-check-links.sh` has new cases for a missing anchor, a missing same-file anchor, a repeated heading and a heading inside a code fence. The first failed on the old script. Renaming `## Install` in the README made `sh scripts/check-links.sh` print `BROKEN ANCHOR`.
 - Size: small. Status: done (dev, see CHANGELOG). Limits: headings with non-ASCII letters and HTML `<a name>` anchors are not handled, and anchors into non-Markdown files are skipped. Evals not run in this environment.
 
+### 103. MCP server must fail at start when SKILL.md is a symbolic link
+- What to change: `src/index.ts` checked `SKILL.md` with `access()`, which follows links. The catalog skips symbolic links on purpose, so the server started, then failed every client request with `Save Point skill is missing SKILL.md` on stderr only. The start check now uses `lstat` and needs a regular file, and the message says so. The catalog still skips links. A skill folder that is itself a link still works. Found in the fifteenth audit by pointing `SAVE_POINT_SKILL_DIR` at a folder holding a linked `SKILL.md`.
+- Who benefits: an admin who builds the skill folder with links (stow, chezmoi, `ln -s`) and would otherwise see an unexplained failure in every host.
+- How to verify: `cd mcp-server && npm test` runs 16 tests. The link test fails on the old `index.ts` and passes now.
+- Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
