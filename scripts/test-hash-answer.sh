@@ -61,4 +61,12 @@ for empty in '' '\n\n' '>\n' '> \r\n'; do
   grep -q 'no answer text' "$d/err" || { echo "FAIL empty answer message"; exit 1; }
   pass=$((pass + 1))
 done
+# An answer with a NUL byte is refused. The shell would drop the byte and the digest would not match the input.
+printf 'a\000b' > "$d/nul"
+for mode in stdin file; do
+  if [ "$mode" = stdin ]; then out=$(sh "$H" < "$d/nul" 2>"$d/err"); else out=$(sh "$H" "$d/nul" 2>"$d/err"); fi && { echo "FAIL NUL $mode exited 0"; exit 1; }
+  [ -z "$out" ] || { echo "FAIL NUL $mode printed a digest"; exit 1; }
+  grep -q 'NUL byte' "$d/err" || { echo "FAIL NUL $mode message"; exit 1; }
+  pass=$((pass + 1))
+done
 echo "hash-answer: $pass checks passed"
