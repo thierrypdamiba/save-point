@@ -614,6 +614,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 102. Link check must also check #anchors
+- What to change: `scripts/check-links.sh` skipped the `#anchor` part of every link. The docs have four anchored links (`README.md#install`, `README.md#unsolicited-recall-is-on-by-default-claude-code`, `#alpha-status`, `docs/quickstart.md#requirements-and-platforms`). Renaming one of those headings left a dead link and a green CI. Now each anchor must match a heading in the target Markdown file, with GitHub's slug rule and `-1`, `-2` for repeated headings. Found in the fourteenth audit by renaming a heading and running the check.
+- Who benefits: a new person who follows a link from the quickstart to the README and lands at the top of the page, and the maintainer who renames a heading.
+- How to verify: `sh scripts/test-check-links.sh` has new cases for a missing anchor, a missing same-file anchor, a repeated heading and a heading inside a code fence. The first failed on the old script. Renaming `## Install` in the README made `sh scripts/check-links.sh` print `BROKEN ANCHOR`.
+- Size: small. Status: done (dev, see CHANGELOG). Limits: headings with non-ASCII letters and HTML `<a name>` anchors are not handled, and anchors into non-Markdown files are skipped. Evals not run in this environment.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
