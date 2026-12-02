@@ -117,6 +117,16 @@ check "state untouched by pin, upgrade, rollback" test "$(cat "$HOME/.save-point
 nocheck "missing ref refused" inst --ref nope claude
 nocheck "--ref without value refused" inst --ref
 nocheck "--ref with uninstall refused" inst --ref v1.0.0 --uninstall claude
+# A flag after --ref means the tag was left out. Refuse before any clone or write.
+keep_home=$HOME; newhome; mkdir "$HOME/.claude"; before=$(ls -A "$HOME/.claude")
+for f in --dry-run --uninstall --require-hook --help -x; do
+  out=$(inst --ref "$f" claude 2>&1); r=$?
+  check "--ref $f exits 1" test "$r" = 1
+  check "--ref $f says a name is needed" sh -c "printf '%s' \"\$1\" | grep -q 'needs a tag or branch name'" _ "$out"
+  check "--ref $f does not clone" sh -c "! printf '%s' \"\$1\" | grep -q cloning" _ "$out"
+done
+check "--ref flag leaves HOME unchanged" test "$(ls -A "$HOME/.claude")" = "$before"
+export HOME=$keep_home
 check "failed ref leaves install in place" test "$(cat "$HOME/.claude/skills/save-point/VERSION")" = 1.0.0
 unset SAVE_POINT_REPO_URL
 
