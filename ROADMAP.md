@@ -642,6 +642,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 107. Audit note: nineteenth pass that found no defect (no change)
+- What was tried on 2026-12-02 (run after item 106): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0, tests under `bash`, checks under `sh`); a read of `skill-catalog.ts` and `server.ts` for path escape, binary files served as text and unchecked input (every file under `save-point/` is text, links are skipped, `resources/directory/read` only matches catalog URIs); `install.sh claude` and `--uninstall claude` with a `HOME` that holds a space, an apostrophe and a `$` (the hook command uses `$HOME`, so it is not affected); a read of the due-date loop in `check-due.sh` (a bad date is skipped by the digit check and by `iso_to_epoch`).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done. Evals not run in this environment.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
