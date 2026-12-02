@@ -637,6 +637,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 106. Audit note: eighteenth pass that found no defect (no change)
+- What was tried on 2026-12-02 (run after item 105): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); `install.sh claude` and `--uninstall claude` against seven odd `settings.json` files (`[]`, `null`, `{"hooks":[]}`, `UserPromptSubmit` as an object, a null entry, `hooks` null, a null hook): each time the skill was installed, the file was left byte for byte as it was, the "register by hand" note was printed and the exit status was 0; the installer over a symlinked `skills/save-point` (the link is replaced by a real folder and the folder it pointed at is left untouched, with its files) and over a plain file at that path (replaced); every script named in SKILL.md, the features and the docs exists, and `hash-answer.sh` matches the SKILL.md rule. Two things seen and left. First, the installer replaces a symlinked `skills/save-point` without saying so. It loses nothing, but a person who links the skill to a development checkout would need to relink after an upgrade. Second, SKILL.md says leading `>` markers are stripped, and the script strips one level only, so `> > text` keeps one `>`. The tests pin that, and changing it would change stored digests, so it is not touched. Nothing to fix. Evals not run in this environment. No item is `ready`. Open work is only in Needs the owner.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
