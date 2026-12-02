@@ -37,6 +37,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 - `CONTRIBUTING.md` now says to read `AGENTS.md`, branch from `dev` and open pull requests against `dev`, and it lists every test script. A new CI check, `scripts/check-contributing.sh`, fails if the file loses the `AGENTS.md` or `dev` text or omits any `scripts/test-*.sh`. 7 checks in `scripts/test-check-contributing.sh`. Nothing you run changed.
 
 ### Tests
+- Four more runs of `s21-start-diff` alone on the default model: 4 of 4 passed. The earlier blocker failure did not reproduce. Evidence only, no scenario or skill rule changed. Roadmap item 96.
 - Two more recorded eval runs of `s20` to `s22` on the default model: 3 of 3, then 2 of 3. In the second, `s21-start-diff` failed because the first reply reported a blocker and no question was asked. The cause is not found yet, so `s21` is still not stable. Evidence only, no scenario or skill rule changed. Roadmap item 96, and item 97 added for a log overwrite found while recording.
 - `scripts/test-reschedule.sh` now checks `reschedule.sh` on 1600 inputs against a separate model of the SKILL.md scheduling rules. All matched. No script changed. Roadmap item 90.
 - New eval scenario `s19-snooze-later`: after a day passes, choosing "Later" on a due question sets `snoozed_until` to about four hours ahead, records no failed attempt, leaves the stage at 0, and leaves the profile and repository untouched. One run passed, 1 of 1, on the default model, and is recorded in `eval/RESULTS.md`. No default behavior changed.
