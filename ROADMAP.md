@@ -632,6 +632,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-install.sh` runs 181 checks. 10 of the 16 new checks fail on the old installer (the message and no-clone checks; the exit code and HOME checks already passed).
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment.
 
+### 105. Audit note: seventeenth pass that found no defect (no change)
+- What was tried on 2026-12-02 (run after item 104): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0, tests under `bash`, checks under `sh`); `reschedule.sh` with no argument, `--`, words, negatives, an oversized number, a padded stage or importance (`08`, `05`, `000`), upper case quality and boolean values, and a decreasing interval list (each gave the usage line or the interval message and exit 1; stage 7 gave stage 3 and a date); `install.sh` into a temp HOME that was read only (the run is root, so the write still worked: installed, hook registered, exit 0), an unknown host (refused, nothing written), and `--uninstall` on an empty HOME (`nothing to remove`). Not run: a read only HOME as a non-root user. Nothing to fix. Evals not run in this environment. No item is `ready`. Open work is only in Needs the owner.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
