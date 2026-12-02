@@ -2,7 +2,7 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-12-01 (items 96, 97, 98, 100).
+Last updated: 2026-12-02 (items 100, 102, 103).
 Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
 
 ## Decisions waiting for you
@@ -43,12 +43,12 @@ Other scripts:
 - `hash-source.sh` and the answer digest script: refuse extra arguments, check files are readable (the answer digest also refuses a NUL byte, 100), keep an existing folder's mode, plain error for a bad path, refuse an empty answer (40, 47, 59, 62, 85).
 - Persona: non-UTF-8 text refused, non-English text no longer wrongly too long (34, 56).
 - macOS sed escapes removed from two scripts. Not run on a Mac (70).
-- MCP server: starts on CRLF `SKILL.md`, fails clearly on a wrong folder, digests hash file bytes, dependencies updated for two high advisories (19, 42, 54, 65).
+- MCP server: starts on CRLF `SKILL.md`, fails clearly on a wrong folder or a symlinked `SKILL.md` (103), digests hash file bytes, dependencies updated for two high advisories (19, 42, 54, 65).
 
 ## CI and tests
 
 - CI checks: four version numbers agree (1), no network calls in scripts (2), `sh -n` and `shellcheck` (7), quickstart, teams and state-format docs match the code (5, 6, 9), Markdown links and their #anchors (37, 102), executable bits (46), plugin install files (63), read-only CI token (66), README matches eval counts (55), CONTRIBUTING (68).
-- Test scripts: installer (165 checks), recall hook, stats, hashing, persona, repo id. MCP server tests on Node 20 and 22 (14 of 14 locally) (3, 12, 13, 14, 24, 26, 39). Scheduling script checked on 1600 inputs against the SKILL.md rules (90).
+- Test scripts: installer (165 checks), recall hook, stats, hashing, persona, repo id. MCP server tests on Node 20 and 22 (16 of 16 locally) (3, 12, 13, 14, 24, 26, 39). Scheduling script checked on 1600 inputs against the SKILL.md rules (90).
 - Eval: 22 scenarios; s20 to s22 are new. Runs of the three gave 1 of 3, 3 of 3 and 2 of 3 (s21 failed once more), and each fails when its SKILL.md rule is removed (96). `run.sh` checks names before spending tokens (82) and exits 3 if a run changes the real `~/.save-point` (91). s01 to s15 passed once together, s16 to s19 passed once each. Table in `eval/RESULTS.md` (8, 67, 71, 72). `record-results.sh` no longer overwrites a same-day log (97).
 
 ## Docs

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { access } from "node:fs/promises";
+import { lstat } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -12,11 +12,17 @@ async function main(): Promise<void> {
   const skillRoot = process.env.SAVE_POINT_SKILL_DIR || resolve(here, "../../../save-point");
   // Fail at start, not on the first client request. A wrong path would otherwise
   // start fine and then answer every client with "Internal server error".
+  // The catalog serves regular files only and skips symbolic links, so a SKILL.md that is a link
+  // must fail here too. It passed a plain access() check and then failed every client request.
+  const source = process.env.SAVE_POINT_SKILL_DIR ? "SAVE_POINT_SKILL_DIR" : "the default skill folder";
+  let found = false;
   try {
-    await access(join(skillRoot, "SKILL.md"));
+    found = (await lstat(join(skillRoot, "SKILL.md"))).isFile();
   } catch {
-    const source = process.env.SAVE_POINT_SKILL_DIR ? "SAVE_POINT_SKILL_DIR" : "the default skill folder";
-    throw new Error(`no SKILL.md in ${skillRoot} (from ${source}). Set SAVE_POINT_SKILL_DIR to the save-point skill folder, or run the server from a full checkout.`);
+    // Missing or unreadable: reported below.
+  }
+  if (!found) {
+    throw new Error(`no SKILL.md in ${skillRoot} (from ${source}). It must be a regular file, not a symbolic link. Set SAVE_POINT_SKILL_DIR to the save-point skill folder, or run the server from a full checkout.`);
   }
   serveStdio(() => createCatalogServer(skillRoot), {
     legacy: "serve",
