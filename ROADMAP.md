@@ -647,6 +647,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done. Evals not run in this environment.
 
+### 108. Audit note: twentieth pass that found no defect (no change)
+- What was tried on 2026-12-02 (run after item 107): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0, tests under `bash`, checks under `sh`); a check that every test and check script is called by `ci.yml` (none missing); install of all three hosts into a clean `HOME` and `--uninstall` after it (every skill folder removed, `settings.json` back to `{}`, the records folder untouched); `hash-source.sh` with no argument, a folder, an empty file, and the same file twice with `--snapshot` (usage line, plain error, the empty digest, one snapshot file with mode 0600); `check-persona.sh`, `reschedule.sh` with no arguments or `--help`, and `check-due.sh` with a missing state folder (usage line or silent exit 0). One thing seen and left: an empty file hashes to the digest of nothing, which is correct for a real empty file and unlike an empty answer (item 85). Nothing to fix. Evals not run in this environment. No item is `ready`. Open work is only in Needs the owner.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
