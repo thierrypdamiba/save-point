@@ -652,6 +652,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 109. Audit note: twenty-first pass that found no defect (no change)
+- What was tried on 2026-12-02 (run after item 108): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0, tests under `bash`, checks under `sh`); `README.md` command names against `SKILL.md` (all 9 present); `plugin.json` parses; `hooks/hooks.json` quotes the plugin path; `marketplace.json` carries no version, so the version check has nothing to miss there; every eval scenario in `eval/scenarios` named in the 22 file list. Evals not run in this environment (no model command line tool).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
