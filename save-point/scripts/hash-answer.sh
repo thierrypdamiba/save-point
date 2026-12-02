@@ -19,9 +19,18 @@ canon() { sed -e "s/$cr\$//" -e 's/^> \{0,1\}//' -e 's/^>$//'; }
 if [ $# -ge 1 ] && [ "$1" != "-" ]; then
   [ -f "$1" ] || { echo "hash-answer.sh: not a file: $1" >&2; exit 1; }
   [ -r "$1" ] || { echo "hash-answer.sh: cannot read: $1" >&2; exit 1; }
-  text=$(canon < "$1")
+  src=$1
 else
-  text=$(canon)
+  tmp=$(mktemp "${TMPDIR:-/tmp}/hash-answer.XXXXXX")
+  trap 'rm -f "$tmp"' EXIT
+  cat > "$tmp"
+  src=$tmp
 fi
+# The shell drops NUL bytes when it holds text, so the digest would not match
+# the bytes given. An answer is text. Refuse one that holds a NUL.
+total=$(wc -c < "$src")
+kept=$(tr -d '\000' < "$src" | wc -c)
+[ "$total" -eq "$kept" ] || { echo "hash-answer.sh: answer holds a NUL byte" >&2; exit 1; }
+text=$(canon < "$src")
 [ -n "$text" ] || { echo "hash-answer.sh: no answer text to hash" >&2; exit 1; }
 printf '%s' "$text" | sha256 | cut -d' ' -f1

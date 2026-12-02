@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- `hash-answer.sh` now refuses an answer that holds a NUL byte: exit 1, one stderr line, no digest. Before, the shell dropped the byte and the digest did not match the bytes given. Digests of text answers are unchanged. Roadmap item 100. Evals not run in this environment.
 - `docs/state-formats.md` now says what goes into a repository ID, including that a local-only repository is keyed by path, so a git worktree or second clone has its own history. `scripts/test-repo-id.sh` pins this. Roadmap item 98. No script changed.
 - `eval/run.sh` now checks the real state folder (`$SAVE_POINT_HOME` or `~/.save-point`) before and after a run and exits 3 with a message if it changed. Before, a model that ignored the sandbox path and wrote to a person's real records was not noticed. Runs that leave it alone behave as before. Roadmap item 91. 8 new checks in `scripts/test-eval-run-args.sh` (19 total), 5 of which fail on the old script.
 - The recall hook (`check-due.sh`) now skips the `date` and `sed` calls for a repository that is not due, so it costs less on every prompt when many repositories exist. 100 repositories took 0.64 s and now take 0.23 s (one run, one machine). The nudge text and every quiet rule are unchanged, and the output matched the old script on a 9 repository fixture. `docs/security-and-privacy.md` states the cost. Roadmap item 88. 2 new cases in `scripts/test-reschedule.sh`, one with a stub `date` that counts calls.

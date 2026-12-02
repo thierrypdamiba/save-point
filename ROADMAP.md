@@ -603,6 +603,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 100. Answer digest script must refuse an answer with a NUL byte
+- What to change: `hash-answer.sh` held the answer in a shell variable, and the shell drops NUL bytes. `printf 'a\0b'` gave the digest of `ab`, with exit 0. The digest then did not match the bytes given, so a later tamper check on a stored `answer_sha256` could not be trusted for that input. It now exits 1 with one plain line and no digest. Digests of text answers are unchanged. Found in the 2026-12-02 audit by piping odd bytes into each script.
+- Who benefits: a person whose recorded answer is checked later, and the study, which relies on the digest matching the recorded answer.
+- How to verify: `sh scripts/test-hash-answer.sh` has 2 new checks (stdin and file). The stdin check fails on the old script. 27 of 27 pass now.
+- Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment. Not run on macOS (`tr` and `wc` are plain POSIX).
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
