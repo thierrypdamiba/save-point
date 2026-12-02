@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- `./install.sh --ref` now refuses a value that starts with a dash, for example `--ref --dry-run claude` where the tag was left out. It prints `--ref needs a tag or branch name` and exits 1 before any clone or write. Before, the flag was read as the ref and a network clone failed with a git error. Real tags and branches work as before. 16 new installer checks (181 total).
 - The MCP server now stops at start, with one plain line, when `SKILL.md` is a symbolic link. The catalog serves regular files only and skips links, so before this the server started and then answered every client request with an error. A skill folder that is itself a link still works. Roadmap item 103. 2 new tests in `mcp-server/test/startup.test.ts`, the first of which fails on the old `index.ts`.
 - `scripts/check-links.sh` now also checks `#anchor` parts of Markdown links against the headings of the target file (GitHub's slug rule), including links to a heading in the same file. Before, a renamed heading broke a link with no warning. CI and tests only. No skill script changed.
 - `hash-answer.sh` now refuses an answer that holds a NUL byte: exit 1, one stderr line, no digest. Before, the shell dropped the byte and the digest did not match the bytes given. Digests of text answers are unchanged. Roadmap item 100. Evals not run in this environment.

@@ -47,6 +47,8 @@ U
       exit 0 ;;
     --ref)
       [ $# -ge 2 ] && [ -n "$2" ] || { echo "error: --ref needs a tag or branch name" >&2; exit 1; }
+      # A git ref never starts with a dash. A flag here means the tag was left out.
+      case "$2" in -*) echo "error: --ref needs a tag or branch name, not '$2'" >&2; exit 1 ;; esac
       ref=$2; shift 2 ;;
     *) break ;;
   esac

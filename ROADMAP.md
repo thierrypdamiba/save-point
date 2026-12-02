@@ -626,6 +626,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `cd mcp-server && npm test` runs 16 tests. The link test fails on the old `index.ts` and passes now.
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment.
 
+### 104. Installer must refuse a flag as the --ref value
+- What to change: `install.sh --ref --dry-run claude` (the tag left out) took `--dry-run` as the ref and started a network clone, then failed with a git error. A git ref never starts with a dash, so a value that does is now refused at once with `--ref needs a tag or branch name, not '<value>'` and exit 1, before any clone or write. Real refs behave as before. Found in the sixteenth audit by running the installer with a flag after `--ref`.
+- Who benefits: an IT reviewer or team lead who types a pin command and forgets the tag, and would otherwise get a network call and a git message instead of a plain error.
+- How to verify: `sh scripts/test-install.sh` runs 181 checks. 10 of the 16 new checks fail on the old installer (the message and no-clone checks; the exit code and HOME checks already passed).
+- Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

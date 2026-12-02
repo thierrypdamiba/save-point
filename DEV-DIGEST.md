@@ -2,7 +2,7 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-12-02 (items 100, 102, 103).
+Last updated: 2026-12-02 (items 100, 102, 103, 104).
 Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
 
 ## Decisions waiting for you
@@ -35,7 +35,7 @@ Recall hook (`check-due.sh`):
 - Cheaper per prompt with many repositories: 100 repositories 0.64 s to 0.23 s (88). A future `last_prompt_at` no longer mutes it (29). Nudge names at most 5 repositories (49). Works with a space in the path (18). Quotes and notes in `recall.md` names are stripped (48).
 
 Installer (`install.sh`):
-- Keeps a symlinked `settings.json` a symlink (20). Does not delete the working install if the copy fails (51). Refuses arguments after the host (35). Plain error when `HOME` is unset (57).
+- `--ref` with no tag (a flag in its place) is refused before any clone (104). Keeps a symlinked `settings.json` a symlink (20). Does not delete the working install if the copy fails (51). Refuses arguments after the host (35). Plain error when `HOME` is unset (57).
 
 Other scripts:
 - `stats.sh`: reads CRLF files, trailing notes, quotes, HTML comment headings; errors on a missing directory or no argument instead of printing zeros (11, 23, 33, 36, 44, 52).
@@ -48,7 +48,7 @@ Other scripts:
 ## CI and tests
 
 - CI checks: four version numbers agree (1), no network calls in scripts (2), `sh -n` and `shellcheck` (7), quickstart, teams and state-format docs match the code (5, 6, 9), Markdown links and their #anchors (37, 102), executable bits (46), plugin install files (63), read-only CI token (66), README matches eval counts (55), CONTRIBUTING (68).
-- Test scripts: installer (165 checks), recall hook, stats, hashing, persona, repo id. MCP server tests on Node 20 and 22 (16 of 16 locally) (3, 12, 13, 14, 24, 26, 39). Scheduling script checked on 1600 inputs against the SKILL.md rules (90).
+- Test scripts: installer (181 checks), recall hook, stats, hashing, persona, repo id. MCP server tests on Node 20 and 22 (16 of 16 locally) (3, 12, 13, 14, 24, 26, 39). Scheduling script checked on 1600 inputs against the SKILL.md rules (90).
 - Eval: 22 scenarios; s20 to s22 are new. Runs of the three gave 1 of 3, 3 of 3 and 2 of 3 (s21 failed once more), and each fails when its SKILL.md rule is removed (96). `run.sh` checks names before spending tokens (82) and exits 3 if a run changes the real `~/.save-point` (91). s01 to s15 passed once together, s16 to s19 passed once each. Table in `eval/RESULTS.md` (8, 67, 71, 72). `record-results.sh` no longer overwrites a same-day log (97).
 
 ## Docs
