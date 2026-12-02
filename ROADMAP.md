@@ -609,6 +609,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-hash-answer.sh` has 2 new checks (stdin and file). The stdin check fails on the old script. 27 of 27 pass now.
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment. Not run on macOS (`tr` and `wc` are plain POSIX).
 
+### 101. Audit note: thirteenth pass that found no defect (no change)
+- What was tried on 2026-12-02 (run after item 100): `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); every `scripts/test-*.sh` run with `bash` (17 of 17 exit 0); every `scripts/check-*.sh` run with `sh` (9 of 9 exit 0); the `save-point/scripts` programs run with no arguments, a file name holding a space, `--`, and `--snapshot` with no folder (each gave a usage line or plain error, or the right digest); `hash-answer.sh` with a CRLF answer (digest matches the LF form, as its header says). Nothing to fix. Evals not run in this environment (a `claude` command exists but the run did not use model calls). No item is `ready`. Open work is only in Needs the owner.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
