@@ -22,7 +22,11 @@ if [ $# -ge 1 ] && [ "$1" != "-" ]; then
   src=$1
 else
   tmp=$(mktemp "${TMPDIR:-/tmp}/hash-answer.XXXXXX")
+  # The temp file holds the answer text. Remove it on a signal too, not only on a normal exit.
   trap 'rm -f "$tmp"' EXIT
+  trap 'exit 129' HUP
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
   cat > "$tmp"
   src=$tmp
 fi

@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- `hash-answer.sh` now removes its temp file when it gets HUP, INT or TERM. Before, an answer read from stdin stayed in `$TMPDIR` (mode 0600) after a terminate signal. `docs/security-and-privacy.md` no longer says the script writes nothing: it states the temp file. Digests are unchanged. Roadmap item 117. 2 new checks in `scripts/test-hash-answer.sh` (29 total); the signal check fails on the old script.
 - `hash-source.sh` now accepts `--` before the file names, so a file whose name starts with a dash can be hashed with `hash-source.sh -- -f.md`. Before, it said `not a file: --`. Output for ordinary calls is unchanged. New case group in `scripts/test-hash-source.sh`.
 - `eval/RESULTS.md` has a new row: s20, s21 and s22 on 2026-12-03, 2 of 3. s21 failed because the model refused the sandbox repository under a personal rule on the machine that ran it, not because of a SKILL.md rule. `eval/README.md` now warns that eval sessions read the user's own settings. Docs and results only. Roadmap item 113.
 - `docs/quickstart.md` and `docs/teams.md` now say that a plugin install is removed with `/plugin uninstall save-point`, since `./install.sh --uninstall` does not remove it. CI checks that both pages and the README name the command. Roadmap item 110. Docs and CI only.
