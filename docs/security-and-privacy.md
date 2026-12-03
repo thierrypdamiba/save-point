@@ -34,7 +34,7 @@ The last row is the large one. The host model reads repository files through the
 
 Save Point does not write into the repository or document folder you are being quizzed on. The skill says so as an invariant, and CI checks that document mode leaves the folder unchanged (see `.github/workflows/ci.yml`, step "verify document identity and source digests").
 
-The helper scripts `check-due.sh`, `derive-repo-id.sh`, `reschedule.sh`, `check-persona.sh`, `stats.sh` and `hash-answer.sh` write nothing to disk.
+The helper scripts `check-due.sh`, `derive-repo-id.sh`, `reschedule.sh`, `check-persona.sh` and `stats.sh` write nothing to disk. `hash-answer.sh` writes nothing when given a file. When it reads an answer from stdin it copies the text to a temporary file in `$TMPDIR` (or `/tmp`), mode `0600`, and removes it when it exits, including on an interrupt or a terminate signal. A `kill -9` or a power loss can leave that file behind.
 
 ## Before you report a problem
 

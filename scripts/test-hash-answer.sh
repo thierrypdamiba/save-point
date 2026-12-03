@@ -69,4 +69,22 @@ for mode in stdin file; do
   grep -q 'NUL byte' "$d/err" || { echo "FAIL NUL $mode message"; exit 1; }
   pass=$((pass + 1))
 done
+# The temp file for stdin input must not outlive the script: normal exit, refusal, and a terminate signal.
+t=$(mktemp -d)
+printf 'secret\n' | TMPDIR=$t sh "$H" >/dev/null
+printf '' | TMPDIR=$t sh "$H" >/dev/null 2>&1 || true
+printf 'a\000b' | TMPDIR=$t sh "$H" >/dev/null 2>&1 || true
+[ -z "$(ls -A "$t")" ] || { echo "FAIL temp file left after exit"; exit 1; }
+pass=$((pass + 1))
+# $! is the pid of the last command in the pipeline, the script itself. Never kill by name: that can hit the caller.
+{ printf 'secret\n'; sleep 3; } | TMPDIR=$t sh "$H" >/dev/null 2>&1 &
+bg=$!
+n=0; while [ -z "$(ls -A "$t")" ] && [ "$n" -lt 30 ]; do sleep 0.1; n=$((n + 1)); done
+[ -n "$(ls -A "$t")" ] || { echo "FAIL temp file never appeared (test cannot tell)"; exit 1; }
+kill -TERM "$bg"
+wait "$bg" 2>/dev/null || true
+sleep 0.3
+[ -z "$(ls -A "$t")" ] || { echo "FAIL temp file left after SIGTERM"; exit 1; }
+pass=$((pass + 1))
+rm -rf "$t"
 echo "hash-answer: $pass checks passed"

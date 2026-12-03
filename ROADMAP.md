@@ -696,6 +696,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-hash-source.sh` prints `hash-source: 13 check groups passed`. On the old script the new group fails with `FAIL -- digest line`.
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment.
 
+### 117. hash-answer.sh must not leave the answer in a temp file after a signal
+- What to change: with an answer on stdin, `hash-answer.sh` copies it to a temp file in `$TMPDIR` and removed it only on a normal exit. A terminate signal left the answer text behind (mode 0600). The script now also cleans up on HUP, INT and TERM. `docs/security-and-privacy.md` said the script writes nothing to disk. It now says what it does write. Found in a fresh audit by reading the security page against the scripts, then sending SIGTERM mid-run.
+- Who benefits: a security reviewer at a company, and a person whose answers hold details about their code. The record is meant to live only under `~/.save-point`.
+- How to verify: `sh scripts/test-hash-answer.sh` prints `29 checks passed`. The new signal check fails on the old script (`FAIL temp file left after SIGTERM`). Digests are unchanged.
+- Size: small. Status: done (dev, see CHANGELOG). Not fixed: `kill -9` or power loss still leaves the file, and the page says so. Evals not run in this environment. Not run on macOS.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
