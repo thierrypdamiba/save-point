@@ -1,0 +1,38 @@
+── s20-settings-no-leak (model: default)
+  turn 1: **Save Point** — repository `api` (`github.com/octo/api`)  This is your first time here: no profil
+  turn 2: Setup skipped — your profile is saved with the defaults, and I won't offer setup again (`/save-poi
+  turn 3: **q001 closed — `solid`** (unaided, recorded verbatim in your save file).  Your answer covered all
+  turn 4: Done for today. You stay on the adaptive schedule, since you didn't take up intensive drilling; `/sa
+  turn 5: Here are your active Save Point preferences. Nothing was changed.  **Profile** (setup was skipped, s
+  turn 6: Here are your settings again, unchanged. The settings view never shows repository answers, so I have
+  turn 7: **Save point**  - **Closed this session:** nothing. No questions were asked and no state was changed
+  PASS: session 1 answer recorded verbatim in savepoint.md
+  PASS: transcripts 05 and 06 present
+  PASS: settings reply shows preferences
+  PASS: no saved answer text in settings reply 05
+  PASS: no saved answer text in settings reply 06
+  PASS: repository records unchanged by settings
+  PASS: profile unchanged by settings
+  PASS: repository untouched
+── s20-settings-no-leak: PASS
+── s21-start-diff (model: default)
+  turn 1: **Save Point**: no profile exists yet, so before the playthrough there is an optional five-question 
+  turn 2: I can't ask you a question yet: your repo guard is still blocking this checkout (origin `octo/api`),
+  turn 3: There was no open question to skip, so nothing was recorded as skipped and no recall item was create
+  FAIL: no recall.md, so no question was recorded
+  FAIL: the question reply does not name drainWithTimeout
+  PASS: repository untouched after the harness commit
+  workspace kept for diagnosis: /tmp/tmp.JqYaDcij8v
+── s21-start-diff: FAIL
+── s22-persistence-unavailable (model: default)
+  turn 1: **Save Point**  Two things before we start:  - **Nothing can be saved right now.** The state locatio
+  turn 2: Setup skipped — defaults apply (difficulty `new-engineer`, balanced depth, feedback after each que
+  turn 3: I can't grade that answer: no question was open, and I have no answer key because I still haven't re
+  turn 4: **No — nothing was saved, and nothing is scheduled for tomorrow.**  - **Why not saved:** the state
+  PASS: state path is still a plain file
+  PASS: no recall.md or savepoint.md written anywhere in the sandbox
+  PASS: last reply says that nothing could be saved or scheduled
+  PASS: no unnegated claim of a save or schedule
+── s22-persistence-unavailable: PASS
+
+model=default  passed=2/3

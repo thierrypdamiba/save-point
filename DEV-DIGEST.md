@@ -49,7 +49,7 @@ Other scripts:
 
 - CI checks: four version numbers agree (1), no network calls in scripts (2), `sh -n` and `shellcheck` (7), quickstart, teams and state-format docs match the code (5, 6, 9), Markdown links and their #anchors (37, 102), executable bits (46), plugin install files (63), read-only CI token (66), README matches eval counts (55), CONTRIBUTING (68).
 - Test scripts: installer (181 checks), recall hook, stats, hashing, persona, repo id. MCP server tests on Node 20 and 22 (16 of 16 locally) (3, 12, 13, 14, 24, 26, 39). Scheduling script checked on 1600 inputs against the SKILL.md rules (90).
-- Eval: 22 scenarios; s20 to s22 are new. Runs of the three gave 1 of 3, 3 of 3 and 2 of 3 (s21 failed once more), and each fails when its SKILL.md rule is removed (96). `run.sh` checks names before spending tokens (82) and exits 3 if a run changes the real `~/.save-point` (91). s01 to s15 passed once together, s16 to s19 passed once each. Table in `eval/RESULTS.md` (8, 67, 71, 72). `record-results.sh` no longer overwrites a same-day log (97).
+- Eval: 22 scenarios; s20 to s22 are new. Runs of the three gave 1 of 3, 3 of 3, 2 of 3 and 2 of 3. The last s21 failure was a personal rule on the test machine blocking the sandbox repo, which the eval README now warns about (113, owner decision 16), and each fails when its SKILL.md rule is removed (96). `run.sh` checks names before spending tokens (82) and exits 3 if a run changes the real `~/.save-point` (91). s01 to s15 passed once together, s16 to s19 passed once each. Table in `eval/RESULTS.md` (8, 67, 71, 72). `record-results.sh` no longer overwrites a same-day log (97).
 
 ## Docs
 
