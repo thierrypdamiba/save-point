@@ -702,6 +702,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-hash-answer.sh` prints `29 checks passed`. The new signal check fails on the old script (`FAIL temp file left after SIGTERM`). Digests are unchanged.
 - Size: small. Status: done (dev, see CHANGELOG). Not fixed: `kill -9` or power loss still leaves the file, and the page says so. Evals not run in this environment. Not run on macOS.
 
+### 118. Audit note: twenty-fifth pass that found no defect (no change)
+- What was tried on 2026-12-03 (run after item 117): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` (17 of 17 exit 0) and every `scripts/check-*.sh` (exit 0); `reschedule.sh` with missing, misordered and oversized arguments (usage line, exit 1 each); `install.sh claude` and `--uninstall claude` over seven odd `settings.json` files (`[]`, `null`, `{"hooks":[]}`, a non-list `UserPromptSubmit`, a null entry, a null `hooks`, a string entry): each is left byte for byte as it was, with the "register by hand" note and exit 0. Not run: `shellcheck` (not installed here), evals (no scenario relates to this pass), macOS. Nothing to fix. No item is `ready`. Open work is only in Needs the owner.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
