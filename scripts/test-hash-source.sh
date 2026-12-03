@@ -91,4 +91,13 @@ for args in "" "--snapshot" "--snapshot snap"; do
   case "$o" in usage:*) ;; *) fail "usage case '$args' message: $o" ;; esac
 done
 ok
+# "--" ends the options: a file named like an option can be given after it.
+printf 'hello\n' > ./-f.md
+[ "$(sh "$H" -- ./-f.md)" = "$HELLO  ./-f.md" ] || fail "-- digest line"
+[ "$(sh "$H" -- -f.md)" = "$HELLO  -f.md" ] || fail "-- dash file digest"
+sh "$H" --snapshot dsnap -- -f.md >/dev/null
+[ -f "dsnap/$HELLO" ] || fail "-- with --snapshot wrote no copy"
+if o=$(sh "$H" -- 2>&1); then fail "-- alone exited 0"; fi
+case "$o" in usage:*) ;; *) fail "-- alone message: $o" ;; esac
+ok
 echo "hash-source: $pass check groups passed"

@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- `hash-source.sh` now accepts `--` before the file names, so a file whose name starts with a dash can be hashed with `hash-source.sh -- -f.md`. Before, it said `not a file: --`. Output for ordinary calls is unchanged. New case group in `scripts/test-hash-source.sh`.
 - `eval/RESULTS.md` has a new row: s20, s21 and s22 on 2026-12-03, 2 of 3. s21 failed because the model refused the sandbox repository under a personal rule on the machine that ran it, not because of a SKILL.md rule. `eval/README.md` now warns that eval sessions read the user's own settings. Docs and results only. Roadmap item 113.
 - `docs/quickstart.md` and `docs/teams.md` now say that a plugin install is removed with `/plugin uninstall save-point`, since `./install.sh --uninstall` does not remove it. CI checks that both pages and the README name the command. Roadmap item 110. Docs and CI only.
 - `./install.sh --ref` now refuses a value that starts with a dash, for example `--ref --dry-run claude` where the tag was left out. It prints `--ref needs a tag or branch name` and exits 1 before any clone or write. Before, the flag was read as the ref and a network clone failed with a git error. Real tags and branches work as before. 16 new installer checks (181 total).
