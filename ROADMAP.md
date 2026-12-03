@@ -668,6 +668,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 112. Repository id script must accept a path that starts with a dash
+- What to change: `derive-repo-id.sh --doc -note.md` printed `dirname: invalid option -- 'd'` and `basename: invalid option` and gave no id. A folder named `-dir` failed the same way, with `cd`. The script now passes `--` to `cd`, `dirname` and `basename`. Output for ordinary paths is unchanged. Found in a fresh audit by giving each script a file whose name starts with a dash.
+- Who benefits: a person with a document workspace whose file or folder name starts with a dash. The id keys every record, so they had no way to use Save Point on it.
+- How to verify: `bash scripts/test-repo-id.sh` prints `dash paths: 3 cases passed`. On the old script the first new case fails with `FAIL dash file canonical`.
+- Size: small. Status: done (dev, see CHANGELOG).
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

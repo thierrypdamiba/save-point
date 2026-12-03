@@ -58,6 +58,23 @@ grep -q -- '--doc' "$e.err" || { echo "FAIL non-repo message lacks --doc"; exit 
 grep -q 'fatal' "$e.err" && { echo "FAIL raw git error shown"; exit 1; }
 test -z "$(ls -A "$e")" || { echo "FAIL non-repo wrote files"; exit 1; }
 
+# A path that starts with a dash is a path, not an option (document and repository folders).
+dd=$(mktemp -d); mkdir "$dd/-dir"; printf 'x\n' > "$dd/-note.md"
+dreal=$(cd "$dd" && pwd -P)
+got=$(cd "$dd" && sh "$script" --doc -note.md 2>"$dd.err") || { echo "FAIL dash file rejected"; exit 1; }
+got=$(printf '%s\n' "$got" | head -n 1)
+test "$got" = "doc:$dreal/-note.md" || { echo "FAIL dash file canonical: $got"; exit 1; }
+test ! -s "$dd.err" || { echo "FAIL dash file stderr"; exit 1; }
+got=$(cd "$dd" && sh "$script" --doc -dir 2>"$dd.err") || { echo "FAIL dash folder rejected"; exit 1; }
+got=$(printf '%s\n' "$got" | head -n 1)
+test "$got" = "doc:$dreal/-dir" || { echo "FAIL dash folder canonical: $got"; exit 1; }
+test ! -s "$dd.err" || { echo "FAIL dash folder stderr"; exit 1; }
+(cd "$dd/-dir" && git init -q . ) && got=$(cd "$dd" && sh "$script" -dir 2>"$dd.err") || { echo "FAIL dash repo rejected"; exit 1; }
+got=$(printf '%s\n' "$got" | head -n 1)
+test "$got" = "$dreal/-dir" || { echo "FAIL dash repo canonical: $got"; exit 1; }
+test ! -s "$dd.err" || { echo "FAIL dash repo stderr"; exit 1; }
+echo "dash paths: 3 cases passed"
+
 # Extra arguments are refused: one usage line, exit 1, nothing on stdout.
 x=$(mktemp -d)
 for args in "$x $x" "--doc $x $x"; do
