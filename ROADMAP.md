@@ -657,6 +657,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 110. Quickstart and team guide must say how to remove a plugin install
+- What to change: `docs/quickstart.md` ("Remove it") and `docs/teams.md` ("Removing it") only named `./install.sh --uninstall`. That command works on the skill folders and `settings.json`. It does not see a Claude Code plugin install, which the README removes with `/plugin uninstall save-point`. Both pages now say so. CI fails if the quickstart, the team guide or the README loses that command. Found in a fresh audit by reading the docs as an admin who rolled out by plugin.
+- Who benefits: a team lead or IT admin who rolled out by plugin, and a new person who followed the quickstart. They would run the uninstall, see it succeed, and still have the plugin and its hook.
+- How to verify: the two CI steps `verify quickstart doc matches the tool` and `verify team guide matches the tool` pass, and the team step prints `FAIL teams.md lacks plugin removal` on a copy without the sentence. `sh scripts/check-links.sh` passes.
+- Size: small. Status: done (dev, see CHANGELOG). Docs and CI only. Not tried: an actual plugin install, since that needs Claude Code. Evals not run in this environment.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
