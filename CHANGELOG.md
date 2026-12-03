@@ -36,6 +36,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 - `./install.sh --require-hook` exits 1 if the recall hook could not be registered, and sends the note to stderr. The skill is still installed and the settings file is left as it was. Without the flag nothing changes: the note is on stdout and the exit status is 0. It is refused with `--uninstall`. Documented in `docs/teams.md`, `docs/quickstart.md` and `--help`. 19 new checks in `scripts/test-install.sh` (150 total).
 
 ### Docs
+- Roadmap item 114 added: a twenty-third audit pass (persona, interval and installer inputs, hook over CRLF state) found no defect. Nothing you run changed.
 - Roadmap item 96 eval note: a rerun of `s20`, `s21` and `s22` on 2026-12-03 passed 4 of 4 runs (s22 twice), so the earlier single failures did not reproduce. Evidence note only. Nothing you run changed.
 - Roadmap item 106 added: an eighteenth audit pass (installer over odd settings files and a symlinked skill folder, script names in the docs) found no defect. Nothing you run changed.
 - `docs/maintenance.md` now has a 10 step release checklist for the owner (promote, version, changelog heading, tag, release notes, pin check, merge back) and names the 0.12.0 versus v0.9.0 gap. Nothing you run changed. Roadmap item 94.

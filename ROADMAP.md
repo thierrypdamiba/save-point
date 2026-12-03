@@ -680,6 +680,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/check-eval-claims.sh` passes. The new row matches the raw log (`record-results.sh` cross-checks the counts).
 - Size: small. Status: done (dev, see CHANGELOG). The row stays 2 of 3. It is not edited to hide the failure. Whether the harness should ignore user settings is Needs the owner 16.
 
+### 114. Audit note: twenty-third pass that found no defect (no change)
+- What was tried on 2026-12-03 (run after item 113): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0, tests under `bash`, checks under `sh`); `check-persona.sh` with `custom:foo`, `custom: be blunt`, a bare `custom`, `custom -n hi` and `custom` text holding `%s` (the colon forms are refused as not a built-in name, the rest give the stored value or the empty error); `reschedule.sh` with a doubled comma list and a zero padded interval (the first is read as two entries, the second is refused); `install.sh claude` over an empty `settings.json`, a whitespace only one and one that starts with a byte-order mark (the first two get the hook, the third is left as it was with the "register by hand" note, exit 0); `check-due.sh` over a CRLF `profile.md` and a tab after a key colon. Not run: `shellcheck` (not installed here), evals (the `claude` command exists here but no scenario relates to this pass), macOS. Nothing to fix. No item is `ready`. Open work is only in Needs the owner.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
