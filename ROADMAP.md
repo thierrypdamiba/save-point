@@ -690,6 +690,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 116. hash-source.sh must accept `--`
+- What to change: `hash-source.sh -- -f.md` printed `error: not a file: --` and gave no digest. Every other script that takes a path (`derive-repo-id.sh`, item 112) now accepts `--`. The script now drops one leading `--` (after `--snapshot <dir>` if given). Digests, output lines and snapshots are unchanged. Found in audit pass 24 and left as a note, fixed here.
+- Who benefits: a person with a document workspace or a script that passes a file name it does not control, such as one that starts with a dash.
+- How to verify: `sh scripts/test-hash-source.sh` prints `hash-source: 13 check groups passed`. On the old script the new group fails with `FAIL -- digest line`.
+- Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

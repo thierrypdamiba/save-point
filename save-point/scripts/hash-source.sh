@@ -1,7 +1,7 @@
 #!/bin/sh
 # Digests of the files an answer key rests on, for recall.md source_sha256
 # in document workspaces, where there is no git history to show drift.
-# Usage: hash-source.sh [--snapshot <dir>] <file> ...
+# Usage: hash-source.sh [--snapshot <dir>] [--] <file> ...
 # Prints one line per file: the SHA-256 of its raw bytes, two spaces, the
 # path as given. With --snapshot, each file is also copied to <dir>/<sha256>
 # unless that copy exists, so the text an answer was right for outlives
@@ -17,6 +17,8 @@ if [ "${1:-}" = "--snapshot" ]; then
   [ $# -ge 2 ] && [ -n "$2" ] || usage
   snap=$2; shift 2
 fi
+# "--" ends the options, so a file may be named like an option.
+if [ "${1:-}" = "--" ]; then shift; fi
 [ $# -ge 1 ] || usage
 
 for f in "$@"; do
