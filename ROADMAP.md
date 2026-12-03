@@ -663,6 +663,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: the two CI steps `verify quickstart doc matches the tool` and `verify team guide matches the tool` pass, and the team step prints `FAIL teams.md lacks plugin removal` on a copy without the sentence. `sh scripts/check-links.sh` passes.
 - Size: small. Status: done (dev, see CHANGELOG). Docs and CI only. Not tried: an actual plugin install, since that needs Claude Code. Evals not run in this environment.
 
+### 111. Audit note: twenty-second pass that found no defect (no change)
+- What was tried on 2026-12-03 (run after item 110): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0, tests under `bash`, checks under `sh`); `stats.sh` with no argument (usage, exit 1); `hash-answer.sh` on LF, CRLF and empty input (same hash for the first two, plain error for the last); `derive-repo-id.sh` on four spellings of one remote (scp, ssh URL, https with a token, mixed case with a trailing slash) gave one id; `install.sh --dry-run` with a missing `--ref` value, an unknown flag, `--uninstall` with `--dry-run`, options after the host, repeated `--ref` (last wins) and no host: each gave a plain error or the documented result, and nothing was written to HOME. Evals not run in this environment. Not run on macOS.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
