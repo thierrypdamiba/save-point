@@ -14,10 +14,10 @@ doc=""
 if [ "${1:-}" = "--doc" ]; then
   [ $# -eq 2 ] && [ -n "$2" ] || { echo "usage: derive-repo-id.sh --doc <file-or-folder>" >&2; exit 1; }
   if [ -d "$2" ]; then
-    doc=$(cd "$2" >/dev/null && pwd -P)
+    doc=$(cd -- "$2" >/dev/null && pwd -P)
   elif [ -f "$2" ]; then
-    doc=$(cd "$(dirname "$2")" >/dev/null && pwd -P)
-    doc="${doc%/}/$(basename "$2")"
+    doc=$(cd -- "$(dirname -- "$2")" >/dev/null && pwd -P)
+    doc="${doc%/}/$(basename -- "$2")"
   else
     echo "error: no such file or folder: $2" >&2; exit 1
   fi
@@ -27,7 +27,7 @@ else
   # An empty argument (a caller's unset variable) must not fall back to the current directory:
   # that would file state under the wrong repository.
   [ "${1-x}" != "" ] || { echo "usage: derive-repo-id.sh [repo-dir] | --doc <file-or-folder> (the repo-dir argument is empty)" >&2; exit 1; }
-  root=$(cd "${1:-.}" 2>/dev/null && git rev-parse --show-toplevel 2>/dev/null) || {
+  root=$(cd -- "${1:-.}" 2>/dev/null && git rev-parse --show-toplevel 2>/dev/null) || {
     echo "derive-repo-id.sh: not a git repository: ${1:-.} (for a folder of documents, use --doc <file-or-folder>)" >&2; exit 1
   }
   root=$(cd "$root" && pwd -P)

@@ -2,7 +2,7 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-12-03 (item 110).
+Last updated: 2026-12-03 (item 112).
 Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
 
 ## Decisions waiting for you
@@ -39,7 +39,7 @@ Installer (`install.sh`):
 
 Other scripts:
 - `stats.sh`: reads CRLF files, trailing notes, quotes, HTML comment headings; errors on a missing directory or no argument instead of printing zeros (11, 23, 33, 36, 44, 52).
-- `derive-repo-id.sh`: plain error outside git, refuses an empty path or extra arguments (22, 47, 58).
+- `derive-repo-id.sh`: plain error outside git, refuses an empty path or extra arguments, accepts a path starting with a dash (22, 47, 58, 112).
 - `hash-source.sh` and the answer digest script: refuse extra arguments, check files are readable (the answer digest also refuses a NUL byte, 100), keep an existing folder's mode, plain error for a bad path, refuse an empty answer (40, 47, 59, 62, 85).
 - Persona: non-UTF-8 text refused, non-English text no longer wrongly too long (34, 56).
 - macOS sed escapes removed from two scripts. Not run on a Mac (70).
