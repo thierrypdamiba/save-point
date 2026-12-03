@@ -685,6 +685,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 115. Audit note: twenty-fourth pass that found no defect (no change)
+- What was tried on 2026-12-03 (run after item 114): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); the recall hook against 300 repository folders with none due (0.5 seconds, 0.03 seconds with none); `hash-source.sh` and `hash-answer.sh` on a file named `-f.md` (both hash it); `hash-source.sh -- -f.md` (refused with `not a file: --`, a missing convention but not a defect, since the file works without `--`); `stats.sh` on an empty folder and on `--` (zeros, and the usage line). The full `scripts/test-*.sh` run was not repeated this pass. Evals not run in this environment (no model command line tool).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
