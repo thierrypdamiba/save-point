@@ -707,6 +707,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 119. Audit note: twenty-sixth pass that found no defect (no change)
+- What was tried on 2026-12-03 (run after item 118): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0) and every `scripts/check-*.sh` run with `sh` (exit 0 each); `derive-repo-id.sh` with no argument outside git, `--doc` alone, `--doc` on a missing path and `--snapshot` as a path (plain one line error and exit 1 each); `hash-source.sh` on a folder (plain error, exit 1); `check-persona.sh` with an empty and an unknown name (names the valid choices, exit 1); a read of `hooks/hooks.json`, `plugin.json` and the scheduling paragraphs of SKILL.md against `check-due.sh` and `reschedule.sh`. Nothing to fix. Not run: `shellcheck` (not installed here), evals (a `claude` command exists, but a run would read this machine's personal settings, see item 113).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
