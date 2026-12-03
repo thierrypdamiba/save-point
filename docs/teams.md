@@ -70,6 +70,8 @@ The README describes a planned study. It needs everyone on one fixed version. Pi
 
 `./install.sh --uninstall` removes the skill and the hook entry on that machine. It leaves `~/.save-point` alone, because those are the person's records. Whether to delete them is their choice.
 
+Anyone who installed as a Claude Code plugin removes it with `/plugin uninstall save-point` inside Claude Code. The installer's `--uninstall` does not see a plugin install. If you roll out by plugin, give people that command.
+
 ## What this page does not claim
 
 - It does not say how many teams use Save Point. It makes no claim about adoption or results.

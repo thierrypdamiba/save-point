@@ -76,6 +76,8 @@ In `~/.save-point/`, as plain Markdown. Do not sync or share that folder. See [s
 
 This removes the skill and the hook entry. Your records in `~/.save-point/` stay. Delete that folder yourself if you want them gone.
 
+If you installed as a Claude Code plugin, `install.sh --uninstall` does not remove it. Run `/plugin uninstall save-point` inside Claude Code instead. The plugin carries its own hook, so that one command removes both.
+
 ## Requirements and platforms
 
 Save Point is shell scripts and Markdown. It calls only the tools below.

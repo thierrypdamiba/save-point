@@ -100,6 +100,9 @@ jobs:
           grep -o '`/save-point [a-z]*' "$q" | cut -d' ' -f2 | sort -u | while read -r c; do
             grep -qw -e "$c" README.md || { echo "FAIL command not in README: $c"; exit 1; }
           done
+          # A plugin install is not removed by install.sh, so the doc must say how to remove it.
+          grep -q -e '/plugin uninstall save-point' "$q" || { echo "FAIL quickstart lacks plugin removal"; exit 1; }
+          grep -q -e '/plugin uninstall save-point' README.md || { echo "FAIL README lacks plugin removal"; exit 1; }
           grep -q 'docs/quickstart.md' README.md
       - name: verify team guide matches the tool
         run: |
@@ -115,6 +118,7 @@ jobs:
           grep -o '`/save-point [a-z]*' "$t" | cut -d' ' -f2 | sort -u | while read -r c; do
             grep -qw -e "$c" README.md || { echo "FAIL command not in README: $c"; exit 1; }
           done
+          grep -q -e '/plugin uninstall save-point' "$t" || { echo "FAIL teams.md lacks plugin removal"; exit 1; }
           grep -q 'docs/teams.md' README.md
       - name: verify eval results recorder
         run: sh scripts/test-record-results.sh
