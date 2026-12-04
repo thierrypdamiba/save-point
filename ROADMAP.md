@@ -730,6 +730,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 123. Audit note: twenty-eighth pass that found no defect (no change)
+- What was tried on 2026-12-04 (run after item 122): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0). New probes of `check-due.sh` with one `SAVE_POINT_HOME`: a repository name holding `%s`, a backslash and escaped quotes (the hook JSON parsed with `python3` and the name came back intact); a recall file with CRLF line ends and a trailing ` # comment` on `next_due_at` (read as due); an impossible date `2020-13-45T99:00:00Z` (skipped, no error); a 20 digit `minimum_gap` (falls back to the 2h default, hook still exits 0). `stats.sh` with no argument prints its usage line.
+- Not tried: an unreadable recall file (the run is root, so `chmod 000` does not apply), macOS, evals (no model CLI here).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
