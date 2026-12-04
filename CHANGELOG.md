@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- CI jobs now have a timeout (15 minutes for `mcp-server` on Node 20, 20 for the main job). `scripts/check-workflow-permissions.sh` fails when a job has none. CI only, no skill script changed. Roadmap item 127. 9 checks in `scripts/test-check-workflow-permissions.sh`.
 - Roadmap item 122: a twenty-seventh audit pass found no defect. Docs only.
 - `eval/elapse-days.sh` with no arguments now prints one usage line and exits 1. Before, it printed a shell error and exited 2. Test helper only (roadmap 121). Evals not run in this environment.
 - `mcp-server/package-lock.json` now holds `cross-spawn` 7.1.2 (was 7.0.6), which clears a critical `npm audit` finding. The package is only reached through a dev dependency used by tests, and `npm audit --omit=dev` was already clean. Roadmap item 120. No source change.

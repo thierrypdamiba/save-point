@@ -16,6 +16,7 @@ permissions:
   contents: read
 jobs:
   t:
+    timeout-minutes: 10
     runs-on: ubuntu-latest'
 run
 { [ "$rc" = 0 ] && echo "$out" | grep -q 'ok for 1'; } && ok "contents: read passes" || no "contents: read passes (rc=$rc: $out)"
@@ -24,6 +25,7 @@ mk 'name: ci
 on: push
 jobs:
   t:
+    timeout-minutes: 10
     runs-on: ubuntu-latest'
 run
 { [ "$rc" = 1 ] && echo "$out" | grep -q 'NO PERMISSIONS BLOCK'; } && ok "missing block fails" || no "missing block (rc=$rc: $out)"
@@ -34,6 +36,7 @@ jobs:
   t:
     permissions:
       contents: read
+    timeout-minutes: 10
     runs-on: ubuntu-latest'
 run
 { [ "$rc" = 1 ] && echo "$out" | grep -q 'NO PERMISSIONS BLOCK'; } && ok "job-level block alone fails" || no "job-level only (rc=$rc: $out)"
@@ -44,6 +47,7 @@ permissions:
   contents: write
 jobs:
   t:
+    timeout-minutes: 10
     runs-on: ubuntu-latest'
 run
 { [ "$rc" = 1 ] && echo "$out" | grep -q 'WRITE PERMISSION'; } && ok "write scope fails" || no "write scope (rc=$rc: $out)"
@@ -53,9 +57,36 @@ on: push
 permissions: write-all
 jobs:
   t:
+    timeout-minutes: 10
     runs-on: ubuntu-latest'
 run
 { [ "$rc" = 1 ] && echo "$out" | grep -q 'WRITE PERMISSION'; } && ok "write-all fails" || no "write-all (rc=$rc: $out)"
+
+mk 'name: ci
+on: push
+permissions:
+  contents: read
+jobs:
+  a:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+  b:
+    runs-on: ubuntu-latest'
+run
+{ [ "$rc" = 1 ] && echo "$out" | grep -q 'NO TIMEOUT .* job b' && ! echo "$out" | grep -q 'job a'; } && ok "job without timeout fails" || no "job without timeout (rc=$rc: $out)"
+
+mk 'name: ci
+on: push
+permissions:
+  contents: read
+jobs:
+  a:
+    runs-on: ubuntu-latest
+  b:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest'
+run
+{ [ "$rc" = 1 ] && echo "$out" | grep -q 'NO TIMEOUT .* job a'; } && ok "first job without timeout fails" || no "first job without timeout (rc=$rc: $out)"
 
 rm -rf "$tmp/r"; mkdir -p "$tmp/r/.github/workflows"
 sh "$here/check-workflow-permissions.sh" "$tmp/r" >/dev/null 2>&1 && no "no workflows must fail" || ok "no workflows fails"
