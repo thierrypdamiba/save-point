@@ -736,6 +736,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 124. Audit note: twenty-ninth pass that found no defect (no change)
+- What was tried on 2026-12-04 (run after item 123): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0). Probes with one `SAVE_POINT_HOME`: `stats.sh`, `check-persona.sh` (no argument, empty name), `derive-repo-id.sh` on a missing path, `reschedule.sh` with no arguments, and `check-due.sh` with empty, closed and malformed stdin. Each gave a plain usage or error line, or exit 0 for the hook. No defect.
+- Not tried: macOS, evals (no model CLI here).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
