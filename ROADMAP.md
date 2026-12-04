@@ -742,6 +742,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 125. Audit note: thirtieth pass that found no defect (no change)
+- What was tried on 2026-12-04 (run after item 124): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0). New probes with one `SAVE_POINT_HOME`: `derive-repo-id.sh --doc` on a file and a folder with spaces in the path, with a trailing slash, and through a directory symlink (the folder gave one id each way); `hash-answer.sh -` on text without a final newline; `check-persona.sh` with a newline in the name (refused, exit 1); `stats.sh` on a missing directory (plain error, exit 1). No defect.
+- Not tried: macOS, evals (no model CLI here).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
