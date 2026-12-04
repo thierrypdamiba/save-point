@@ -748,6 +748,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 126. Audit note: thirty-first pass that found no defect (no change)
+- What was tried on 2026-12-04 (run after item 125): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0). New probes with one `SAVE_POINT_HOME`: `reschedule.sh` with intervals that have stray spaces around commas (`" 1 , 3 "`) and with a stage above the list length; `check-persona.sh` with no argument and with an empty custom text (plain usage and reason lines, exit 1); `hash-answer.sh -` on CRLF text gave the same digest as LF text, as the pinned digest test expects; `hash-source.sh` with no argument (usage, exit 1); `check-due.sh` with empty stdin, with stdin JSON, and with `HOME` unset to a missing folder and an empty `SAVE_POINT_HOME` (quiet, exit 0 each time). No defect.
+- Not tried: macOS. Evals not run: a `claude` command exists here, but the run is limited to one change and no scenario relates to this note.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
