@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- `.claude-plugin/plugin.json` now names `license` (MIT), `repository` and `homepage`. License scanners and plugin reviewers read these fields. `scripts/check-plugin.sh` fails CI when one is missing, or when the license or repository differs from `mcp-server/package.json` (roadmap 130). No skill behavior changed.
 - `docs/teams.md` now states the context cost of `SKILL.md` (about 40 KB, roughly 10,000 tokens, an estimate). `scripts/check-skill-size.sh` prints the size and CI fails if the file passes 45000 bytes. No skill file changed. Roadmap item 129. 7 checks in `scripts/test-check-skill-size.sh`.
 - CI jobs now have a timeout (15 minutes for `mcp-server` on Node 20, 20 for the main job). `scripts/check-workflow-permissions.sh` fails when a job has none. CI only, no skill script changed. Roadmap item 127. 9 checks in `scripts/test-check-workflow-permissions.sh`.
 - Roadmap item 128: a thirty-second audit pass found no defect. Docs only.
