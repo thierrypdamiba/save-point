@@ -62,6 +62,12 @@ The installer copies the skill, then tries to register the recall hook in `~/.cl
 
 The curl one-liner in the README installs whatever is on `main` at that moment. For a team, clone the repository, review it, and run `./install.sh` from the checkout, or use `--ref`.
 
+## What it costs in context
+
+When the skill runs, the agent reads all of `SKILL.md` into its context. `SKILL.md` is about 40 KB, which is roughly 10,000 tokens by the usual four bytes per token. That is an estimate, not a measurement, and it differs by model. The recall hook adds one short line only when a question is due. The maintainer files (`features/`, `reference/`) are not needed to run a session.
+
+CI runs `scripts/check-skill-size.sh` and fails if `SKILL.md` goes over 45000 bytes. Raising that ceiling is a review decision, so a larger skill does not arrive by accident.
+
 ## If you are using the answers for research
 
 The README describes a planned study. It needs everyone on one fixed version. Pin with `--ref`, and record the version. Do not change `recall_intervals`, `repetition_mode` or `persona` partway through for people in the same group, because that makes results harder to compare. Tell participants what is recorded: their answers word for word, with the unaided or assisted label.

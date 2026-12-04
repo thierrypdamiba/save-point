@@ -2,7 +2,7 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-12-04 (item 127).
+Last updated: 2026-12-04 (item 129).
 Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
 
 ## Decisions waiting for you
@@ -53,7 +53,7 @@ Other scripts:
 
 ## Docs
 
-- `SECURITY.md`, `docs/security-and-privacy.md`, `docs/quickstart.md`, `docs/teams.md`, `docs/state-formats.md`, `docs/maintenance.md` with a release checklist, repository ID rules in `state-formats.md` (98), `AGENTS.md`, `CHANGELOG.md`, `ROADMAP.md` (2, 5, 6, 9, 53, 79, 94). Quickstart and team guide say how to remove a plugin install (110). Issue templates warn that issues are public (83).
+- `SECURITY.md`, `docs/security-and-privacy.md`, `docs/quickstart.md`, `docs/teams.md`, `docs/state-formats.md`, `docs/maintenance.md` with a release checklist, repository ID rules in `state-formats.md` (98), `AGENTS.md`, `CHANGELOG.md`, `ROADMAP.md` (2, 5, 6, 9, 53, 79, 94). Quickstart and team guide say how to remove a plugin install (110). Issue templates warn that issues are public (83). `teams.md` states the context cost of `SKILL.md`, about 10,000 tokens estimated; CI fails above 45000 bytes (129).
 
 ## Study impact
 Question selection, grading, default schedules and record formats are unchanged. Hand-edited state files now read more forgivingly, so odd files may behave differently from before. Ordinary files behave the same.
