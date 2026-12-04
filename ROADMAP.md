@@ -724,6 +724,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `bash scripts/test-eval-run-args.sh` runs 5 new checks (24 total). Two fail on the old script (exit 2, no `usage:` line).
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment. A missing file named after the day count is still skipped silently, as before.
 
+### 122. Audit note: twenty-seventh pass that found no defect (no change)
+- What was tried on 2026-12-04 (run after item 121): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0) and every `scripts/check-*.sh` run with `sh` (exit 0 each); `reschedule.sh` with eight bad argument sets (usage line, exit 1 each); `install.sh` into a `HOME` that does not exist (installs, with a note), `--uninstall`, a trailing `--dry-run` (refused), an unknown host, `--ref` with no value and `--version` (each gave the documented message and exit code). After install then uninstall, a fresh `HOME` keeps empty `.claude/skills` and a `{}` settings file, and a settings file that held `{"model":"x"}` comes back pretty printed with the same content. Both are cosmetic and no record is lost, so no change.
+- Not tried: a read-only `HOME` (the run is root, so permissions do not apply), macOS, evals (no model CLI here).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
