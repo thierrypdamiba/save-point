@@ -155,6 +155,10 @@ jobs:
         run: sh scripts/test-check-links.sh
       - name: verify eval claims match the harness
         run: sh scripts/test-check-eval-claims.sh
+      - name: verify SKILL.md size ceiling
+        run: |
+          sh scripts/check-skill-size.sh
+          sh scripts/test-check-skill-size.sh
       - name: verify script modes
         run: sh scripts/test-check-modes.sh
       - name: verify scripts avoid GNU-only sed escapes

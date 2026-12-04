@@ -766,6 +766,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 129. State and cap the context cost of SKILL.md
+- What to change: the agent reads all of `SKILL.md` (39918 bytes, about 10,000 tokens by a four bytes per token estimate) into context each time the skill runs. No document said so and nothing stopped it growing. `docs/teams.md` now says it, and `scripts/check-skill-size.sh` fails CI above 45000 bytes. Found in a fresh audit by measuring the files a session loads. No skill file changed.
+- Who benefits: an engineer or manager at a company who asks what the skill costs per session before approving it, and a maintainer who would otherwise grow the file with no limit.
+- How to verify: `sh scripts/test-check-skill-size.sh` runs 7 checks. A file one byte over the ceiling fails, and a test checks that `docs/teams.md` names the same ceiling and a size within 10 percent of the file.
+- Size: small. Status: done (dev, see CHANGELOG). The token figure is an estimate and no model tokenizer was run. A smaller `SKILL.md` would cut cost but touches the behavior contract, so it is not proposed here.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
