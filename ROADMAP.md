@@ -712,6 +712,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 120. Update a dev dependency with a critical advisory
+- What to change: `npm audit` reported 1 critical finding in `cross-spawn` 7.0.6 (two advisories, both Windows only: command injection with batch files, argument injection with backslashes). It comes in through `@modelcontextprotocol/client`, a dev dependency used only by the tests. `npm audit --omit=dev` was already clean. `package-lock.json` now holds `cross-spawn` 7.1.2. No `package.json` change. Found in a fresh audit by running `npm audit` after `npm ci`.
+- Who benefits: a security reviewer at a company who runs `npm audit` on the repository and sees a critical line, even though the shipped server does not load the package.
+- How to verify: `cd mcp-server && npm audit` prints `found 0 vulnerabilities`, `npm run check` passes and `npm test` passes 16 of 16.
+- Size: small. Status: done (dev, see CHANGELOG). Node 20 is covered by the `mcp-node20` CI job. Whether CI should run `npm audit` stays Needs the owner 10.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

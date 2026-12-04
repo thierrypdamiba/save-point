@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- `mcp-server/package-lock.json` now holds `cross-spawn` 7.1.2 (was 7.0.6), which clears a critical `npm audit` finding. The package is only reached through a dev dependency used by tests, and `npm audit --omit=dev` was already clean. Roadmap item 120. No source change.
 - `hash-answer.sh` now removes its temp file when it gets HUP, INT or TERM. Before, an answer read from stdin stayed in `$TMPDIR` (mode 0600) after a terminate signal. `docs/security-and-privacy.md` no longer says the script writes nothing: it states the temp file. Digests are unchanged. Roadmap item 117. 2 new checks in `scripts/test-hash-answer.sh` (29 total); the signal check fails on the old script.
 - `hash-source.sh` now accepts `--` before the file names, so a file whose name starts with a dash can be hashed with `hash-source.sh -- -f.md`. Before, it said `not a file: --`. Output for ordinary calls is unchanged. New case group in `scripts/test-hash-source.sh`.
 - `eval/RESULTS.md` has a new row: s20, s21 and s22 on 2026-12-03, 2 of 3. s21 failed because the model refused the sandbox repository under a personal rule on the machine that ran it, not because of a SKILL.md rule. `eval/README.md` now warns that eval sessions read the user's own settings. Docs and results only. Roadmap item 113.
