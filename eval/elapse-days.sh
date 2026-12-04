@@ -9,6 +9,7 @@
 # timeline keeps every relationship intact; the item is simply due because
 # time has passed.
 set -eu
+[ "$#" -ge 1 ] || { echo "usage: elapse-days.sh <days> <file ...>" >&2; exit 1; }
 days=$1; shift
 [ "$days" -gt 0 ] 2>/dev/null || { echo "usage: elapse-days.sh <days> <file ...>" >&2; exit 1; }
 for f in "$@"; do

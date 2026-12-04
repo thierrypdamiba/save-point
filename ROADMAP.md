@@ -718,6 +718,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `cd mcp-server && npm audit` prints `found 0 vulnerabilities`, `npm run check` passes and `npm test` passes 16 of 16.
 - Size: small. Status: done (dev, see CHANGELOG). Node 20 is covered by the `mcp-node20` CI job. Whether CI should run `npm audit` stays Needs the owner 10.
 
+### 121. eval/elapse-days.sh with no arguments must print a usage line
+- What to change: `eval/elapse-days.sh` with no arguments printed `elapse-days.sh: 12: 1: parameter not set` and exited 2. A bad day count already gave a usage line and exit 1. Check the argument count first so both give the same line and exit 1. Behavior with arguments does not change. Found in a fresh audit by running each helper with no arguments.
+- Who benefits: a maintainer who writes or debugs an eval scenario with a `!!!` elapse line, who read the shell error as a crash.
+- How to verify: `bash scripts/test-eval-run-args.sh` runs 5 new checks (24 total). Two fail on the old script (exit 2, no `usage:` line).
+- Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment. A missing file named after the day count is still skipped silently, as before.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
