@@ -760,6 +760,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `bash scripts/test-check-workflow-permissions.sh` runs 9 checks. The two new ones fail on the old script. This repository passes.
 - Size: small. Status: done (dev, see CHANGELOG). The limits are guesses from run times, so raise them if a slow runner trips one.
 
+### 128. Audit note: thirty-second pass that found no defect (no change)
+- What was tried on 2026-12-04 (run after item 127): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0). New probes: `install.sh claude` into a HOME whose `settings.json` already held another `UserPromptSubmit` hook and a `model` key (both kept, Save Point entry added, `--uninstall` removed only its own entry); install into a HOME with invalid JSON in `settings.json` (skill installed, file left as is, plain note to add the hook by hand, exit 0); a built MCP server answered `initialize` over stdio. With all requests piped at once and stdin closed, it printed nothing before exiting. That is the server ending on end of input, so it is not a defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
