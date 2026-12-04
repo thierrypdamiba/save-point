@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 122: a twenty-seventh audit pass found no defect. Docs only.
 - `eval/elapse-days.sh` with no arguments now prints one usage line and exits 1. Before, it printed a shell error and exited 2. Test helper only (roadmap 121). Evals not run in this environment.
 - `mcp-server/package-lock.json` now holds `cross-spawn` 7.1.2 (was 7.0.6), which clears a critical `npm audit` finding. The package is only reached through a dev dependency used by tests, and `npm audit --omit=dev` was already clean. Roadmap item 120. No source change.
 - `hash-answer.sh` now removes its temp file when it gets HUP, INT or TERM. Before, an answer read from stdin stayed in `$TMPDIR` (mode 0600) after a terminate signal. `docs/security-and-privacy.md` no longer says the script writes nothing: it states the temp file. Digests are unchanged. Roadmap item 117. 2 new checks in `scripts/test-hash-answer.sh` (29 total); the signal check fails on the old script.
