@@ -754,6 +754,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 127. CI jobs must have a timeout
+- What to change: both CI jobs had no `timeout-minutes`, so a hung step would hold a runner for the GitHub default of 6 hours. Set 15 minutes on `mcp-node20` and 20 on `test`. `scripts/check-workflow-permissions.sh` now also fails with `NO TIMEOUT` for a job without one. Found in a fresh audit by reading `ci.yml`.
+- Who benefits: the owner and any contributor, who would wait on a stuck check and could use up Actions minutes.
+- How to verify: `bash scripts/test-check-workflow-permissions.sh` runs 9 checks. The two new ones fail on the old script. This repository passes.
+- Size: small. Status: done (dev, see CHANGELOG). The limits are guesses from run times, so raise them if a slow runner trips one.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

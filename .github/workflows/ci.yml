@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   mcp-node20:
+    timeout-minutes: 15
     # package.json says node >=20, so test the oldest supported Node too.
     runs-on: ubuntu-latest
     steps:
@@ -27,6 +28,7 @@ jobs:
       - run: npm test
         working-directory: mcp-server
   test:
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
