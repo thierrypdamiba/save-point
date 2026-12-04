@@ -49,5 +49,18 @@ printf '#!/bin/sh\nexit 1\n' > "$t/bin/claude"
 rm -rf "$h/.save-point"; home_run; st=$?
 pass_if "no folder before or after exits 1 (got $st)" test "$st" -eq 1
 
+
+# elapse-days.sh: usage errors are one plain line and exit 1, not a shell error.
+el() { sh "$here/eval/elapse-days.sh" "$@" >"$t/out" 2>"$t/err"; }
+el; st=$?
+pass_if "elapse-days no arguments exits 1 (got $st)" test "$st" -eq 1
+pass_if "elapse-days no arguments prints one usage line" test "$(wc -l < "$t/err" | tr -d ' ')" = 1
+pass_if "elapse-days usage starts with usage:" grep -q '^usage: elapse-days.sh' "$t/err"
+el abc; st=$?
+pass_if "elapse-days non-numeric days exits 1 (got $st)" test "$st" -eq 1
+printf 'at: 2026-01-10T00:00:00Z\n' > "$t/f.md"
+el 2 "$t/f.md"; st=$?
+pass_if "elapse-days shifts a timestamp" grep -q '2026-01-08T00:00:00Z' "$t/f.md"
+
 echo "$ok of $run checks passed"
 [ "$ok" -eq "$run" ]
