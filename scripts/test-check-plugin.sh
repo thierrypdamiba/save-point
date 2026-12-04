@@ -27,6 +27,14 @@ fresh; mv "$tmp/r/save-point/scripts/check-due.sh" "$tmp/r/save-point/scripts/re
 fresh; chmod 644 "$tmp/r/save-point/scripts/check-due.sh"; expect_fail "hook script not executable" 'not executable'
 fresh; sed -i '0,/"name": "save-point"/s//"name": "other"/' "$tmp/r/.claude-plugin/marketplace.json"; expect_fail "marketplace name differs" 'differs'
 fresh; sed -i 's/CLAUDE_PLUGIN_ROOT/HOME/' "$tmp/r/hooks/hooks.json"; expect_fail "hook path without plugin root" 'CLAUDE_PLUGIN_ROOT'
+fresh; sed -i 's/"license"/"licence"/' "$tmp/r/.claude-plugin/plugin.json"
+expect_fail "plugin.json without license" 'no license'
+fresh; sed -i 's/"homepage"/"homepag"/' "$tmp/r/.claude-plugin/plugin.json"; expect_fail "plugin.json without homepage" 'no homepage'
+fresh; mkdir -p "$tmp/r/mcp-server"; cp "$repo/mcp-server/package.json" "$tmp/r/mcp-server/"
+out=$(sh "$here/check-plugin.sh" "$tmp/r" 2>&1) && ok "copy with package.json passes" || no "copy with package.json ($out)"
+sed -i 's/"license": "MIT"/"license": "ISC"/' "$tmp/r/mcp-server/package.json"; expect_fail "license differs from package.json" 'license'
+fresh; mkdir -p "$tmp/r/mcp-server"; cp "$repo/mcp-server/package.json" "$tmp/r/mcp-server/"
+sed -i 's#thierrypdamiba/save-point.git#other/other.git#' "$tmp/r/mcp-server/package.json"; expect_fail "repository differs from package.json" 'repository'
 sh "$here/check-plugin.sh" a b >/dev/null 2>&1 && no "extra argument must fail" || ok "extra argument fails"
 
 echo "check-plugin tests: $runs run, $((runs - fail)) passed, $fail failed"

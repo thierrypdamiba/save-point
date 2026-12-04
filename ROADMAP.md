@@ -772,6 +772,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-check-skill-size.sh` runs 7 checks. A file one byte over the ceiling fails, and a test checks that `docs/teams.md` names the same ceiling and a size within 10 percent of the file.
 - Size: small. Status: done (dev, see CHANGELOG). The token figure is an estimate and no model tokenizer was run. A smaller `SKILL.md` would cut cost but touches the behavior contract, so it is not proposed here.
 
+### 130. Plugin manifest names license, repository and homepage
+- What to change: `.claude-plugin/plugin.json` had no `license`, `repository` or `homepage`, though the LICENSE file and `package.json` say MIT. Added all three. `scripts/check-plugin.sh` now fails if one is missing or if license or repository differs from `mcp-server/package.json`. Found in a fresh audit by reading the manifest as a reviewer would.
+- Who benefits: a security or legal reviewer at a company who runs a license scanner over installed plugins, and anyone who opens the plugin listing and wants the source link.
+- How to verify: `sh scripts/test-check-plugin.sh` runs 16 checks. Five are new and fail on the old script.
+- Size: small. Status: done (dev, see CHANGELOG). Not tried: a real `/plugin install` (no Claude Code plugin host here), so it is not confirmed that the host accepts these fields.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

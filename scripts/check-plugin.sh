@@ -4,6 +4,8 @@
 # - every skills path in marketplace.json holds a SKILL.md
 # - every ${CLAUDE_PLUGIN_ROOT}/... script named in hooks.json exists and is executable
 # - the marketplace and plugin names match plugin.json
+# - plugin.json names a license, repository and homepage, and the license and repository match
+#   mcp-server/package.json (when present)
 # Needs python3 (CI only). Usage: sh scripts/check-plugin.sh [repo-root]
 set -eu
 [ $# -le 1 ] || { echo "usage: check-plugin.sh [repo-root]" >&2; exit 1; }
@@ -28,6 +30,24 @@ if plugin is not None and market is not None:
         bad.append("marketplace.json has no plugin named %r (plugin.json name)" % plugin.get("name"))
     if market.get("name") != plugin.get("name"):
         bad.append("marketplace name %r differs from plugin name %r" % (market.get("name"), plugin.get("name")))
+if plugin is not None:
+    for k in ("license", "repository", "homepage"):
+        if not isinstance(plugin.get(k), str) or not plugin.get(k):
+            bad.append("plugin.json has no %s" % k)
+    pkg_path = os.path.join(root, "mcp-server", "package.json")
+    if os.path.isfile(pkg_path):
+        try:
+            with open(pkg_path, encoding="utf-8") as f:
+                pkg = json.load(f)
+        except Exception as e:
+            pkg = {}; bad.append("mcp-server/package.json: %s" % e)
+        if pkg.get("license") and plugin.get("license") and pkg["license"] != plugin["license"]:
+            bad.append("plugin.json license %r differs from package.json %r" % (plugin["license"], pkg["license"]))
+        repo = pkg.get("repository", {})
+        url = repo.get("url", "") if isinstance(repo, dict) else repo
+        url = re.sub(r"\.git$", "", url)
+        if url and isinstance(plugin.get("repository"), str) and plugin["repository"] != url:
+            bad.append("plugin.json repository %r differs from package.json %r" % (plugin["repository"], url))
 if market is not None:
     for p in market.get("plugins", []):
         for s in p.get("skills", []):

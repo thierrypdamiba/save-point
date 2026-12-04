@@ -5,5 +5,8 @@
   "author": {
     "name": "Thierry Damiba",
     "url": "https://github.com/thierrypdamiba"
-  }
+  },
+  "homepage": "https://github.com/thierrypdamiba/save-point",
+  "repository": "https://github.com/thierrypdamiba/save-point",
+  "license": "MIT"
 }
