@@ -159,6 +159,10 @@ jobs:
         run: |
           sh scripts/check-skill-size.sh
           sh scripts/test-check-skill-size.sh
+      - name: verify DEV-DIGEST.md length
+        run: |
+          sh scripts/check-digest.sh
+          sh scripts/test-check-digest.sh
       - name: verify script modes
         run: sh scripts/test-check-modes.sh
       - name: verify scripts avoid GNU-only sed escapes

@@ -22,6 +22,7 @@ Read [`AGENTS.md`](AGENTS.md) first. Branch from `dev` and open your pull reques
 - MCP server: `cd mcp-server && npm ci && npm run check && npm test`
 - Scripts: each of these runs with `sh scripts/<name>` and CI runs all of them. Keep them green, and keep script behavior in agreement with the prose in `SKILL.md`.
   - `test-check-contributing.sh`
+  - `test-check-digest.sh`
   - `test-check-eval-claims.sh`
   - `test-check-links.sh`
   - `test-check-modes.sh`
