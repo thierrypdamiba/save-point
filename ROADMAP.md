@@ -795,6 +795,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 134. Audit note: thirty-fifth pass that found no defect (no change)
+- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0). New probes, all in a temp HOME: `install.sh --uninstall claude` with nothing installed (prints `nothing to remove`, exit 0). `install.sh claude` when `~/.claude` is a regular file (one `mkdir` and one `cp` message, then the item 51 error, exit 1, nothing left behind). An empty `settings.json` (hook added, valid JSON). A `settings.json` holding `[]`, `{"hooks":"x"}` and `{"hooks":{"UserPromptSubmit":"x"}}` (each left byte for byte as it was, plain note to add the hook by hand, exit 0). None is a defect. The raw `mkdir` and `cp` lines in the `~/.claude` file case are noise, but the final error is clear and the case is rare.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
