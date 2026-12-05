@@ -801,6 +801,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 135. Audit note: thirty-sixth pass that found no defect (no change)
+- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: the built MCP server over stdio with a pause between requests (`initialize` answered, `load_skill` returned `SKILL.md`, `load_skill` with `../x` gave a plain validation error). `hash-source.sh` on a symlink (digest of the target, snapshot stored mode 0600), on the same file twice, with `--snapshot` and no file (usage, exit 1), and on a file name that holds a newline (digest line is split across two lines; exotic, and the skill never builds such names, so not changed). `derive-repo-id.sh --doc` on a missing path (plain error, exit 1). `stats.sh` on an empty folder (five zero lines). None is a defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
