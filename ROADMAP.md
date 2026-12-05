@@ -777,6 +777,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: a security or legal reviewer at a company who runs a license scanner over installed plugins, and anyone who opens the plugin listing and wants the source link.
 - How to verify: `sh scripts/test-check-plugin.sh` runs 16 checks. Five are new and fail on the old script.
 - Size: small. Status: done (dev, see CHANGELOG). Not tried: a real `/plugin install` (no Claude Code plugin host here), so it is not confirmed that the host accepts these fields.
+### 131. DEV-DIGEST.md length limit must be checked
+- What to change: AGENTS.md says the digest stays under 60 lines. It was exactly 60 and nothing checked it. `scripts/check-digest.sh` now fails above 59 lines, and CI runs it with `scripts/test-check-digest.sh`. The digest was trimmed to 58 lines. Found in a fresh audit by counting lines against AGENTS.md.
+- Who benefits: the owner, who reads the digest in two minutes and would otherwise watch it grow past that again, as it did before item 81.
+- How to verify: `sh scripts/test-check-digest.sh` runs 5 checks. 59 lines pass, 60 fail, and the real file passes. Before the trim the repository check failed with 60 lines.
+- Size: small. Status: done (dev, see CHANGELOG).
 
 ## Needs the owner
 

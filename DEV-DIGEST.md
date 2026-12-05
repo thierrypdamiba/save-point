@@ -2,8 +2,7 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-12-04 (item 130).
-Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
+Last updated: 2026-12-05 (item 131). Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
 
 ## Decisions waiting for you
 
@@ -13,8 +12,7 @@ Full list: "Needs the owner" in `ROADMAP.md` (15 items). The ones that matter mo
 - Add a format marker to state files? It touches record formats and the study (2).
 - Count `skipped` and `deferred` as closes in stats? SKILL.md says no, the script says yes (11, item 61).
 - Recall nudge repeats on every prompt until a question is delivered. Change that? (9)
-- Meaning of `daily_limit: off` (8). Publish the MCP server to npm (3). macOS CI runner (6). Should a worktree of a no-remote repository share its ID? (15)
-- Dependabot, CODEOWNERS, branch protection, CI action SHA pins, `npm audit` in CI (10, 12, 13).
+- Meaning of `daily_limit: off` (8). Publish the MCP server to npm (3). macOS CI runner (6). Should a worktree of a no-remote repository share its ID? (15). Dependabot, CODEOWNERS, branch protection, CI action SHA pins, `npm audit` in CI (10, 12, 13).
 
 ## New options (opt-in, defaults unchanged)
 
@@ -48,7 +46,7 @@ Other scripts:
 ## CI and tests
 
 - The plugin manifest now carries license, repository and homepage, and CI checks them (130).
-- CI checks: four version numbers agree (1), no network calls in scripts (2), `sh -n` and `shellcheck` (7), quickstart, teams and state-format docs match the code (5, 6, 9), Markdown links and their #anchors (37, 102), executable bits (46), plugin install files (63), read-only CI token and a timeout on every job (66, 127), README matches eval counts (55), CONTRIBUTING (68).
+- CI checks: four version numbers agree (1), no network calls in scripts (2), `sh -n` and `shellcheck` (7), quickstart, teams and state-format docs match the code (5, 6, 9), Markdown links and their #anchors (37, 102), executable bits (46), plugin install files (63), read-only CI token and a timeout on every job (66, 127), README matches eval counts (55), CONTRIBUTING (68), this digest stays under 60 lines (131).
 - Test scripts: installer (181 checks), recall hook, stats, hashing, persona, repo id. MCP server tests on Node 20 and 22 (16 of 16 locally) (3, 12, 13, 14, 24, 26, 39). Scheduling script checked on 1600 inputs against the SKILL.md rules (90).
 - Eval: 22 scenarios; s20 to s22 are new. Runs of the three gave 1 of 3, 3 of 3, 2 of 3 and 2 of 3. The last s21 failure was a personal rule on the test machine blocking the sandbox repo, which the eval README now warns about (113, owner decision 16), and each fails when its SKILL.md rule is removed (96). `run.sh` checks names before spending tokens (82) and exits 3 if a run changes the real `~/.save-point` (91). s01 to s15 passed once together, s16 to s19 passed once each. Table in `eval/RESULTS.md` (8, 67, 71, 72). `record-results.sh` no longer overwrites a same-day log (97). `elapse-days.sh` gives a usage line with no arguments (121).
 
