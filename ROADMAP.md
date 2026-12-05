@@ -825,6 +825,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 139. Audit note: fortieth pass that found no defect (no change)
+- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `hash-answer.sh` with empty input (plain error, exit 1). `check-persona.sh` with 300 characters, an unknown name and an empty custom line (each a plain error, exit 1). `hash-source.sh` given the same file twice (two lines, exit 0). `stats.sh` on an empty folder (zeros, exit 0). `reschedule.sh` with no arguments and a bad stage (usage line). None is a defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
