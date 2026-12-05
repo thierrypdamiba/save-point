@@ -783,6 +783,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-check-digest.sh` runs 5 checks. 59 lines pass, 60 fail, and the real file passes. Before the trim the repository check failed with 60 lines.
 - Size: small. Status: done (dev, see CHANGELOG).
 
+### 132. Audit note: thirty-third pass that found no defect (no change)
+- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0). New probes: `reschedule.sh` with stage `08`, `00`, `-1`, a 20 digit stage, stage 8, importance `03` and a two entry interval list (all odd forms refused with the usage lines, exit 1; valid forms gave the expected stage and date). `check-due.sh` on state files with CRLF line endings throughout (a due repository nudged; `manual_only`, `daily_limit: 0` and a recent `last_prompt_at` with a 3h gap stayed quiet). `install.sh claude` with a relative `HOME` (installed under it; the registered hook uses `$HOME` when it runs, so this is not a defect). `check-persona.sh` with no arguments, empty text, a two line description (folded to one line) and extra words (joined). None is a defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
