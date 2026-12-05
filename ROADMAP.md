@@ -789,6 +789,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 133. Audit note: thirty-fourth pass that found no defect (no change)
+- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0). New probes, all in a temp HOME: `derive-repo-id.sh` with four remote forms of one repository (scp style, https, https with a token in the URL, ssh with a trailing slash). All four gave `github.com/a/b` and the same id, and the token did not reach the id. `hash-source.sh` on an empty file (digest of empty input, exit 0, as expected for a document). `hash-answer.sh` on a 3 MB single line from stdin (digest, exit 0). `stats.sh` on an empty directory (five zero lines, exit 0). `check-due.sh` with no state and empty stdin (silent, exit 0). None is a defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
