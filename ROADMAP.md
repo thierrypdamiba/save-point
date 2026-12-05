@@ -813,6 +813,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 137. Audit note: thirty-eighth pass that found no defect (no change)
+- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: every `scripts/*.sh` path named in SKILL.md, the README and `docs/` exists. `hooks/hooks.json` and `plugin.json` parse as JSON. `reschedule.sh` with no arguments and with a missing directory (usage lines). `check-due.sh` fed 200 KB of random bytes on stdin (silent, exit 0). `stats.sh` on a `recall.md` with a tab before a value and a repeated `stage` key (the later value is used, no error). None is a defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
