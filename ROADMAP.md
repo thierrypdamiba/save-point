@@ -819,6 +819,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 138. Audit note: thirty-ninth pass that found no defect (no change)
+- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: every `features/`, `assets/` and `reference/` file named in `SKILL.md` exists. `reschedule.sh` on stages 0, 1, 2, 3 and 7 with solid, shaky and failed quality, importance 1, 3 and 5, and a custom list. Each gave the expected stage and a due date at the right distance. It gave the same date under `TZ=Pacific/Kiritimati` and in UTC. None is a defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
