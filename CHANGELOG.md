@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 134: a thirty-fifth audit pass found no defect. Docs only.
 - Roadmap item 133: a thirty-fourth audit pass found no defect. Docs only.
 - Roadmap item 132: a thirty-third audit pass found no defect. Docs only.
 - `scripts/check-digest.sh` fails CI when `DEV-DIGEST.md` is over 59 lines, the limit AGENTS.md sets. The digest was 60 lines and is now 58. Maintainer tooling only (roadmap 131).
