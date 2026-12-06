@@ -873,6 +873,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 147. README must name the scenarios that failed in a recorded run
+- What to change: the README eval paragraph reported the s01 to s15 and s16 to s19 results but left out s20 to s22, whose four recorded runs gave 1 of 3, 3 of 3, 2 of 3 and 2 of 3 (s21 failed three times, s20 once). It now says so. `scripts/check-eval-claims.sh` fails when a scenario named in a `RESULTS.md` row with passes below total is not named in the README. Found in a fresh audit by reading the README as a skeptical engineer, then the results table.
+- Who benefits: an engineer at a company who reads the README for evidence that the contract holds. A README that shows only passing runs overstates it.
+- How to verify: `sh scripts/test-check-eval-claims.sh` runs 9 checks. Three are new. Against the old README the repository check printed three FAIL lines (s20, s21, s22).
+- Size: small. Status: done (dev, see CHANGELOG). Not run: evals. The check compares ids only and cannot judge wording.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
