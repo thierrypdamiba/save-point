@@ -99,5 +99,11 @@ sh "$H" --snapshot dsnap -- -f.md >/dev/null
 [ -f "dsnap/$HELLO" ] || fail "-- with --snapshot wrote no copy"
 if o=$(sh "$H" -- 2>&1); then fail "-- alone exited 0"; fi
 case "$o" in usage:*) ;; *) fail "-- alone message: $o" ;; esac
+# A snapshot path that is a file gets one plain error and writes nothing.
+printf 'x' > notdir
+if o=$(sh "$H" --snapshot notdir a 2>&1); then fail "snapshot path that is a file exited 0"; fi
+[ -z "$(sh "$H" --snapshot notdir a 2>/dev/null)" ] || fail "digest printed for bad snapshot path"
+case "$o" in "error: snapshot path is not a folder: notdir") ;; *) fail "snapshot-is-file message: $o" ;; esac
+[ "$(cat notdir)" = "x" ] || fail "file at snapshot path changed"
 ok
 echo "hash-source: $pass check groups passed"
