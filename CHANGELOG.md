@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 151: a forty-ninth audit pass found no defect. Docs only.
 - The README eval paragraph now reports the s20 to s22 runs (1 of 3, 3 of 3, 2 of 3, 2 of 3) that it left out. `scripts/check-eval-claims.sh` fails CI when a scenario that failed in a recorded run is not named in the README. Docs and CI only. Roadmap item 147. 3 new checks in `scripts/test-check-eval-claims.sh` (9 total).
 - `hash-answer.sh` now accepts one leading `--` before the file name, as `hash-source.sh` and `derive-repo-id.sh` do. Before, `hash-answer.sh -- file` printed the usage line. Digests are unchanged. Roadmap item 145. 1 new check group in `scripts/test-hash-answer.sh` (30 total).
 - `hash-source.sh --snapshot <path>` now says `error: snapshot path is not a folder: <path>` and exits 1 when the path is a file. Before, it printed a raw `mkdir` error. Digests and snapshots for a good folder are unchanged. Roadmap item 144. 1 new check group in `scripts/test-hash-source.sh`.
