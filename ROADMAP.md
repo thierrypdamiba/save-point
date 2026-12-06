@@ -867,6 +867,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-hash-answer.sh` prints `30 checks passed`. On the old script the new group fails with `FAIL -- with file`.
 - Size: small. Status: done (dev, see CHANGELOG).
 
+### 146. Audit note: forty-fifth pass that found no defect (no change)
+- What was tried on 2026-12-06: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `check-persona.sh` with the word `customer` (refused as not a built-in persona), `Custom` with several words and runs of spaces (collapsed to one line), and a trailing carriage return (refused as a control character). `stats.sh` on an empty folder (zero counts, exit 0, as intended). `derive-repo-id.sh --doc` on a temp folder (stable id). None is a defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
