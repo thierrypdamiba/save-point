@@ -855,6 +855,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 144. Source hash script gives a plain error when the snapshot path is a file
+- What to change: `hash-source.sh --snapshot <path>` where `<path>` is an existing file printed `mkdir: cannot create directory ...: File exists`. It now prints `error: snapshot path is not a folder: <path>` and exits 1, and a failed `mkdir` gets `error: cannot create snapshot folder`. Nothing is written. Digests and snapshots for a good folder are unchanged. Found in the run 45 audit by passing a file as the snapshot path.
+- Who benefits: an agent or person who mistypes the snapshot path in a document workspace. The agent reads that line when recording an answer.
+- How to verify: `sh scripts/test-hash-source.sh` prints `13 check groups passed`. On the old script the new group fails with the `mkdir:` message.
+- Size: small. Status: done (dev, see CHANGELOG).
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

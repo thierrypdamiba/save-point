@@ -29,7 +29,10 @@ done
 if [ -n "$snap" ]; then
   # Set 0700 only on a directory this run creates. An existing folder keeps its mode.
   if [ ! -d "$snap" ]; then
-    mkdir -p "$snap"
+    if [ -e "$snap" ] || [ -L "$snap" ]; then
+      echo "error: snapshot path is not a folder: $snap" >&2; exit 1
+    fi
+    mkdir -p "$snap" || { echo "error: cannot create snapshot folder: $snap" >&2; exit 1; }
     chmod 700 "$snap"
   fi
 fi

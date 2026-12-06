@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- `hash-source.sh --snapshot <path>` now says `error: snapshot path is not a folder: <path>` and exits 1 when the path is a file. Before, it printed a raw `mkdir` error. Digests and snapshots for a good folder are unchanged. Roadmap item 144. 1 new check group in `scripts/test-hash-source.sh`.
 - Roadmap item 143: a forty-fourth audit pass found no defect. Docs only.
 - Roadmap item 142: a forty-third audit pass found no defect. Docs only.
 - Roadmap item 140: a forty-first audit pass found no defect. Docs only.
