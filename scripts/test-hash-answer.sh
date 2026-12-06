@@ -6,6 +6,7 @@ set -e
 cd "$(dirname "$0")/.."
 H=save-point/scripts/hash-answer.sh
 pass=0
+root=$(pwd)
 # check <name> <expected sha256> <input printf format>
 check() {
   got=$(printf "$3" | sh "$H")
@@ -85,6 +86,16 @@ kill -TERM "$bg"
 wait "$bg" 2>/dev/null || true
 sleep 0.3
 [ -z "$(ls -A "$t")" ] || { echo "FAIL temp file left after SIGTERM"; exit 1; }
+pass=$((pass + 1))
+# A leading "--" is accepted, as in hash-source.sh and derive-repo-id.sh.
+printf 'dash answer\n' > "$t/-d.md"
+want=$(sh "$H" "$t/-d.md")
+got=$(cd "$t" && sh "$root/$H" -- -d.md) || { echo "FAIL -- with file"; exit 1; }
+[ "$got" = "$want" ] || { echo "FAIL -- digest differs"; exit 1; }
+got=$(printf 'dash answer\n' | sh "$H" --) || { echo "FAIL -- alone reads stdin"; exit 1; }
+[ "$got" = "$want" ] || { echo "FAIL -- stdin digest differs"; exit 1; }
+if sh "$H" -- a b >"$t/o" 2>"$t/e"; then echo "FAIL -- with two files"; exit 1; fi
+grep -q '^usage: hash-answer.sh' "$t/e" || { echo "FAIL -- two files message"; exit 1; }
 pass=$((pass + 1))
 rm -rf "$t"
 echo "hash-answer: $pass checks passed"

@@ -861,6 +861,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-hash-source.sh` prints `13 check groups passed`. On the old script the new group fails with the `mkdir:` message.
 - Size: small. Status: done (dev, see CHANGELOG).
 
+### 145. Answer digest script must accept a leading `--`
+- What to change: `hash-answer.sh -- file` printed the usage line and exited 1, while `hash-source.sh` and `derive-repo-id.sh` accept one leading `--`. The script now drops one leading `--`. `hash-answer.sh --` alone reads stdin. Two files after `--` are still refused. Digests are unchanged. Found in the run 46 audit by passing `--` to each script.
+- Who benefits: an agent that follows the shell habit of `--` before a path, and would otherwise see a usage error when recording an answer.
+- How to verify: `sh scripts/test-hash-answer.sh` prints `30 checks passed`. On the old script the new group fails with `FAIL -- with file`.
+- Size: small. Status: done (dev, see CHANGELOG).
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
