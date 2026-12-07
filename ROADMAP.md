@@ -951,6 +951,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 160. Test scripts must run on macOS sed
+- What to change: `scripts/test-check-plugin.sh` and `scripts/test-check-requirements.sh` used `sed -i` with no suffix and the GNU-only address `0,/re/`. BSD sed on macOS reads the next argument after `-i` as a suffix, so these tests break there. They now use a `sedi <expr> <file>` helper (sed to a temp file, then mv). `scripts/check-test-sed.sh` fails CI if a script under `scripts/` calls `sed -i` or `0,/re/`. Found in a fresh audit by grepping for GNU-only calls outside the shipped scripts (item 70 covered only those).
+- Who benefits: a contributor on a Mac, who could not run these two test scripts before sending a change.
+- How to verify: `sh scripts/test-check-test-sed.sh` runs 7 checks. `check-test-sed.sh` fails on the old two test files. Not run: on a Mac (none here), so macOS behavior is by reading, not observed.
+- Size: small. Status: done (dev, see CHANGELOG). `ci.yml` still has one `sed -i` in a CI step, which runs on ubuntu only.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
