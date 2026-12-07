@@ -169,6 +169,10 @@ jobs:
         run: |
           sh scripts/check-sed-escapes.sh
           sh scripts/test-check-sed-escapes.sh
+      - name: verify test scripts avoid GNU-only sed
+        run: |
+          sh scripts/check-test-sed.sh
+          sh scripts/test-check-test-sed.sh
       - name: verify workflow token permissions
         run: sh scripts/test-check-workflow-permissions.sh
       - name: verify CONTRIBUTING.md
