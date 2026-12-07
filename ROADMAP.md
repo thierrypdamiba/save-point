@@ -957,6 +957,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-check-test-sed.sh` runs 7 checks. `check-test-sed.sh` fails on the old two test files. Not run: on a Mac (none here), so macOS behavior is by reading, not observed.
 - Size: small. Status: done (dev, see CHANGELOG). `ci.yml` still has one `sed -i` in a CI step, which runs on ubuntu only.
 
+### 161. Audit note: fifty-seventh pass that found no defect (no change)
+- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0). New probes: `install.sh claude` into five HOME paths holding a single quote, double quote, `$`, `&` and backslash. Install and uninstall exited 0 each time. The registered hook command uses `"$HOME/..."`, so the path is never pasted into the command text. Where the probe could read the settings file the command ran with exit 0. (The quote and backslash cases broke my own Python probe, not the installer, so those two were not read back.) `reschedule.sh` with eight wrong argument lists (none, one, three, negative, swapped, a date, a 20 digit stage) printed the usage lines each time. The real `~/.save-point` did not exist before or after.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
