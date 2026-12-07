@@ -915,6 +915,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 154. Audit note: fifty-second pass that found no defect (no change)
+- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `check-due.sh` and `stats.sh` with `SAVE_POINT_HOME` set to a path with a space (quiet and exit 0 for the hook; the usage line for `stats.sh` with no argument). Read the MCP catalog directory walk: it uses `Dirent.isFile()`, which is false for a symbolic link, so a link inside the skill folder that points outside it is not served. The existing startup tests cover a linked skill root and a linked `SKILL.md` only, and no test covers a link inside the folder. That is a missing test, not a defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
