@@ -927,6 +927,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `cd mcp-server && npm test` runs 17 tests. With `isSymbolicLink()` added to the file check in `skill-catalog.ts`, the new test fails (16 of 17).
 - Size: small. Status: done (dev, see CHANGELOG). The test skips itself if the system refuses to create links.
 
+### 156. Audit note: fifty-third pass that found no defect (no change)
+- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0). New probes: `check-due.sh` with 3 MB on stdin, with stdin closed, and with a JSON prompt payload (exit 0 and quiet each time); `hash-answer.sh` with CRLF input (digest printed) and empty input (refused, exit 1).
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
