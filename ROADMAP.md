@@ -921,6 +921,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 155. Test that symbolic links inside the skill folder are not served
+- What to change: add a test in `mcp-server/test/errors.test.ts`. A link to a file and a link to a folder, both pointing outside the skill folder, must not be listed or read. The catalog already skips them because `listFiles` keeps only real files, but no test covered it (found in the fifty-second audit). No source changed.
+- Who benefits: a security reviewer who needs proof that the server cannot be made to serve files outside the skill folder.
+- How to verify: `cd mcp-server && npm test` runs 17 tests. With `isSymbolicLink()` added to the file check in `skill-catalog.ts`, the new test fails (16 of 17).
+- Size: small. Status: done (dev, see CHANGELOG). The test skips itself if the system refuses to create links.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

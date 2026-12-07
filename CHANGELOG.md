@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 155: a new MCP server test shows that symbolic links inside the skill folder, to a file or a folder outside it, are not listed or read. No source changed. Test only.
 - Roadmap item 151: a forty-ninth audit pass found no defect. Docs only.
 - The README eval paragraph now reports the s20 to s22 runs (1 of 3, 3 of 3, 2 of 3, 2 of 3) that it left out. `scripts/check-eval-claims.sh` fails CI when a scenario that failed in a recorded run is not named in the README. Docs and CI only. Roadmap item 147. 3 new checks in `scripts/test-check-eval-claims.sh` (9 total).
 - `hash-answer.sh` now accepts one leading `--` before the file name, as `hash-source.sh` and `derive-repo-id.sh` do. Before, `hash-answer.sh -- file` printed the usage line. Digests are unchanged. Roadmap item 145. 1 new check group in `scripts/test-hash-answer.sh` (30 total).
