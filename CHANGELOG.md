@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 159: a fifty-sixth audit pass found no defect. Docs only.
 - Roadmap item 157: a fifty-fourth audit pass found no defect. Docs only.
 - Roadmap item 155: a new MCP server test shows that symbolic links inside the skill folder, to a file or a folder outside it, are not listed or read. No source changed. Test only.
 - Roadmap item 151: a forty-ninth audit pass found no defect. Docs only.
