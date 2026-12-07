@@ -909,6 +909,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 153. Audit note: fifty-first pass that found no defect (no change)
+- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `check-due.sh` with a random binary `profile.md`, a directory in place of `profile.md` and an unreadable `profile.md` (all quiet, exit 0; the unreadable case ran as root, so it proves little). `reschedule.sh` with a padded stage `08`, a padded importance `03`, a negative stage, upper case quality and boolean, a 20 digit stage, and importance 0 and 6 (one usage line each). A list `1,,3` is read as `1 3`, which matches the documented "commas, spaces, or both". The real `~/.save-point` did not exist before or after.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
