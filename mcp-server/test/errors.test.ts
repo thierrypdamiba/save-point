@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
@@ -149,5 +149,35 @@ test("a SKILL.md with Windows line endings or a byte order mark still loads", as
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
+  }
+});
+
+test("symbolic links inside the skill folder are not served", async () => {
+  const outside = await mkdtemp(join(tmpdir(), "sp-outside-"));
+  await writeFile(join(outside, "secret.txt"), "outside text");
+  await mkdir(join(outside, "dir"));
+  await writeFile(join(outside, "dir", "inner.txt"), "outside inner");
+  const dir = await tempSkill({ "SKILL.md": GOOD, "notes.md": "ok" });
+  try {
+    await symlink(join(outside, "secret.txt"), join(dir, "link.txt"));
+    await symlink(join(outside, "dir"), join(dir, "linkdir"));
+  } catch {
+    // Symbolic links can be refused on some systems. Nothing to test there.
+    await rm(dir, { recursive: true, force: true });
+    await rm(outside, { recursive: true, force: true });
+    return;
+  }
+  const { client, close } = await connect(dir);
+  try {
+    const listing = await client.request({ method: "resources/directory/read", params: { uri: PREFIX } }, dirSchema);
+    assert.deepEqual(listing.resources.map((r) => r.name).sort(), ["SKILL.md", "notes.md"]);
+    const all = await client.listResources();
+    assert.ok(all.resources.every((r) => !/link|secret|inner/.test(r.uri)));
+    await assert.rejects(client.readResource({ uri: `${PREFIX}/link.txt` }));
+    await assert.rejects(client.readResource({ uri: `${PREFIX}/linkdir/inner.txt` }));
+  } finally {
+    await close();
+    await rm(dir, { recursive: true, force: true });
+    await rm(outside, { recursive: true, force: true });
   }
 });
