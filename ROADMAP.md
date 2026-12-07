@@ -945,6 +945,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 159. Audit note: fifty-sixth pass that found no defect (no change)
+- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `derive-repo-id.sh` on 13 remote forms. HTTPS, `git@` and `ssh://` forms of one repository, with mixed case, a `.git` suffix, a trailing slash, embedded credentials and ports 22 and 443, all gave `github.com/acme/widget` and one id. A remote named only `upstream` and a subfolder of a repository gave the same id. A nested GitLab path, a `file://` URL and a plain path each gave their own stable id. The real `~/.save-point` did not exist before or after.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
