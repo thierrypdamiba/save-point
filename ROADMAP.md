@@ -939,6 +939,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 158. Audit note: fifty-fifth pass that found no defect (no change)
+- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes in a clean temp HOME: `check-due.sh` under `sh` with empty stdin, with an unreadable `~/.save-point`, and with `~/.save-point` as a plain file (exit 0 and quiet each time); uninstall run twice (second says `nothing to remove`, exit 0); `install.sh --ref` with a name that does not exist (exit 1, nothing left in HOME, no repo changes). The real `~/.save-point` did not exist before or after.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
