@@ -963,6 +963,13 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 162. Plugin validator passes with one warning (owner call, no change)
+- What was tried on 2026-12-08: `claude plugin validate .` on dev: passed with 1 warning, `ICON_MISSING` (no square PNG, 512 to 2048 px, under 2 MB). The hooks file and manifest parse and pass. `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and every `scripts/check-*.sh` (exit 0). The real `~/.save-point` was not touched.
+- What to change: nothing yet. The icon is a branding choice, so it is under Needs the owner 17.
+- Not tried: macOS. Evals not run: no scenario relates to this note.
+- Who benefits: the owner, if the plugin is listed in a directory. Verify: `claude plugin validate .` reports no warning once an icon exists.
+- Size: small. Status: blocked on the owner (Needs the owner 17).
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
@@ -981,3 +988,4 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 14. What an unrecognized `minimum_gap` such as `1h30m`, `2d` or `90` should mean (item 84): the 90 minute default (today), no unsolicited prompts, or more accepted forms. It only affects hand-edited files.
 15. Whether a git worktree of a repository with no remote should share the main checkout's ID (item 98). Today it does not, because the ID is the path. Sharing would use the git common directory. It changes how records are keyed, so it touches comparability across study versions. Only local-only repositories are affected.
 16. Whether `eval/run.sh` should start its sessions without the user's own settings (for example `claude --setting-sources project` or `--bare`) so a personal `CLAUDE.md` or hook cannot derail a scenario (item 113). It would make runs repeatable across machines, but it changes the conditions every recorded row was measured under, so earlier rows would not be strictly comparable. Today the README only warns about it.
+17. Whether to add a plugin icon (item 162). `claude plugin validate .` warns `ICON_MISSING`. A listing may take the icon only once, at first save or submission, so pick it before the plugin is listed. It must be a square PNG or JPEG, 512 to 2048 px, under 2 MB.
