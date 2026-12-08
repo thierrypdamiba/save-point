@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 163: a fifty-ninth audit pass found no defect. Docs only.
 - Roadmap item 160: two test scripts no longer use GNU-only `sed -i`, so they can run on macOS. `scripts/check-test-sed.sh` fails CI if one comes back. Tests and CI only, no shipped script changed.
 - Roadmap item 161: a fifty-seventh audit pass found no defect. Docs only.
 - Roadmap item 159: a fifty-sixth audit pass found no defect. Docs only.
