@@ -970,6 +970,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the owner, if the plugin is listed in a directory. Verify: `claude plugin validate .` reports no warning once an icon exists.
 - Size: small. Status: blocked on the owner (Needs the owner 17).
 
+### 163. Audit note: fifty-ninth pass that found no defect (no change)
+- What was tried on 2026-12-08: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0). New probes: `reschedule.sh` with 16 odd argument lists (padded or negative stage, wrong case for quality and assisted flag, padded importance, an extra argument, empty, doubled, padded, hex, exponent and signed interval lists). Each gave the usage lines or a plain `invalid intervals` reason, or a valid result. `install.sh claude` over a `settings.json` that held other hooks and extra keys (kept), `--uninstall codex` with nothing installed (`nothing to remove`), and a `settings.json` that held `[]` (left untouched with a manual-hook note). The real `~/.save-point` did not exist before or after.
+- Not tried: macOS, or a read-only `settings.json` as a non-root user (this run is root, so the mode does not block writes). Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
