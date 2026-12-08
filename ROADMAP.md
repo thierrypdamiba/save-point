@@ -982,6 +982,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 165. Audit note: sixty-first pass that found no defect (no change)
+- What was tried on 2026-12-08: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `hash-answer.sh` on LF, CRLF, padded, tab and empty answers (LF and CRLF gave one digest, padding and tabs gave their own, empty exits 1, stdin matches a file). `reschedule.sh` on seven stage and quality cases, including stage 7 on the default list, an importance 5 cap with a two entry list, and superseded. Each result matched the rules in the script header. The real `~/.save-point` did not exist before or after.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
