@@ -994,6 +994,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 167. Audit note: sixty-third pass that found no defect (no change)
+- What was tried on 2026-12-08: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and every `scripts/check-*.sh` (12 of 12 exit 0). New probe: `derive-repo-id.sh` on a repository whose remote was `https://user:tok@github.com/Octo/API.git`, then `git@github.com:Octo/API.git`. Both gave `github.com/octo/api` and the same hash, so the credentials never reach the id. The real `~/.save-point` did not exist before or after.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

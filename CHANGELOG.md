@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 167: a sixty-third audit pass found no defect. Docs only.
 - Roadmap item 165: a sixty-first audit pass found no defect. Docs only.
 - Roadmap item 164: a sixtieth audit pass found no defect. Docs only.
 - Roadmap item 163: a fifty-ninth audit pass found no defect. Docs only.
