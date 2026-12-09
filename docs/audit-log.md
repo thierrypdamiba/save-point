@@ -395,3 +395,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 181. Audit note: seventy-fifth pass that found no defect (no change)
+- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). New probes, each in a temp HOME: `reschedule.sh` with the longest legal interval (3650 days, due date 10 years out) and with stage 7 on an 8 entry list (both exit 0, valid output); `check-persona.sh` with a tab in the description (stored as a space) and with a newline (refused, one plain error); `hash-source.sh` given a directory and `hash-answer.sh` given a symbolic link loop (one plain error each, exit 1); `stats.sh` on a `recall.md` that starts with NUL bytes (exit 0, zero counts, no crash); `derive-repo-id.sh` on a missing path (one line that names `--doc`, exit 1).
+- Not tried: macOS. The `scripts/test-*.sh` and `scripts/check-*.sh` suites were not run in this pass, so CI is the only check of them here. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
