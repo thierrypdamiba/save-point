@@ -6,6 +6,8 @@ Status key: `ready` means a run can pick it up. `blocked` means it needs an owne
 
 Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. Items 17 to 99 added by later audits. Audited: README, SKILL.md, scripts, features, eval, install.sh, mcp-server, CI, plugin files.
 
+Audit passes that found no defect are in `docs/audit-log.md`. Add a new one there, not here.
+
 ## Facts found in the audit
 
 - Version `0.12.0` is written in four places by hand: `.claude-plugin/plugin.json`, `mcp-server/package.json`, `mcp-server/package-lock.json`, `mcp-server/src/server.ts`. The only git tag is `v0.9.0`. CI now checks that they agree.
@@ -449,11 +451,6 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh eval/run.sh <scenario>` for each new one, with counts, and `sh scripts/check-eval-claims.sh` once the scenario count in the README and `eval/README.md` is updated. Needs a model CLI, so it may be "not run" in some environments.
 - Size: medium. Status: done (dev, see CHANGELOG). Done: `s17-flow-resume` and `s18-repetition-intensive`, and now `s19-snooze-later` (the "Later" choice sets `snoozed_until` to about now plus `default_snooze`; run 2026-11-29, 1 of 1 passed on the default model, recorded in `eval/RESULTS.md`). The earlier two also passed 2 of 2. Dropped: `settings`, which only prints. The decision is in item 74, so this item is closed.
 
-### 73. Audit note: probes that found no defect (no change)
-- What was tried on 2026-11-29: `reschedule.sh` with 13 bad argument shapes (all refused with a usage or interval error, exit 1); `derive-repo-id.sh` on seven remote URL shapes, including userinfo and a token (credentials and ports are dropped, the id is stable across https and ssh forms); `npm ci`, `npm run check`, `npm test` (14 of 14) and `npm audit` (0 findings). Nothing to fix. Listed so the next audit does not repeat them.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 74. Decide whether `settings` needs an eval scenario
 - What to change: `/save-point settings` only prints the profile. A scenario could only assert on model wording, which the harness rules forbid except for leak checks. Either drop the remaining part of item 72, or add a scenario that asserts the profile file is unchanged after the command, which is weak but real. Decide, then close item 72.
 - Who benefits: the next maintainer, who would otherwise spend a run on a check that proves little.
@@ -461,37 +458,17 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Decision (run 2026-11-29): drop it. `settings` only prints the profile and writes nothing, so the only honest assert is "the profile file is unchanged". The profile can only change if the model writes to it, and the six other control scenarios already assert that the profile is untouched except for the one field each command sets. A scenario for `settings` would cost a model run each time and add almost no evidence. If a later change makes `settings` write state, add a scenario then.
 - Size: small. Status: done (dev, see CHANGELOG). Docs only, no code changed.
 
-### 75. Audit note: second pass that found no defect (no change)
-- What was tried on 2026-11-29 (run after item 74): a new-user install of Claude Code into a clean `HOME` with an existing `settings.json` (hook added once, a rerun said `already registered`, uninstall removed only its own entry and left the other hook intact); install over a symlinked `settings.json` (the link was kept); a `settings.json` of `{}` with mode 600 (mode kept); uninstall from a file the installer created (leaves `{}`); `--dry-run`; a read of `check-due.sh`, `reschedule.sh`, `stats.sh`, `derive-repo-id.sh`, `hash-answer.sh` and `mcp-server/src/skill-catalog.ts` for unguarded input. `npm ci`, `npm run check`, `npm test` gave 14 of 14. Nothing to fix. Listed so the next audit does not repeat them.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 76. Installer should accept more than one host in one command
 - What to change: `./install.sh codex goose` stops with `unexpected argument: goose`. That refusal was added on purpose (item 28) so a flag after the host is not silently ignored. Let the installer take one or more host names (`claude`, `codex`, `goose`) after the options, and keep refusing anything that is not a host name. With no host it still installs for every host it finds. Applies to install, `--uninstall` and `--dry-run`. Do not change the single-host output.
 - Who benefits: an admin who rolls Save Point out to a team that uses two of the three hosts, and wants one command and one exit status instead of a loop.
 - Verify: new cases in `scripts/test-install.sh`. `claude codex` installs both and exits 0. `claude bogus` writes nothing and exits 1. `claude --dry-run` is still refused. `--uninstall codex goose` removes both. Single-host cases give the same output as before.
 - Size: small. Status: done (dev, see CHANGELOG). 15 new checks in `scripts/test-install.sh` (165 total). 10 of them fail on the old installer. One old case (`claude codex` must be refused) was replaced by the new rule. Every other refusal case is unchanged: a dash argument after a host, and `all --ref`.
 
-### 77. Audit note: third pass that found no defect (no change)
-- What was tried on 2026-11-29 (run after item 76): `install.sh --dry-run` with repeated and mixed host names (`claude claude`, `all claude`, `claude all`, `codex codex`: each host is installed once, `all` plus a host does not double up); a real install and uninstall with `claude claude` (both exit 0, one hook entry added and removed); `check-persona.sh` with an empty value, extra words, a newline, a tab, an escape byte, a double quote, `---` and a mixed-case built-in name (each accepted or refused as documented). `--help` text matches `docs/quickstart.md` and `docs/teams.md`. Nothing to fix. Listed so the next audit does not repeat them. One small gap seen and left: the README install section (line 74) says "pick one" and does not mention that two hosts can be named. The quickstart and teams guide do. Not worth a change on its own.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 78. Audit note: fourth pass that found no defect (no change)
-- What was tried on 2026-11-30 (run after item 77): `reschedule.sh` with no arguments, a dash, a word, a bad flag value, importance 0, 9 and `3x`, stage 0 and 99, and interval lists `1,2,x`, `0,1,2` and `,` (each gave the documented usage or interval message, and valid input gave a stage and a UTC date); `hash-answer.sh` with CRLF, a bare `>` line, empty input and a missing file (CRLF and LF digests match, empty and `>` match the empty digest as documented, a missing file exits 1); `stats.sh` on an empty folder, a missing folder and no argument (zero counts, exit 1 with a message, exit 1 with usage); `check-due.sh` with an empty state folder and a missing one (no output, exit 0). Baseline: `mcp-server` check clean, 14 of 14 tests pass. Nothing to fix. The scripts have now had four passes, so the next audit should look elsewhere (for example the eval harness on a second model, which needs the owner to choose one).
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 79. README install section must say that more than one host can be named
 - What to change: the README said "pick one" host. The installer takes one or more (item 76). Say so, with an example.
 - Who benefits: an admin who reads only the README and would loop the installer once per host.
 - How to verify: the README shows `./install.sh claude codex`, and `sh scripts/test-install.sh` still passes, which covers that command.
 - Size: small. Status: done (dev, see CHANGELOG). Found in the item 77 audit note.
-
-### 80. Audit note: fifth pass that found no defect (no change)
-- What was tried on 2026-11-30 (run after item 79): every `scripts/test-*.sh` and `scripts/check-*.sh` (16 test scripts and 9 check scripts, all exit 0; `test-install.sh` 165 of 165); `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); each step of `docs/quickstart.md` in a clean `HOME` (install, `VERSION` file reads 0.12.0, `--ref v0.9.0` replaces the install and `VERSION` reads 0.9.0, the hook is not added twice, the `build` script the troubleshooting section names exists). Nothing to fix. Only items 7, 11, 12 and 13 style owner decisions remain open, so further audit passes of the same kind have low value. The next run should look at something new, such as the eval harness on a second model, once the owner picks one.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
 
 ### 81. DEV-DIGEST.md is no longer a two minute read
 - What to change: `DEV-DIGEST.md` has about 90 bullets in 126 lines, in no clear order. Sections such as "Decisions waiting for you" and "Next up" sit in the middle of the list, and audit-only notes are mixed with real changes. Rewrite it as a short summary grouped by kind (new options, fixes, CI and tests, docs), with counts, one line per group of related changes, and the decisions for the owner first. Keep every user visible change findable by its roadmap item number. Do not drop CHANGELOG.md entries. Add a rule to AGENTS.md or the digest header that new runs add one line to the right group and do not append audit-only passes.
@@ -529,21 +506,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-reschedule.sh` has 5 new checks (profile and scheduler, space, tab, CRLF). The first fails on the old script.
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment. Not run on macOS (the awk pattern `[ \t]` is plain awk, already used elsewhere in the script). Left alone: a key with leading spaces, a different case, or a space before the colon is still read as missing. Those are different YAML keys or nesting, so reading them would be a guess.
 
-### 87. Audit note: sixth pass that found no defect (no change)
-- What was tried on 2026-11-30 (run after item 86): every `scripts/test-*.sh` and `scripts/check-*.sh` (25 scripts, all exit 0); `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); `check-due.sh` with two due repositories whose folder name holds a double quote and a backslash, and whose `repository_name` holds a quote, a backslash and a tab (output parsed as valid JSON, tab dropped); `check-due.sh` with a one-byte `profile.md`. Nothing to fix. Evals not run in this environment.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 88. Recall hook cost grows with the number of repositories (measured)
 - What to change: `check-due.sh` runs on every prompt and starts about four processes per repository folder (a subshell, `awk`, `sed`, `date`), even when that repository is not due. Measured on 2026-11-30 on this Linux container with a fresh state folder of repositories that are not due: 10 repositories 0.08 s, 50 repositories 0.26 s, 100 repositories 0.50 s, and 400 due repositories 3.5 s, each run once. About 5 ms per repository: `date` about 1.5 ms, `awk` plus `sed` about 2.5 ms. Cut the per-repository work for a repository that is not due. ISO timestamps in the one accepted shape sort as text, so compare the value with the current UTC time as text and skip the `date` call and the `sed` pass. Read the name only for a due repository, as the script does now. Then say in `docs/security-and-privacy.md` or `docs/teams.md` that the hook reads every `recall.md` on each prompt, with the measured numbers. The nudge text, the five name limit and every quiet rule must not change.
 - Who benefits: a consultant or team member with many repositories under `~/.save-point`, who pays this delay before every prompt, and an admin who must tell a team what the hook costs.
 - How to verify: a timing case is flaky in CI, so verify by count instead: a test wraps `date` in a stub that counts calls and checks that 50 not-due repositories cause no `date` call per repository. All 25 existing scripts still pass, including every case in `scripts/test-reschedule.sh`, and the hook output is byte-identical for the same fixtures before and after. Report the new timings from the same fixture.
 - Size: small. Status: done (dev, see CHANGELOG). Done: a repository that is not due now costs one `awk`; the value is cleaned in the shell and compared as digits, and only a value that looks due reaches the real date check. Same fixture, one run each before and after: 10 repositories 0.09 s to 0.05 s, 50 0.33 s to 0.15 s, 100 0.64 s to 0.23 s. Output was byte-identical on a 9 repository fixture (quoted, commented, padded, bad, word, year 0000 and 1969 values). Found in the 2026-11-30 audit by timing the hook with many repositories. Timings are one run on one machine, not a benchmark. Not run on macOS.
-
-### 89. Audit note: seventh pass that found no defect (no change)
-- What was tried on 2026-11-30 (run after item 88): all 25 `scripts/test-*.sh` and `scripts/check-*.sh` (exit 0); `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); every relative link in the README, `docs/`, CONTRIBUTING and SECURITY (none broken); `install.sh --help`; a wrong host name (`claude-code`, refused with a plain line); install, uninstall and reinstall in a clean temp HOME with an existing settings file (other keys kept, hook added and removed); an install over a settings file holding invalid JSON (skill installed, file left byte for byte, manual step printed). Nothing to fix. Evals not run in this environment.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
 
 ### 90. Test reschedule.sh against the SKILL.md rules for every input
 - What to change: the existing cases covered about 25 inputs of `reschedule.sh`. Added a table driven check to `scripts/test-reschedule.sh`: 1600 inputs (4 interval lists, stages 0 to 7, 5 qualities, assisted or not, importance 1 to 5), each compared with a separate model of the "Schedule recall" rules written in awk. No script changed. Found in a fresh audit by asking which rule table had no full test.
@@ -557,26 +524,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-eval-run-args.sh` runs 19 checks with a stub `claude`. 5 fail on the old script: a write, a new folder, a removed folder, and a created folder when none existed.
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment (no `claude` tool). A person using Save Point in another window during a run would cause a false alarm. The message says to check the folder.
 
-### 92. Audit note: eighth pass that found no defect (no change)
-- What was tried on 2026-12-01 (run after item 91): `mcp-server` `npm ci`, `npm run check`, `npm test` (14 of 14); the built server over real stdio with `initialize`, `tools/list`, `load_skill` (valid, empty arguments, unknown method, malformed JSON line: each answered or refused as documented, the server stayed up); `check-due.sh` on CRLF `recall.md` and `scheduler.md` (nudge when due, quiet after a recent prompt, quiet in flow mode); `install.sh claude` with `python3` off the PATH (skill installed, hook note printed, `settings.json` untouched, `--require-hook` exits 1); every path named in SKILL.md and the assets exists. Nothing to fix. One cosmetic wording seen and left: the nudge says `1 repository/ies`. Changing it would alter hook text that agents read, for no benefit to a person. Evals not run in this environment (no `claude` tool). The scripts, installer and server have now had eight passes. The next real gain needs an owner decision (see Needs the owner) or a second eval model.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 93. Audit note: ninth pass that found no defect (no change)
-- What was tried on 2026-12-01 (run after item 92): `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); `hash-source.sh` on a file named `-n.txt` and on a path with spaces (hashed through stdin, so a leading dash is safe; exit 0); `hash-source.sh` with `--` as an argument (refused as "not a file", which is the documented usage); `hash-answer.sh` with no input, with a CRLF and non-ASCII answer (hashed), and with a blank-only argument (refused as "not a file"). Nothing to fix. A path that holds a newline would break the one-line output of `hash-source.sh`; no workflow produces one, so this is recorded and not changed. Evals not run in this environment.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 94. Maintenance guide must say how to cut a release
 - What to change: `docs/maintenance.md` explained the version bump but not the rest of a release: promote, changelog heading, tag, release notes, pin check. Added a 10 step "Cutting a release (owner only)" list. It also records a gap: version 0.12.0, latest tag v0.9.0, and no changelog heading for 0.10.0 to 0.12.0. Found in a fresh audit by reading the docs as a maintainer who must ship a release.
 - Who benefits: the owner at release time, and a company that asks how versions are produced.
 - How to verify: `sh scripts/check-versions.sh` and `sh scripts/check-links.sh` pass. The pin check in step 9 was run in a temp HOME with `--ref v0.9.0` and wrote a `VERSION` file. Not run: the tag, release and merge-back steps, since they belong to the owner.
 - Size: small. Status: done (dev, see CHANGELOG). Docs only.
-
-### 95. Audit note: tenth pass that found no defect (no change)
-- What was tried on 2026-12-01 (run after item 94): `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0); a search of every shell script for bashisms (only POSIX character classes matched); `stats.sh` on a `savepoint.md` with closed, open and pending headings (counts right) and on a directory with no `recall.md`; `hash-answer.sh` with empty input and with `-` (both refused, exit 1); `derive-repo-id.sh` on six remote shapes (scp style, `ssh://` with a port, upper case host, trailing slash, a token in the URL, a local path): the token is dropped and case and `.git` do not change the id. Nothing to fix. Evals not run in this environment (no `claude` tool). Open work is only in Needs the owner.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
 
 ### 96. Eval scenarios for `settings`, `start --diff`, and unavailable persistence
 - What to change: the 19 scenarios in `eval/scenarios/` cover close, guess, assisted, no-leak, drift, dispute, teach, cross-repo, document, persona, intervals, interruptions, flow, repetition and snooze. They do not cover three documented behaviors in `save-point/SKILL.md`: `/save-point settings` must never show repository answers, `/save-point start --diff` must quiz only on changed files, and an unwritable `~/.save-point` must give a stated in-session fallback with no claim that recall was saved. Add one scenario and one assert for each. Do not change any existing assert. Found in the eleventh audit pass by listing SKILL.md commands against the scenarios.
@@ -598,21 +550,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-repo-id.sh` prints `worktree ids ok`. It fails if the doc loses the worktree text or the behavior changes.
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment.
 
-### 99. Audit note: twelfth pass that found no defect (no change)
-- What was tried on 2026-12-01 (run after item 98): `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); every `scripts/test-*.sh` run under `bash --posix` (17 of 17 exit 0), which stands in for the `sh` on macOS; the shell scripts and `install.sh` run with a `bash --posix` shebang on a scratch copy: `test-install.sh` 165 of 165, `test-reschedule.sh` 1600 cases matched, `test-hash-answer.sh` 25 of 25, `test-stats.sh`, `test-persona.sh` exit 0 (the repo id and unreadable-file cases only failed because the scratch copy had no `.git` and sat in a private temp folder, not because of a script defect); an install into four `HOME` values holding `$`, `'`, `"` and `\` (the hook entry uses `$HOME`, and it ran with exit 0 each time); a read of `skill-catalog.ts` (symlinks and dotfiles are skipped, directory reads are limited to the skill prefix); the README and SKILL.md command lists compared (every command in the README exists in SKILL.md). Nothing to fix. Evals not run in this environment (no `claude` tool). No item is `ready`. Open work is only in Needs the owner.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 100. Answer digest script must refuse an answer with a NUL byte
 - What to change: `hash-answer.sh` held the answer in a shell variable, and the shell drops NUL bytes. `printf 'a\0b'` gave the digest of `ab`, with exit 0. The digest then did not match the bytes given, so a later tamper check on a stored `answer_sha256` could not be trusted for that input. It now exits 1 with one plain line and no digest. Digests of text answers are unchanged. Found in the 2026-12-02 audit by piping odd bytes into each script.
 - Who benefits: a person whose recorded answer is checked later, and the study, which relies on the digest matching the recorded answer.
 - How to verify: `sh scripts/test-hash-answer.sh` has 2 new checks (stdin and file). The stdin check fails on the old script. 27 of 27 pass now.
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment. Not run on macOS (`tr` and `wc` are plain POSIX).
-
-### 101. Audit note: thirteenth pass that found no defect (no change)
-- What was tried on 2026-12-02 (run after item 100): `mcp-server` `npm ci`, `npm run check` and `npm test` (14 of 14); every `scripts/test-*.sh` run with `bash` (17 of 17 exit 0); every `scripts/check-*.sh` run with `sh` (9 of 9 exit 0); the `save-point/scripts` programs run with no arguments, a file name holding a space, `--`, and `--snapshot` with no folder (each gave a usage line or plain error, or the right digest); `hash-answer.sh` with a CRLF answer (digest matches the LF form, as its header says). Nothing to fix. Evals not run in this environment (a `claude` command exists but the run did not use model calls). No item is `ready`. Open work is only in Needs the owner.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
 
 ### 102. Link check must also check #anchors
 - What to change: `scripts/check-links.sh` skipped the `#anchor` part of every link. The docs have four anchored links (`README.md#install`, `README.md#unsolicited-recall-is-on-by-default-claude-code`, `#alpha-status`, `docs/quickstart.md#requirements-and-platforms`). Renaming one of those headings left a dead link and a green CI. Now each anchor must match a heading in the target Markdown file, with GitHub's slug rule and `-1`, `-2` for repeated headings. Found in the fourteenth audit by renaming a heading and running the check.
@@ -632,41 +574,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-install.sh` runs 181 checks. 10 of the 16 new checks fail on the old installer (the message and no-clone checks; the exit code and HOME checks already passed).
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment.
 
-### 105. Audit note: seventeenth pass that found no defect (no change)
-- What was tried on 2026-12-02 (run after item 104): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0, tests under `bash`, checks under `sh`); `reschedule.sh` with no argument, `--`, words, negatives, an oversized number, a padded stage or importance (`08`, `05`, `000`), upper case quality and boolean values, and a decreasing interval list (each gave the usage line or the interval message and exit 1; stage 7 gave stage 3 and a date); `install.sh` into a temp HOME that was read only (the run is root, so the write still worked: installed, hook registered, exit 0), an unknown host (refused, nothing written), and `--uninstall` on an empty HOME (`nothing to remove`). Not run: a read only HOME as a non-root user. Nothing to fix. Evals not run in this environment. No item is `ready`. Open work is only in Needs the owner.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 106. Audit note: eighteenth pass that found no defect (no change)
-- What was tried on 2026-12-02 (run after item 105): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); `install.sh claude` and `--uninstall claude` against seven odd `settings.json` files (`[]`, `null`, `{"hooks":[]}`, `UserPromptSubmit` as an object, a null entry, `hooks` null, a null hook): each time the skill was installed, the file was left byte for byte as it was, the "register by hand" note was printed and the exit status was 0; the installer over a symlinked `skills/save-point` (the link is replaced by a real folder and the folder it pointed at is left untouched, with its files) and over a plain file at that path (replaced); every script named in SKILL.md, the features and the docs exists, and `hash-answer.sh` matches the SKILL.md rule. Two things seen and left. First, the installer replaces a symlinked `skills/save-point` without saying so. It loses nothing, but a person who links the skill to a development checkout would need to relink after an upgrade. Second, SKILL.md says leading `>` markers are stripped, and the script strips one level only, so `> > text` keeps one `>`. The tests pin that, and changing it would change stored digests, so it is not touched. Nothing to fix. Evals not run in this environment. No item is `ready`. Open work is only in Needs the owner.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 107. Audit note: nineteenth pass that found no defect (no change)
-- What was tried on 2026-12-02 (run after item 106): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0, tests under `bash`, checks under `sh`); a read of `skill-catalog.ts` and `server.ts` for path escape, binary files served as text and unchecked input (every file under `save-point/` is text, links are skipped, `resources/directory/read` only matches catalog URIs); `install.sh claude` and `--uninstall claude` with a `HOME` that holds a space, an apostrophe and a `$` (the hook command uses `$HOME`, so it is not affected); a read of the due-date loop in `check-due.sh` (a bad date is skipped by the digit check and by `iso_to_epoch`).
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done. Evals not run in this environment.
-
-### 108. Audit note: twentieth pass that found no defect (no change)
-- What was tried on 2026-12-02 (run after item 107): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0, tests under `bash`, checks under `sh`); a check that every test and check script is called by `ci.yml` (none missing); install of all three hosts into a clean `HOME` and `--uninstall` after it (every skill folder removed, `settings.json` back to `{}`, the records folder untouched); `hash-source.sh` with no argument, a folder, an empty file, and the same file twice with `--snapshot` (usage line, plain error, the empty digest, one snapshot file with mode 0600); `check-persona.sh`, `reschedule.sh` with no arguments or `--help`, and `check-due.sh` with a missing state folder (usage line or silent exit 0). One thing seen and left: an empty file hashes to the digest of nothing, which is correct for a real empty file and unlike an empty answer (item 85). Nothing to fix. Evals not run in this environment. No item is `ready`. Open work is only in Needs the owner.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 109. Audit note: twenty-first pass that found no defect (no change)
-- What was tried on 2026-12-02 (run after item 108): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0, tests under `bash`, checks under `sh`); `README.md` command names against `SKILL.md` (all 9 present); `plugin.json` parses; `hooks/hooks.json` quotes the plugin path; `marketplace.json` carries no version, so the version check has nothing to miss there; every eval scenario in `eval/scenarios` named in the 22 file list. Evals not run in this environment (no model command line tool).
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 110. Quickstart and team guide must say how to remove a plugin install
 - What to change: `docs/quickstart.md` ("Remove it") and `docs/teams.md` ("Removing it") only named `./install.sh --uninstall`. That command works on the skill folders and `settings.json`. It does not see a Claude Code plugin install, which the README removes with `/plugin uninstall save-point`. Both pages now say so. CI fails if the quickstart, the team guide or the README loses that command. Found in a fresh audit by reading the docs as an admin who rolled out by plugin.
 - Who benefits: a team lead or IT admin who rolled out by plugin, and a new person who followed the quickstart. They would run the uninstall, see it succeed, and still have the plugin and its hook.
 - How to verify: the two CI steps `verify quickstart doc matches the tool` and `verify team guide matches the tool` pass, and the team step prints `FAIL teams.md lacks plugin removal` on a copy without the sentence. `sh scripts/check-links.sh` passes.
 - Size: small. Status: done (dev, see CHANGELOG). Docs and CI only. Not tried: an actual plugin install, since that needs Claude Code. Evals not run in this environment.
-
-### 111. Audit note: twenty-second pass that found no defect (no change)
-- What was tried on 2026-12-03 (run after item 110): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0, tests under `bash`, checks under `sh`); `stats.sh` with no argument (usage, exit 1); `hash-answer.sh` on LF, CRLF and empty input (same hash for the first two, plain error for the last); `derive-repo-id.sh` on four spellings of one remote (scp, ssh URL, https with a token, mixed case with a trailing slash) gave one id; `install.sh --dry-run` with a missing `--ref` value, an unknown flag, `--uninstall` with `--dry-run`, options after the host, repeated `--ref` (last wins) and no host: each gave a plain error or the documented result, and nothing was written to HOME. Evals not run in this environment. Not run on macOS.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
 
 ### 112. Repository id script must accept a path that starts with a dash
 - What to change: `derive-repo-id.sh --doc -note.md` printed `dirname: invalid option -- 'd'` and `basename: invalid option` and gave no id. A folder named `-dir` failed the same way, with `cd`. The script now passes `--` to `cd`, `dirname` and `basename`. Output for ordinary paths is unchanged. Found in a fresh audit by giving each script a file whose name starts with a dash.
@@ -680,16 +592,6 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/check-eval-claims.sh` passes. The new row matches the raw log (`record-results.sh` cross-checks the counts).
 - Size: small. Status: done (dev, see CHANGELOG). The row stays 2 of 3. It is not edited to hide the failure. Whether the harness should ignore user settings is Needs the owner 16.
 
-### 114. Audit note: twenty-third pass that found no defect (no change)
-- What was tried on 2026-12-03 (run after item 113): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 26 `scripts/test-*.sh` and `scripts/check-*.sh` (26 of 26 exit 0, tests under `bash`, checks under `sh`); `check-persona.sh` with `custom:foo`, `custom: be blunt`, a bare `custom`, `custom -n hi` and `custom` text holding `%s` (the colon forms are refused as not a built-in name, the rest give the stored value or the empty error); `reschedule.sh` with a doubled comma list and a zero padded interval (the first is read as two entries, the second is refused); `install.sh claude` over an empty `settings.json`, a whitespace only one and one that starts with a byte-order mark (the first two get the hook, the third is left as it was with the "register by hand" note, exit 0); `check-due.sh` over a CRLF `profile.md` and a tab after a key colon. Not run: `shellcheck` (not installed here), evals (the `claude` command exists here but no scenario relates to this pass), macOS. Nothing to fix. No item is `ready`. Open work is only in Needs the owner.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 115. Audit note: twenty-fourth pass that found no defect (no change)
-- What was tried on 2026-12-03 (run after item 114): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); the recall hook against 300 repository folders with none due (0.5 seconds, 0.03 seconds with none); `hash-source.sh` and `hash-answer.sh` on a file named `-f.md` (both hash it); `hash-source.sh -- -f.md` (refused with `not a file: --`, a missing convention but not a defect, since the file works without `--`); `stats.sh` on an empty folder and on `--` (zeros, and the usage line). The full `scripts/test-*.sh` run was not repeated this pass. Evals not run in this environment (no model command line tool).
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 116. hash-source.sh must accept `--`
 - What to change: `hash-source.sh -- -f.md` printed `error: not a file: --` and gave no digest. Every other script that takes a path (`derive-repo-id.sh`, item 112) now accepts `--`. The script now drops one leading `--` (after `--snapshot <dir>` if given). Digests, output lines and snapshots are unchanged. Found in audit pass 24 and left as a note, fixed here.
 - Who benefits: a person with a document workspace or a script that passes a file name it does not control, such as one that starts with a dash.
@@ -701,16 +603,6 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: a security reviewer at a company, and a person whose answers hold details about their code. The record is meant to live only under `~/.save-point`.
 - How to verify: `sh scripts/test-hash-answer.sh` prints `29 checks passed`. The new signal check fails on the old script (`FAIL temp file left after SIGTERM`). Digests are unchanged.
 - Size: small. Status: done (dev, see CHANGELOG). Not fixed: `kill -9` or power loss still leaves the file, and the page says so. Evals not run in this environment. Not run on macOS.
-
-### 118. Audit note: twenty-fifth pass that found no defect (no change)
-- What was tried on 2026-12-03 (run after item 117): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` (17 of 17 exit 0) and every `scripts/check-*.sh` (exit 0); `reschedule.sh` with missing, misordered and oversized arguments (usage line, exit 1 each); `install.sh claude` and `--uninstall claude` over seven odd `settings.json` files (`[]`, `null`, `{"hooks":[]}`, a non-list `UserPromptSubmit`, a null entry, a null `hooks`, a string entry): each is left byte for byte as it was, with the "register by hand" note and exit 0. Not run: `shellcheck` (not installed here), evals (no scenario relates to this pass), macOS. Nothing to fix. No item is `ready`. Open work is only in Needs the owner.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 119. Audit note: twenty-sixth pass that found no defect (no change)
-- What was tried on 2026-12-03 (run after item 118): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0) and every `scripts/check-*.sh` run with `sh` (exit 0 each); `derive-repo-id.sh` with no argument outside git, `--doc` alone, `--doc` on a missing path and `--snapshot` as a path (plain one line error and exit 1 each); `hash-source.sh` on a folder (plain error, exit 1); `check-persona.sh` with an empty and an unknown name (names the valid choices, exit 1); a read of `hooks/hooks.json`, `plugin.json` and the scheduling paragraphs of SKILL.md against `check-due.sh` and `reschedule.sh`. Nothing to fix. Not run: `shellcheck` (not installed here), evals (a `claude` command exists, but a run would read this machine's personal settings, see item 113).
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
 
 ### 120. Update a dev dependency with a critical advisory
 - What to change: `npm audit` reported 1 critical finding in `cross-spawn` 7.0.6 (two advisories, both Windows only: command injection with batch files, argument injection with backslashes). It comes in through `@modelcontextprotocol/client`, a dev dependency used only by the tests. `npm audit --omit=dev` was already clean. `package-lock.json` now holds `cross-spawn` 7.1.2. No `package.json` change. Found in a fresh audit by running `npm audit` after `npm ci`.
@@ -724,47 +616,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `bash scripts/test-eval-run-args.sh` runs 5 new checks (24 total). Two fail on the old script (exit 2, no `usage:` line).
 - Size: small. Status: done (dev, see CHANGELOG). Evals not run in this environment. A missing file named after the day count is still skipped silently, as before.
 
-### 122. Audit note: twenty-seventh pass that found no defect (no change)
-- What was tried on 2026-12-04 (run after item 121): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0) and every `scripts/check-*.sh` run with `sh` (exit 0 each); `reschedule.sh` with eight bad argument sets (usage line, exit 1 each); `install.sh` into a `HOME` that does not exist (installs, with a note), `--uninstall`, a trailing `--dry-run` (refused), an unknown host, `--ref` with no value and `--version` (each gave the documented message and exit code). After install then uninstall, a fresh `HOME` keeps empty `.claude/skills` and a `{}` settings file, and a settings file that held `{"model":"x"}` comes back pretty printed with the same content. Both are cosmetic and no record is lost, so no change.
-- Not tried: a read-only `HOME` (the run is root, so permissions do not apply), macOS, evals (no model CLI here).
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 123. Audit note: twenty-eighth pass that found no defect (no change)
-- What was tried on 2026-12-04 (run after item 122): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0). New probes of `check-due.sh` with one `SAVE_POINT_HOME`: a repository name holding `%s`, a backslash and escaped quotes (the hook JSON parsed with `python3` and the name came back intact); a recall file with CRLF line ends and a trailing ` # comment` on `next_due_at` (read as due); an impossible date `2020-13-45T99:00:00Z` (skipped, no error); a 20 digit `minimum_gap` (falls back to the 2h default, hook still exits 0). `stats.sh` with no argument prints its usage line.
-- Not tried: an unreadable recall file (the run is root, so `chmod 000` does not apply), macOS, evals (no model CLI here).
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 124. Audit note: twenty-ninth pass that found no defect (no change)
-- What was tried on 2026-12-04 (run after item 123): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0). Probes with one `SAVE_POINT_HOME`: `stats.sh`, `check-persona.sh` (no argument, empty name), `derive-repo-id.sh` on a missing path, `reschedule.sh` with no arguments, and `check-due.sh` with empty, closed and malformed stdin. Each gave a plain usage or error line, or exit 0 for the hook. No defect.
-- Not tried: macOS, evals (no model CLI here).
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 125. Audit note: thirtieth pass that found no defect (no change)
-- What was tried on 2026-12-04 (run after item 124): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0). New probes with one `SAVE_POINT_HOME`: `derive-repo-id.sh --doc` on a file and a folder with spaces in the path, with a trailing slash, and through a directory symlink (the folder gave one id each way); `hash-answer.sh -` on text without a final newline; `check-persona.sh` with a newline in the name (refused, exit 1); `stats.sh` on a missing directory (plain error, exit 1). No defect.
-- Not tried: macOS, evals (no model CLI here).
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 126. Audit note: thirty-first pass that found no defect (no change)
-- What was tried on 2026-12-04 (run after item 125): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0). New probes with one `SAVE_POINT_HOME`: `reschedule.sh` with intervals that have stray spaces around commas (`" 1 , 3 "`) and with a stage above the list length; `check-persona.sh` with no argument and with an empty custom text (plain usage and reason lines, exit 1); `hash-answer.sh -` on CRLF text gave the same digest as LF text, as the pinned digest test expects; `hash-source.sh` with no argument (usage, exit 1); `check-due.sh` with empty stdin, with stdin JSON, and with `HOME` unset to a missing folder and an empty `SAVE_POINT_HOME` (quiet, exit 0 each time). No defect.
-- Not tried: macOS. Evals not run: a `claude` command exists here, but the run is limited to one change and no scenario relates to this note.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 127. CI jobs must have a timeout
 - What to change: both CI jobs had no `timeout-minutes`, so a hung step would hold a runner for the GitHub default of 6 hours. Set 15 minutes on `mcp-node20` and 20 on `test`. `scripts/check-workflow-permissions.sh` now also fails with `NO TIMEOUT` for a job without one. Found in a fresh audit by reading `ci.yml`.
 - Who benefits: the owner and any contributor, who would wait on a stuck check and could use up Actions minutes.
 - How to verify: `bash scripts/test-check-workflow-permissions.sh` runs 9 checks. The two new ones fail on the old script. This repository passes.
 - Size: small. Status: done (dev, see CHANGELOG). The limits are guesses from run times, so raise them if a slow runner trips one.
-
-### 128. Audit note: thirty-second pass that found no defect (no change)
-- What was tried on 2026-12-04 (run after item 127): `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 17 `scripts/test-*.sh` run with `bash` (17 of 17 exit 0). New probes: `install.sh claude` into a HOME whose `settings.json` already held another `UserPromptSubmit` hook and a `model` key (both kept, Save Point entry added, `--uninstall` removed only its own entry); install into a HOME with invalid JSON in `settings.json` (skill installed, file left as is, plain note to add the hook by hand, exit 0); a built MCP server answered `initialize` over stdio. With all requests piped at once and stdin closed, it printed nothing before exiting. That is the server ending on end of input, so it is not a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
 
 ### 129. State and cap the context cost of SKILL.md
 - What to change: the agent reads all of `SKILL.md` (39918 bytes, about 10,000 tokens by a four bytes per token estimate) into context each time the skill runs. No document said so and nothing stopped it growing. `docs/teams.md` now says it, and `scripts/check-skill-size.sh` fails CI above 45000 bytes. Found in a fresh audit by measuring the files a session loads. No skill file changed.
@@ -783,78 +639,6 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-check-digest.sh` runs 5 checks. 59 lines pass, 60 fail, and the real file passes. Before the trim the repository check failed with 60 lines.
 - Size: small. Status: done (dev, see CHANGELOG).
 
-### 132. Audit note: thirty-third pass that found no defect (no change)
-- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0). New probes: `reschedule.sh` with stage `08`, `00`, `-1`, a 20 digit stage, stage 8, importance `03` and a two entry interval list (all odd forms refused with the usage lines, exit 1; valid forms gave the expected stage and date). `check-due.sh` on state files with CRLF line endings throughout (a due repository nudged; `manual_only`, `daily_limit: 0` and a recent `last_prompt_at` with a 3h gap stayed quiet). `install.sh claude` with a relative `HOME` (installed under it; the registered hook uses `$HOME` when it runs, so this is not a defect). `check-persona.sh` with no arguments, empty text, a two line description (folded to one line) and extra words (joined). None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 133. Audit note: thirty-fourth pass that found no defect (no change)
-- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0). New probes, all in a temp HOME: `derive-repo-id.sh` with four remote forms of one repository (scp style, https, https with a token in the URL, ssh with a trailing slash). All four gave `github.com/a/b` and the same id, and the token did not reach the id. `hash-source.sh` on an empty file (digest of empty input, exit 0, as expected for a document). `hash-answer.sh` on a 3 MB single line from stdin (digest, exit 0). `stats.sh` on an empty directory (five zero lines, exit 0). `check-due.sh` with no state and empty stdin (silent, exit 0). None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 134. Audit note: thirty-fifth pass that found no defect (no change)
-- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0). New probes, all in a temp HOME: `install.sh --uninstall claude` with nothing installed (prints `nothing to remove`, exit 0). `install.sh claude` when `~/.claude` is a regular file (one `mkdir` and one `cp` message, then the item 51 error, exit 1, nothing left behind). An empty `settings.json` (hook added, valid JSON). A `settings.json` holding `[]`, `{"hooks":"x"}` and `{"hooks":{"UserPromptSubmit":"x"}}` (each left byte for byte as it was, plain note to add the hook by hand, exit 0). None is a defect. The raw `mkdir` and `cp` lines in the `~/.claude` file case are noise, but the final error is clear and the case is rare.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 135. Audit note: thirty-sixth pass that found no defect (no change)
-- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: the built MCP server over stdio with a pause between requests (`initialize` answered, `load_skill` returned `SKILL.md`, `load_skill` with `../x` gave a plain validation error). `hash-source.sh` on a symlink (digest of the target, snapshot stored mode 0600), on the same file twice, with `--snapshot` and no file (usage, exit 1), and on a file name that holds a newline (digest line is split across two lines; exotic, and the skill never builds such names, so not changed). `derive-repo-id.sh --doc` on a missing path (plain error, exit 1). `stats.sh` on an empty folder (five zero lines). None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 136. Audit note: thirty-seventh pass that found no defect (no change)
-- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `install.sh claude` into a HOME whose path holds a single quote, a dollar sign and double quotes (installed; the registered hook command parsed as JSON and ran, exit 0). `check-due.sh` with `due_at` values `2026-02-30T00:00:00Z` and `2026-13-01T00:00:00Z` (silent, treated as not due), a 2099 date (silent) and a 2020 date (nudged). None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 137. Audit note: thirty-eighth pass that found no defect (no change)
-- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: every `scripts/*.sh` path named in SKILL.md, the README and `docs/` exists. `hooks/hooks.json` and `plugin.json` parse as JSON. `reschedule.sh` with no arguments and with a missing directory (usage lines). `check-due.sh` fed 200 KB of random bytes on stdin (silent, exit 0). `stats.sh` on a `recall.md` with a tab before a value and a repeated `stage` key (the later value is used, no error). None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 138. Audit note: thirty-ninth pass that found no defect (no change)
-- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: every `features/`, `assets/` and `reference/` file named in `SKILL.md` exists. `reschedule.sh` on stages 0, 1, 2, 3 and 7 with solid, shaky and failed quality, importance 1, 3 and 5, and a custom list. Each gave the expected stage and a due date at the right distance. It gave the same date under `TZ=Pacific/Kiritimati` and in UTC. None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 139. Audit note: fortieth pass that found no defect (no change)
-- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `hash-answer.sh` with empty input (plain error, exit 1). `check-persona.sh` with 300 characters, an unknown name and an empty custom line (each a plain error, exit 1). `hash-source.sh` given the same file twice (two lines, exit 0). `stats.sh` on an empty folder (zeros, exit 0). `reschedule.sh` with no arguments and a bad stage (usage line). None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 140. Audit note: forty-first pass that found no defect (no change)
-- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probe: `check-due.sh` with `next_due_at` in five forms. Only the documented UTC form `2020-01-01T00:00:00Z` nudged. An offset (`+02:00`), fractional seconds, a bare date and a lowercase `z` stayed silent and exited 0. That matches the "UTC ISO-8601 instants" rule in `assets/recall.md` and item 60, so it is not a defect. None found.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 141. Audit note: forty-second pass that found no defect (no change)
-- What was tried on 2026-12-05: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `hooks/hooks.json` and `plugin.json` parse as JSON. `install.sh claude` with `~/.claude` a plain file: the copy failed, it printed one error, and the old state was left as it was. `settings.json` holding `{"hooks":[]}` or a non-object `UserPromptSubmit`: the skill installed, settings stayed byte-identical, and the installer printed the manual hook note. `reschedule.sh` with missing, extra or malformed arguments gave the usage line and exit 1. None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 142. Audit note: forty-third pass that found no defect (no change)
-- What was tried on 2026-12-06: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16), `npm audit` (0 vulnerabilities); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probe: `hash-answer.sh` on one answer given as CRLF text, as LF text, and as `>` quoted lines with extra spaces. CRLF and LF gave the same digest. The quoted form gave a different digest because the marker rule strips the marker, not inner spacing, which matches `test-hash-answer.sh`. None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 143. Audit note: forty-fourth pass that found no defect (no change)
-- What was tried on 2026-12-06: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `check-due.sh` with a CRLF `profile.md` holding `interruption_style: manual_only` (silent, exit 0). `reschedule.sh` with an interval list that ends in a newline (accepted), a falling list (plain error) and a zero-padded `01` (plain error). `derive-repo-id.sh` on a remote URL with an embedded token (the id has no credentials), the scp form and a `:443` URL (the same id for all three). `hash-source.sh /tmp` (plain error, exit 1). None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 144. Source hash script gives a plain error when the snapshot path is a file
 - What to change: `hash-source.sh --snapshot <path>` where `<path>` is an existing file printed `mkdir: cannot create directory ...: File exists`. It now prints `error: snapshot path is not a folder: <path>` and exits 1, and a failed `mkdir` gets `error: cannot create snapshot folder`. Nothing is written. Digests and snapshots for a good folder are unchanged. Found in the run 45 audit by passing a file as the snapshot path.
 - Who benefits: an agent or person who mistypes the snapshot path in a document workspace. The agent reads that line when recording an answer.
@@ -867,59 +651,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-hash-answer.sh` prints `30 checks passed`. On the old script the new group fails with `FAIL -- with file`.
 - Size: small. Status: done (dev, see CHANGELOG).
 
-### 146. Audit note: forty-fifth pass that found no defect (no change)
-- What was tried on 2026-12-06: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `check-persona.sh` with the word `customer` (refused as not a built-in persona), `Custom` with several words and runs of spaces (collapsed to one line), and a trailing carriage return (refused as a control character). `stats.sh` on an empty folder (zero counts, exit 0, as intended). `derive-repo-id.sh --doc` on a temp folder (stable id). None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 147. README must name the scenarios that failed in a recorded run
 - What to change: the README eval paragraph reported the s01 to s15 and s16 to s19 results but left out s20 to s22, whose four recorded runs gave 1 of 3, 3 of 3, 2 of 3 and 2 of 3 (s21 failed three times, s20 once). It now says so. `scripts/check-eval-claims.sh` fails when a scenario named in a `RESULTS.md` row with passes below total is not named in the README. Found in a fresh audit by reading the README as a skeptical engineer, then the results table.
 - Who benefits: an engineer at a company who reads the README for evidence that the contract holds. A README that shows only passing runs overstates it.
 - How to verify: `sh scripts/test-check-eval-claims.sh` runs 9 checks. Three are new. Against the old README the repository check printed three FAIL lines (s20, s21, s22).
 - Size: small. Status: done (dev, see CHANGELOG). Not run: evals. The check compares ids only and cannot judge wording.
-
-### 148. Audit note: forty-sixth pass that found no defect (no change)
-- What was tried on 2026-12-06: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `reschedule.sh` at stage 7, with a failed answer at importance 5, with a two entry list and with an over-long interval (all gave sensible stages and dates). `check-due.sh` with a duplicated `interruption_style` key (silent, exit 0). `hash-answer.sh` on a 5 MB answer (a digest, exit 0). `derive-repo-id.sh` on `https://GitHub.com/Foo/Bar.git/` and `git@github.com:foo/bar` (the same id). `install.sh --uninstall claude` run twice (the second said `nothing to remove`, exit 0). None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 149. Audit note: forty-seventh pass that found no defect (no change)
-- What was tried on 2026-12-06: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `install.sh --dry-run` with `HOME` unset (one plain error) and with a relative `HOME` (a dry run, nothing written). `install.sh --ref` with a value holding `;touch pwned` (passed to git as one name, no file created), an empty value (plain error) and `../x` (git refused it). `--uninstall` on a read-only `settings.json` (the skill and hook entry were removed, exit 0). `stats.sh` on a `recall.md` holding a NUL byte (counted, exit 0). None is a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 150. Audit note: forty-eighth pass that found no defect (no change)
-- What was tried on 2026-12-06: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `check-due.sh` with a CRLF `profile.md` that sets `manual_only` (quiet, exit 0); `reschedule.sh` with no, one and non-numeric arguments (one usage line each); `check-persona.sh` with no argument and an empty name (plain errors); `hash-source.sh` with a directory, a missing file, no argument and a symbolic link (plain errors, or a digest of the link target); `derive-repo-id.sh --doc` with a file and a directory; `stats.sh` on a file (plain error); `hash-answer.sh` with an empty-marker answer (refused). All behaved as documented.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 151. Audit note: forty-ninth pass that found no defect (no change)
-- What was tried on 2026-12-06: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `check-due.sh` with `next_due_at` set to `2020-02-30T00:00:00Z`, `2020-01-01T24:00:00Z`, `2020-01-01T00:00:60Z` and `2020-13-01T00:00:00Z` (all quiet, exit 0), with a valid past date as a control (it nudged). Read the recall queue loop and `iso_to_epoch` for overflow and octal cases: none found. The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 152. Audit note: fiftieth pass that found no defect (no change)
-- What was tried on 2026-12-06: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `install.sh claude` and `--uninstall claude` on six `settings.json` files of the wrong shape (`{"hooks":null}`, `{"hooks":[]}`, `UserPromptSubmit` null or a string, `hooks` null inside an entry, and a top-level `[]`). Each left the file byte-identical, printed the manual-registration note, and exited 0 on both commands. The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 153. Audit note: fifty-first pass that found no defect (no change)
-- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `check-due.sh` with a random binary `profile.md`, a directory in place of `profile.md` and an unreadable `profile.md` (all quiet, exit 0; the unreadable case ran as root, so it proves little). `reschedule.sh` with a padded stage `08`, a padded importance `03`, a negative stage, upper case quality and boolean, a 20 digit stage, and importance 0 and 6 (one usage line each). A list `1,,3` is read as `1 3`, which matches the documented "commas, spaces, or both". The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 154. Audit note: fifty-second pass that found no defect (no change)
-- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (16 of 16); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `check-due.sh` and `stats.sh` with `SAVE_POINT_HOME` set to a path with a space (quiet and exit 0 for the hook; the usage line for `stats.sh` with no argument). Read the MCP catalog directory walk: it uses `Dirent.isFile()`, which is false for a symbolic link, so a link inside the skill folder that points outside it is not served. The existing startup tests cover a linked skill root and a linked `SKILL.md` only, and no test covers a link inside the folder. That is a missing test, not a defect.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
 
 ### 155. Test that symbolic links inside the skill folder are not served
 - What to change: add a test in `mcp-server/test/errors.test.ts`. A link to a file and a link to a folder, both pointing outside the skill folder, must not be listed or read. The catalog already skips them because `listFiles` keeps only real files, but no test covered it (found in the fifty-second audit). No source changed.
@@ -927,41 +663,11 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `cd mcp-server && npm test` runs 17 tests. With `isSymbolicLink()` added to the file check in `skill-catalog.ts`, the new test fails (16 of 17).
 - Size: small. Status: done (dev, see CHANGELOG). The test skips itself if the system refuses to create links.
 
-### 156. Audit note: fifty-third pass that found no defect (no change)
-- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0). New probes: `check-due.sh` with 3 MB on stdin, with stdin closed, and with a JSON prompt payload (exit 0 and quiet each time); `hash-answer.sh` with CRLF input (digest printed) and empty input (refused, exit 1).
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 157. Audit note: fifty-fourth pass that found no defect (no change)
-- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: a clean temp HOME install for `claude`, `codex` and `goose` in turn (each printed its version, all 7 scripts present and executable in each copy, hook registered for Claude only); every file path named in `SKILL.md`, `features/` and `reference/` exists. The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 158. Audit note: fifty-fifth pass that found no defect (no change)
-- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes in a clean temp HOME: `check-due.sh` under `sh` with empty stdin, with an unreadable `~/.save-point`, and with `~/.save-point` as a plain file (exit 0 and quiet each time); uninstall run twice (second says `nothing to remove`, exit 0); `install.sh --ref` with a name that does not exist (exit 1, nothing left in HOME, no repo changes). The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 159. Audit note: fifty-sixth pass that found no defect (no change)
-- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 19 `scripts/test-*.sh` run with `bash` (19 of 19 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `derive-repo-id.sh` on 13 remote forms. HTTPS, `git@` and `ssh://` forms of one repository, with mixed case, a `.git` suffix, a trailing slash, embedded credentials and ports 22 and 443, all gave `github.com/acme/widget` and one id. A remote named only `upstream` and a subfolder of a repository gave the same id. A nested GitLab path, a `file://` URL and a plain path each gave their own stable id. The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 160. Test scripts must run on macOS sed
 - What to change: `scripts/test-check-plugin.sh` and `scripts/test-check-requirements.sh` used `sed -i` with no suffix and the GNU-only address `0,/re/`. BSD sed on macOS reads the next argument after `-i` as a suffix, so these tests break there. They now use a `sedi <expr> <file>` helper (sed to a temp file, then mv). `scripts/check-test-sed.sh` fails CI if a script under `scripts/` calls `sed -i` or `0,/re/`. Found in a fresh audit by grepping for GNU-only calls outside the shipped scripts (item 70 covered only those).
 - Who benefits: a contributor on a Mac, who could not run these two test scripts before sending a change.
 - How to verify: `sh scripts/test-check-test-sed.sh` runs 7 checks. `check-test-sed.sh` fails on the old two test files. Not run: on a Mac (none here), so macOS behavior is by reading, not observed.
 - Size: small. Status: done (dev, see CHANGELOG). `ci.yml` still has one `sed -i` in a CI step, which runs on ubuntu only.
-
-### 161. Audit note: fifty-seventh pass that found no defect (no change)
-- What was tried on 2026-12-07: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0). New probes: `install.sh claude` into five HOME paths holding a single quote, double quote, `$`, `&` and backslash. Install and uninstall exited 0 each time. The registered hook command uses `"$HOME/..."`, so the path is never pasted into the command text. Where the probe could read the settings file the command ran with exit 0. (The quote and backslash cases broke my own Python probe, not the installer, so those two were not read back.) `reschedule.sh` with eight wrong argument lists (none, one, three, negative, swapped, a date, a 20 digit stage) printed the usage lines each time. The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
 
 ### 162. Plugin validator passes with one warning (owner call, no change)
 - What was tried on 2026-12-08: `claude plugin validate .` on dev: passed with 1 warning, `ICON_MISSING` (no square PNG, 512 to 2048 px, under 2 MB). The hooks file and manifest parse and pass. `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and every `scripts/check-*.sh` (exit 0). The real `~/.save-point` was not touched.
@@ -970,76 +676,16 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the owner, if the plugin is listed in a directory. Verify: `claude plugin validate .` reports no warning once an icon exists.
 - Size: small. Status: blocked on the owner (Needs the owner 17).
 
-### 163. Audit note: fifty-ninth pass that found no defect (no change)
-- What was tried on 2026-12-08: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0). New probes: `reschedule.sh` with 16 odd argument lists (padded or negative stage, wrong case for quality and assisted flag, padded importance, an extra argument, empty, doubled, padded, hex, exponent and signed interval lists). Each gave the usage lines or a plain `invalid intervals` reason, or a valid result. `install.sh claude` over a `settings.json` that held other hooks and extra keys (kept), `--uninstall codex` with nothing installed (`nothing to remove`), and a `settings.json` that held `[]` (left untouched with a manual-hook note). The real `~/.save-point` did not exist before or after.
-- Not tried: macOS, or a read-only `settings.json` as a non-root user (this run is root, so the mode does not block writes). Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 164. Audit note: sixtieth pass that found no defect (no change)
-- What was tried on 2026-12-08: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and every `scripts/check-*.sh` (exit 0). New probe: `check-due.sh` with four `next_due_at` values around the clock time of the run (03:51 UTC): `+05:00` that is 04:00 UTC (quiet), `-05:00` that is 05:00 UTC (quiet), a `Z` value in the past (nudge), year 2999 (quiet). Offsets were read as the instants they name. Exit 0 each time. The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 165. Audit note: sixty-first pass that found no defect (no change)
-- What was tried on 2026-12-08: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `hash-answer.sh` on LF, CRLF, padded, tab and empty answers (LF and CRLF gave one digest, padding and tabs gave their own, empty exits 1, stdin matches a file). `reschedule.sh` on seven stage and quality cases, including stage 7 on the default list, an importance 5 cap with a two entry list, and superseded. Each result matched the rules in the script header. The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 166. Audit note: sixty-second pass that found no defect (no change)
-- What was tried on 2026-12-08: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and every `scripts/check-*.sh` (exit 0). New probes: `install.sh --dry-run claude` with a relative `HOME` (named relative paths, wrote nothing, exit 0). `check-due.sh` with a CRLF `profile.md` that set `manual_only` and no repositories (silent, exit 0; this does not show the CRLF value was read, since no repository was due). The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 167. Audit note: sixty-third pass that found no defect (no change)
-- What was tried on 2026-12-08: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and every `scripts/check-*.sh` (12 of 12 exit 0). New probe: `derive-repo-id.sh` on a repository whose remote was `https://user:tok@github.com/Octo/API.git`, then `git@github.com:Octo/API.git`. Both gave `github.com/octo/api` and the same hash, so the credentials never reach the id. The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 168. Audit note: sixty-fourth pass that found no defect (no change)
-- What was tried on 2026-12-08: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0). New probes: `check-persona.sh` with `customer`, bare `custom`, a doubled space, a leading `--` and an empty argument (each gave the plain refusal or the cleaned value, never a crash). `stats.sh` on a `savepoint.md` and `recall.md` with no trailing newline (no error, exit 0). The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
 ### 169. Recall hook must not clean names it never shows
 - What to change: with many repositories due, `check-due.sh` ran the name cleaning pipeline (`tr`, `iconv`, `sed`) for every due repository, though the nudge shows only the first 5 names. It now cleans a name only while fewer than 5 are collected. The count and the nudge text are unchanged. Found in a fresh audit by timing the hook with 1500 due repositories (12.5 s per prompt). At 500 it went from 4.4 s to 2.2 s here. The rest of the cost is the date check each due repository still needs.
 - Who benefits: a consultant or team member with many repositories due, who pays this delay on every prompt.
 - How to verify: `sh scripts/test-reschedule.sh` runs a stub `iconv` that counts calls. 60 due repositories give 5 calls, and the nudge is the same. On the old script the check fails with `name cleaning ran 60 times`. Skipped when `iconv` is missing.
 - Size: small. Status: done (dev, see CHANGELOG). Not done: the date check per due repository, which keeps the rule that a bad date is not counted.
 
-### 170. Audit note: sixty-fifth pass that found no defect (no change)
-- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and every `scripts/check-*.sh` (12 of 12 exit 0). New probes: `derive-repo-id.sh` on eight remote forms (ssh with a port, trailing slash, mixed case host, scp style with a subgroup, `file://`, a plain path, a relative path). Each gave a stable id; the ssh port form and the https form gave the same id on purpose. A remote with a `?x=1` query keeps the query in the id, which no real host produces, so no change. `check-due.sh` and `stats.sh` with a state root and a repository folder that both hold a space (nudge printed, counts printed, exit 0). The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. A `hash-source.sh` call with a snapshot path I guessed wrong gave a plain `not a file` error, which says my argument order was off, not that the script is.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 171. Audit note: sixty-sixth pass that found no defect (no change)
-- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17), and `npm audit` (0 vulnerabilities). All 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0). New probes: `install.sh claude` into a HOME that did not exist yet and into a read-only HOME (both installed; the second succeeded only because this sandbox runs as root, so it proves nothing about a real read-only HOME). `hash-source.sh` with a missing path, a directory and no arguments, and `check-persona.sh` with a missing path (each gave one plain line). The real `~/.save-point` was not touched.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 172. Audit note: sixty-seventh pass that found no defect (no change)
-- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` (20 of 20 exit 0) and all 12 `scripts/check-*.sh` (12 of 12 exit 0), run with `sh`. New probes: `install.sh claude` against a `settings.json` holding an empty `UserPromptSubmit` list (hook added, then removed on uninstall, file left as `{}`), a `UserPromptSubmit` that is a string, and a top level `[]` (the last two were left byte for byte unchanged with the manual-registration note, exit 0). `check-due.sh` with a tab after the colon and an indented key in `profile.md` (quiet, exit 0; the state root held no due repositories, so this shows no crash, not that the opt-out is read). The real `~/.save-point` was not touched.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 173. Audit note: sixty-eighth pass that found no defect (no change)
-- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` (20 of 20 exit 0) and all 12 `scripts/check-*.sh` (12 of 12 exit 0), run with `sh`. New probes: `install.sh claude` with `HOME` set to a path with a trailing slash and to `.` (both installed, exit 0). Uninstall run twice (second run said `nothing to remove`, exit 0). `check-due.sh` on a `profile.md` with CRLF line endings and `manual_only` (quiet, exit 0; the state root held no due repositories, so this shows no crash, not that the opt-out is read). The real `~/.save-point` was not touched.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
-- Who benefits: the next maintainer. Verify: not applicable.
-- Size: small. Status: done.
-
-### 174. Audit note: sixty-ninth pass that found no defect (no change)
-- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` (20 of 20 exit 0) and all 12 `scripts/check-*.sh` (12 of 12 exit 0), run with `sh`. New probes: `reschedule.sh` at the interval limits (`1,3650` at stage 7 with importance 5, `3649, 3650`, eight entries, a repeated entry), each gave a date or the plain refusal. `hash-answer.sh` on CRLF input, a file and stdin gave one digest; trailing spaces on a line are kept, as the script header says. The built MCP server over stdio with a real `initialize`, then `load_skill` with a null name, with an extra argument, and an unknown tool: a validation error, a normal reply, and a `-32602` error. The real `~/.save-point` did not exist before or after.
-- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
-- Who benefits: the next maintainer. Verify: not applicable.
+### 175. Keep the roadmap to work that is still to do
+- What to change: 64 of the 174 items were audit passes that found no defect, about 60 KB of a 170 KB file. They hid the real items from a new reader. They now live in `docs/audit-log.md`. Future no-defect passes go there.
+- Who benefits: the owner and any engineer who opens the roadmap to see what is left.
+- How to verify: `grep -c '^### .*Audit note' ROADMAP.md` gives 0, and `docs/audit-log.md` holds 64 headings. The link check passes.
 - Size: small. Status: done.
 
 ## Needs the owner

@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 175: moved the 64 audit notes that found no defect from `ROADMAP.md` into `docs/audit-log.md`. The roadmap went from 170 KB to 110 KB. No item text was edited. Docs only.
 - Roadmap item 172: a sixty-seventh audit pass found no defect. Docs only.
 - Roadmap item 169: the recall hook no longer cleans repository names it will not show. With 500 due repositories the hook took 2.2 s instead of 4.4 s on the test machine. The nudge text is unchanged. 1 new check in `scripts/test-reschedule.sh`.
 - Roadmap item 167: a sixty-third audit pass found no defect. Docs only.
