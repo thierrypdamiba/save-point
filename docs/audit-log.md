@@ -383,3 +383,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 179. Audit note: seventy-third pass that found no defect (no change)
+- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` (32 of 32 exit 0), run with `sh`. New probes with a temp HOME: `install.sh claude` when `~/.claude/settings.json` is a directory (exit 0, skill installed, one plain note to register the hook by hand, no crash), and when it is a read-only file (the run is root, so the mode did not bite; the install and hook registration worked). The real `~/.save-point` did not exist before or after.
+- Not tried: macOS, and a read-only settings file as a non-root user. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
