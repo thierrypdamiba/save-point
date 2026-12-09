@@ -145,9 +145,12 @@ for f in "$root"/repositories/*/recall.md; do
   [ "$digits" -le "1$now_digits" ] || continue
   next=$(iso_to_epoch "$raw")
   [ "$next" -gt 0 ] && [ "$next" -le "$now" ] || continue
-  name=$(setting "$f" repository_name | tr -d '\000-\037\177' | utf8_clean | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')
   # Name at most 5 repositories. Every prompt carries this line, so a long list costs tokens each time.
-  [ "$due_count" -ge 5 ] || due_names="$due_names${due_names:+, }${name:-unknown}"
+  # Past 5 the name is never shown, so skip the pipeline that cleans it.
+  if [ "$due_count" -lt 5 ]; then
+    name=$(setting "$f" repository_name | tr -d '\000-\037\177' | utf8_clean | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')
+    due_names="$due_names${due_names:+, }${name:-unknown}"
+  fi
   due_count=$((due_count + 1))
 done
 [ "$due_count" -gt 0 ] || exit 0

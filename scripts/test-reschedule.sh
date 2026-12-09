@@ -280,6 +280,20 @@ done
 out=$(cd_run) || { echo "FAIL hook exit with 60 due repositories"; exit 1; }
 case "$out" in *'60 repository/ies ('*', and 55 more)'*) ;; *) echo "FAIL many-repository nudge: $out"; exit 1 ;; esac
 [ "${#out}" -lt 600 ] || { echo "FAIL many-repository nudge is ${#out} bytes"; exit 1; }
+# Past 5 due repositories the names are never shown, so the name cleaning must not run for them.
+# A stub iconv counts calls: 60 due repositories may start it for the 5 named ones only.
+if command -v iconv >/dev/null 2>&1; then
+  shim=$(mktemp -d); real_iconv=$(command -v iconv)
+  printf '#!/bin/sh\necho x >> "%s/count"\nexec "%s" "$@"\n' "$shim" "$real_iconv" > "$shim/iconv"
+  chmod +x "$shim/iconv"
+  out=$(PATH="$shim:$PATH" cd_run) || { echo "FAIL hook exit with stub iconv"; exit 1; }
+  calls=$(wc -l < "$shim/count" | tr -d ' ')
+  rm -rf "$shim"
+  [ "$calls" -le 5 ] || { echo "FAIL name cleaning ran $calls times for 60 due repositories"; exit 1; }
+  case "$out" in *'60 repository/ies ('*', and 55 more)'*) echo "hook cost: 60 due repositories clean $calls names" ;; *) echo "FAIL nudge changed under stub iconv: $out"; exit 1 ;; esac
+else
+  echo "skip hook cost check: no iconv"
+fi
 rm -rf "$S/repositories"/r*
 n=1
 while [ "$n" -le 5 ]; do

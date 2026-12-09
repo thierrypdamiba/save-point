@@ -1006,6 +1006,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 169. Recall hook must not clean names it never shows
+- What to change: with many repositories due, `check-due.sh` ran the name cleaning pipeline (`tr`, `iconv`, `sed`) for every due repository, though the nudge shows only the first 5 names. It now cleans a name only while fewer than 5 are collected. The count and the nudge text are unchanged. Found in a fresh audit by timing the hook with 1500 due repositories (12.5 s per prompt). At 500 it went from 4.4 s to 2.2 s here. The rest of the cost is the date check each due repository still needs.
+- Who benefits: a consultant or team member with many repositories due, who pays this delay on every prompt.
+- How to verify: `sh scripts/test-reschedule.sh` runs a stub `iconv` that counts calls. 60 due repositories give 5 calls, and the nudge is the same. On the old script the check fails with `name cleaning ran 60 times`. Skipped when `iconv` is missing.
+- Size: small. Status: done (dev, see CHANGELOG). Not done: the date check per due repository, which keeps the rule that a bad date is not counted.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
