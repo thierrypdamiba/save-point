@@ -24,6 +24,7 @@ Promotion is a pull request from `dev` into `main`, opened and merged by the own
 ## Files that track the work
 
 - `ROADMAP.md`: what to do next, in priority order, plus a "Needs the owner" list for decisions only the owner can make.
+- `docs/audit-log.md`: audit passes that found no defect. Do not put them in `ROADMAP.md`.
 - `CHANGELOG.md`: what changed, newest first, with an "Unreleased" section for what is on `dev` and not yet on `main`.
 
 ## The research study
