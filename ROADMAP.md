@@ -1024,6 +1024,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 172. Audit note: sixty-seventh pass that found no defect (no change)
+- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` (20 of 20 exit 0) and all 12 `scripts/check-*.sh` (12 of 12 exit 0), run with `sh`. New probes: `install.sh claude` against a `settings.json` holding an empty `UserPromptSubmit` list (hook added, then removed on uninstall, file left as `{}`), a `UserPromptSubmit` that is a string, and a top level `[]` (the last two were left byte for byte unchanged with the manual-registration note, exit 0). `check-due.sh` with a tab after the colon and an indented key in `profile.md` (quiet, exit 0; the state root held no due repositories, so this shows no crash, not that the opt-out is read). The real `~/.save-point` was not touched.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
