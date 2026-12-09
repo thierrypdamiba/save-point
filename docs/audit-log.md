@@ -370,3 +370,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. The per-script test files and the CI shell steps were not re-run as a whole this pass. Evals not run: no scenario relates to this note, and a full run costs model calls.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 177. Audit note: seventy-first pass that found no defect (no change)
+- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` (20 of 20 exit 0) and all 12 `scripts/check-*.sh` (12 of 12 exit 0), run with `sh`. New probes: `reschedule.sh` with `07`, `TRUE`, `Solid`, `-1`, a leading-zero importance and an empty interval list (all refused with the usage line or a reason), and interval lists `1,,3`, `1,2,` and `,1,2` (accepted as `1, 3`, `1, 2`, `1, 2`). Empty fields between commas are read as extra separators, not as entries, and the documented grammar is "commas, spaces, or both", so no entry is dropped or guessed. Bad paths and empty arguments to `hash-source.sh`, `hash-answer.sh`, `stats.sh`, `check-persona.sh` and `derive-repo-id.sh` gave one plain line each.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.

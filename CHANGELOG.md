@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 177: a seventy-first audit pass found no defect. Docs only.
 - Roadmap item 175: moved the 64 audit notes that found no defect from `ROADMAP.md` into `docs/audit-log.md`. The roadmap went from 170 KB to 110 KB. No item text was edited. Docs only.
 - Roadmap item 176: a seventieth audit pass found no defect. Docs only.
 - Roadmap item 172: a sixty-seventh audit pass found no defect. Docs only.
