@@ -376,3 +376,10 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 178. Audit note: seventy-second pass that found no defect (no change)
+- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` (32 of 32 exit 0), run with `sh`. New probes: `derive-repo-id.sh` with six remote spellings of one repository (scp style, https, https with a token, ssh URL, trailing slash, mixed case host): one id. Remotes with a port (ssh and https) give the same id as the portless form, a `file://` URL and a plain path give one id, a relative path gives its own id. `hash-source.sh` on a path with spaces (digest and path printed, exit 0).
+- Noted, not changed: `hash-source.sh` prints a path that holds a newline across two lines, so a line reader would split it. No caller produces such a path, and refusing it would change output, so it is left alone.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
