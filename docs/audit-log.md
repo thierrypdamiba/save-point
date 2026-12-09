@@ -401,3 +401,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. The `scripts/test-*.sh` and `scripts/check-*.sh` suites were not run in this pass, so CI is the only check of them here. Evals not run: no scenario relates to this note, and a full run costs model calls.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 182. Audit note: seventy-sixth pass that found no defect (no change)
+- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17), and `npm audit` (0 vulnerabilities). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` (32 of 32 exit 0), run with `sh`. New angle: two runs at once. `reschedule.sh` only computes and prints; it opens no file, so two runs cannot corrupt state. The model writes `recall.md` and `profile.md`, which no script guards. That is a property of the skill, not a script defect, and no scenario can fail on it today.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
