@@ -1036,6 +1036,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 174. Audit note: sixty-ninth pass that found no defect (no change)
+- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` (20 of 20 exit 0) and all 12 `scripts/check-*.sh` (12 of 12 exit 0), run with `sh`. New probes: `reschedule.sh` at the interval limits (`1,3650` at stage 7 with importance 5, `3649, 3650`, eight entries, a repeated entry), each gave a date or the plain refusal. `hash-answer.sh` on CRLF input, a file and stdin gave one digest; trailing spaces on a line are kept, as the script header says. The built MCP server over stdio with a real `initialize`, then `load_skill` with a null name, with an extra argument, and an unknown tool: a validation error, a normal reply, and a `-32602` error. The real `~/.save-point` did not exist before or after.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
