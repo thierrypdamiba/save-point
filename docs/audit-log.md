@@ -364,3 +364,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+
+### 176. Audit note: seventieth pass that found no defect (no change)
+- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). New probes: `stats.sh` on a state folder holding only a one line `recall.md`, on a missing folder (plain `not a directory` error, exit 1), and on a `savepoint.md` with NUL and invalid UTF-8 bytes (all counts 0, exit 0). `check-due.sh` and `stats.sh` with no input. `hash-answer.sh` on an empty file and on newline-only stdin (both refuse with `no answer text to hash`). `derive-repo-id.sh` on a missing path and a plain folder (plain refusal naming `--doc`). `reschedule.sh` with no arguments (usage). `check-persona.sh` with no arguments (usage). Each ran against a temp HOME. The real `~/.save-point` was not touched.
+- Not tried: macOS. The per-script test files and the CI shell steps were not re-run as a whole this pass. Evals not run: no scenario relates to this note, and a full run costs model calls.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
