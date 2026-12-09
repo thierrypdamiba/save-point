@@ -1018,6 +1018,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+### 171. Audit note: sixty-sixth pass that found no defect (no change)
+- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17), and `npm audit` (0 vulnerabilities). All 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0). New probes: `install.sh claude` into a HOME that did not exist yet and into a read-only HOME (both installed; the second succeeded only because this sandbox runs as root, so it proves nothing about a real read-only HOME). `hash-source.sh` with a missing path, a directory and no arguments, and `check-persona.sh` with a missing path (each gave one plain line). The real `~/.save-point` was not touched.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
