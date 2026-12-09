@@ -389,3 +389,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS, and a read-only settings file as a non-root user. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 180. Audit note: seventy-fourth pass that found no defect (no change)
+- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` (32 of 32 exit 0), run with `sh`. `sh -n` on `install.sh` and all 7 skill scripts (0 errors). New probes: `reschedule.sh` with no arguments, three words, an unknown flag and `-` (usage text, exit 1 each time); stage 08 and importance 03 (refused with usage, exit 1); stage 7 with a 3 entry list (clamped to stage 2, due in 7 days); `check-persona.sh` with no argument, an empty name and two words (one plain error each).
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
