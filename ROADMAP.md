@@ -1012,6 +1012,12 @@ Audit date: 2026-11-26 (first audit). Items 13 to 16 added by the run 13 audit. 
 - How to verify: `sh scripts/test-reschedule.sh` runs a stub `iconv` that counts calls. 60 due repositories give 5 calls, and the nudge is the same. On the old script the check fails with `name cleaning ran 60 times`. Skipped when `iconv` is missing.
 - Size: small. Status: done (dev, see CHANGELOG). Not done: the date check per due repository, which keeps the rule that a bad date is not counted.
 
+### 170. Audit note: sixty-fifth pass that found no defect (no change)
+- What was tried on 2026-12-09: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17); all 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and every `scripts/check-*.sh` (12 of 12 exit 0). New probes: `derive-repo-id.sh` on eight remote forms (ssh with a port, trailing slash, mixed case host, scp style with a subgroup, `file://`, a plain path, a relative path). Each gave a stable id; the ssh port form and the https form gave the same id on purpose. A remote with a `?x=1` query keeps the query in the id, which no real host produces, so no change. `check-due.sh` and `stats.sh` with a state root and a repository folder that both hold a space (nudge printed, counts printed, exit 0). The real `~/.save-point` did not exist before or after.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. A `hash-source.sh` call with a snapshot path I guessed wrong gave a plain `not a file` error, which says my argument order was off, not that the script is.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
