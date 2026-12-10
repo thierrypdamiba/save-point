@@ -509,3 +509,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 200. Audit note: ninety-fourth pass that found no defect (no change)
+- What was tried on 2026-12-10: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` run with `sh` (32 of 32 exit 0). New angle: the MCP server on stdio fed bad input after a good `initialize`: a line that is not JSON, an unknown method, and `load_skill` with the name `../x`. The bad line was ignored, the unknown method got `Method not found` (-32601), and `load_skill` got a validation error that names the one allowed value. The server stayed up and exited 0 when stdin closed (1 session, 3 bad inputs, all as expected).
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
