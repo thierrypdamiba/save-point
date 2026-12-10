@@ -461,3 +461,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 192. Audit note: eighty-sixth pass that found no defect (no change)
+- What was tried on 2026-12-10: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` (32 of 32 exit 0), run with `sh`. New angle: the installer when `~/.claude` is a symbolic link to another folder, and when `~/.claude` is a plain file, in a temporary `HOME`. With the link, install wrote the skill and `settings.json` through it, and uninstall removed both and left the other files. With a file, the installer printed its mkdir and cp errors, said the existing install was left as it was, and exited 1. A read-only skills folder was not tested, because this run is root and the check would pass for the wrong reason.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
