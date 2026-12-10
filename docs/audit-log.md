@@ -517,7 +517,7 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Size: small. Status: done.
 
 ### 201. Audit note: ninety-fifth pass that found no defect (no change)
-- What was tried on 2026-12-10: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and the 12 `scripts/check-*.sh` (the 12 `scripts/check-*.sh` and the 8 other test scripts passed; `check-persona.sh` run with no arguments exits nonzero, as it needs a persona argument). New angle: `install.sh codex`, `goose` and `all` in a clean temp HOME, then `all` again, then `--uninstall all`. Each install exited 0 and printed version 0.12.0. The rerun said `replacing existing install` and exited 0. The uninstall removed both folders and left 0 files in HOME.
+- What was tried on 2026-12-10: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and the 12 `scripts/check-*.sh` (the repository checks exit 0; `save-point/scripts/check-persona.sh` is not a test and exits nonzero with no argument). New angle: `install.sh codex`, `goose` and `all` in a clean temp HOME, then `all` again, then `--uninstall all`. Each install exited 0 and printed version 0.12.0. The rerun said `replacing existing install` and exited 0. The uninstall removed both folders and left 0 files in HOME.
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
