@@ -425,3 +425,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 186. Audit note: eightieth pass that found no defect (no change)
+- What was tried on 2026-12-10: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` (32 of 32 exit 0), run with `sh`. New angle: bad arguments to the skill scripts in a clean `HOME`. `reschedule.sh` with no argument, a word, `-1`, `0`, a 20 digit number, an extra argument and `--help` (all exit 1 with one usage line). `hash-answer.sh` with no input, `--`, a missing path and a real file (plain errors, then a digest). `stats.sh` with no argument (usage line). Only `check-due.sh` answers `--help` with exit 0. The other scripts treat it as a bad path and exit 1. These scripts are called by the agent, not typed by people, so this is not worth a change.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
