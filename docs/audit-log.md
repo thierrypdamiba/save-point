@@ -419,3 +419,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 185. Audit note: seventy-ninth pass that found no defect (no change)
+- What was tried on 2026-12-10: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` (32 of 32 exit 0), run with `sh`. New angle: odd file types for state files. `check-due.sh` with `scheduler.md` as a symbolic link to `/dev/zero` and as a directory (both exit 0 within 5 seconds, no output). `stats.sh` on a repository folder with no entries (exit 0, all counts 0).
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
