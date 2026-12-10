@@ -407,3 +407,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 183. Audit note: seventy-seventh pass that found no defect (no change)
+- What was tried on 2026-12-10: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` (32 of 32 exit 0), run with `sh`. New angle: odd `settings.json` shapes for `install.sh claude` in a clean `HOME`: a string where the hook list belongs, a top-level array, and a `hooks` entry that is a string. In all three the installer left the file byte-identical, printed the manual-registration note, and exited 0. Uninstall on the third also left it alone and kept `~/.save-point`. Also ran `check-due.sh` with a 3 MB random `profile.md` and `scheduler.md` and with a short binary `profile.md`: no output, exit 0, 0.04 s.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
