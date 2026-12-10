@@ -467,3 +467,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 193. Audit note: eighty-seventh pass that found no defect (no change)
+- What was tried on 2026-12-10: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` (32 of 32 exit 0), run with `sh`. New angle: `reschedule.sh` under four timezones (`UTC`, `Pacific/Kiritimati`, `America/St_Johns`, `Asia/Kolkata`). All four printed the same stage and the same due date, 7 days ahead in UTC. The script adds days to the epoch time and formats with `date -u`, so the zone does not enter. Daylight saving transitions were not simulated, since the code has no local-time step to affect.
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
