@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 96: s22 was rerun three times, 3 of 3 passed. Docs only.
 - Roadmap item 182: a seventy-sixth audit pass found no defect. Docs only.
 - Roadmap item 178: a seventy-second audit pass found no defect. Docs only.
 - Roadmap item 177: a seventy-first audit pass found no defect. Docs only.
