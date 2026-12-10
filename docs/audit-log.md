@@ -473,3 +473,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 194. Audit note: eighty-eighth pass that found no defect (no change)
+- What was tried on 2026-12-10: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` (32 of 32 exit 0), run with `sh`. New angle: how long the recall hook takes with many repositories. With 500 repository folders and none due, one run of `check-due.sh` took about 1.0 s. With one of them due it took about 0.9 s and printed valid nudge JSON. That is roughly 2 ms per repository. A person with a few dozen repositories sees well under 0.1 s per prompt, so no item was opened. A team that keeps hundreds of repositories in one state folder would feel it; if that use is reported, an index file would be the fix, which is a state format change for the owner (Needs the owner).
+- Not tried: macOS, and timing on slow disks. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
