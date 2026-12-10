@@ -437,3 +437,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 188. Audit note: eighty-second pass that found no defect (no change)
+- What was tried on 2026-12-10: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and every `scripts/check-*.sh` (exit 0). New angle: file names and line endings for the digest scripts, in a temp `HOME`. `hash-source.sh` with a name that holds a newline and a name with a space: both hashed, exit 0. `--snapshot` wrote one mode 0600 file in a mode 0700 folder, named by its digest. `hash-answer.sh` gave the same digest for `hello world` with CRLF and with LF. `stats.sh` on an empty `recall.md`: all counts 0, exit 0.
+- Not tried: macOS. Evals not run: a `claude` command exists here, but no scenario relates to this note and a full run costs model calls. The CI shell steps were not run as a whole; the scripts they call were. `shellcheck` is not installed here.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
