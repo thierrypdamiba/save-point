@@ -479,3 +479,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS, and timing on slow disks. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 195. Audit note: eighty-ninth pass that found no defect (no change)
+- What was tried on 2026-12-10: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` (32 of 32 exit 0), run with `sh`. New angle: `stats.sh` on an empty repository folder with an empty `recall.md`, and on a path that is a file. The folder printed zero counts and exited 0. The file printed `error: not a directory` and exited 1 (2 of 2 as expected).
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
