@@ -497,3 +497,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 198. Audit note: ninety-second pass that found no defect (no change)
+- What was tried on 2026-12-10: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` (32 of 32 exit 0), run with `sh`. New angles: every relative link in every tracked Markdown file (0 broken), and `install.sh claude` in a temp HOME whose `settings.json` held invalid JSON. The installer left the file byte for byte unchanged, printed a note to register the hook by hand, and exited 0 (1 of 1 as expected).
+- Not tried: macOS. Evals not run: no scenario relates to this note, and a full run costs model calls. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
