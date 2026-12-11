@@ -564,3 +564,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 209. Audit note: one hundred and third pass that found no defect (no change)
+- What was tried on 2026-12-11: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` run with `sh` (32 of 32 exit 0). New angle: the whole install lifecycle as a new user in a throwaway HOME whose path contains a space, with an existing `settings.json` (`{"theme":"dark"}`) and an existing `~/.save-point/repositories/x/savepoint.md`. `install.sh claude` twice (both exit 0, one hook entry, quoted command), the installed `check-due.sh` run with a prompt (exit 0), then `--uninstall claude` (exit 0). After uninstall the `theme` key was kept, the hook entry was gone, and the savepoint file was unchanged. No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
