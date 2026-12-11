@@ -594,3 +594,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 214. Audit note: one hundred and eighth pass that found no defect (no change)
+- What was tried on 2026-12-11: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` run with `sh` (32 of 32 exit 0). New angle: installer failure paths in a throwaway HOME. `--uninstall claude` with nothing installed said `nothing to remove`, exit 0. An unknown host to `--uninstall` named the valid hosts, exit 1. `--ref v9.9.9` (no such tag) printed the clone error, exit 1, and left HOME empty. `--ref v0.9.0 --dry-run` wrote nothing. No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
