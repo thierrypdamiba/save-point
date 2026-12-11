@@ -165,6 +165,8 @@ jobs:
           sh scripts/test-check-digest.sh
       - name: verify script modes
         run: sh scripts/test-check-modes.sh
+      - name: verify Codex agent manifest
+        run: sh scripts/test-check-agent-manifest.sh
       - name: verify scripts avoid GNU-only sed escapes
         run: |
           sh scripts/check-sed-escapes.sh
