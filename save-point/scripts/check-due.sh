@@ -30,8 +30,9 @@ frontmatter() {
     # A fence with trailing spaces or tabs (an editor adds them) is still a fence. Left unread, every
     # setting read as missing and a `manual_only` opt-out was ignored.
     /^---[ \t]*$/ { fence++; next }
-    fence == 1 && index($0, key ":") == 1 {
-      sub(/^[^:]*:[ ]*/, ""); sub(/[ \t]+$/, ""); print; exit
+    # YAML allows spaces before the colon (`daily_limit : 0`). Left unread, that opt-out was ignored.
+    fence == 1 && substr($0, 1, length(key)) == key && substr($0, length(key) + 1) ~ /^[ \t]*:/ {
+      sub(/^[^:]*:[ \t]*/, ""); sub(/[ \t]+$/, ""); print; exit
     }
     fence >= 2 { exit }
   ' "$1"
