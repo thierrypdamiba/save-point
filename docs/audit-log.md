@@ -612,3 +612,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. An unreadable `profile.md` (the run was root, so the file stayed readable). Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 218. Audit note: one hundred and eleventh pass that found no defect (no change)
+- What was tried on 2026-12-11: `mcp-server` `npm ci`, `npm run check` and `npm test` (all subtests ok in the output read; the count line was not captured). All 32 `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (32 of 32 exit 0). New angle: `check-due.sh` with a `profile.md` that has a byte order mark, CRLF line endings and an empty `flow_until` printed nothing and exited 0. `hash-source.sh` given a file named `-x`, with and without `--`, hashed it and exited 0. No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
