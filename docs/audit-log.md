@@ -576,3 +576,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 211. Audit note: one hundred and fifth pass that found no defect (no change)
+- What was tried on 2026-12-11: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` and all 12 `scripts/check-*.sh` run with `sh` (32 of 32 exit 0). New angle: the recall hook and `stats.sh` on broken state. `check-due.sh` with `SAVE_POINT_HOME` set to a missing path, a plain file and an empty string: each exit 0 with no stdout and no stderr. An empty `recall.md`, a one byte `profile.md` and a dangling symlink for `recall.md`: exit 0, no output. `stats.sh` on a folder with an empty `recall.md` printed zero counts and exit 0. No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
