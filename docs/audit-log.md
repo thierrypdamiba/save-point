@@ -534,3 +534,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. The unreadable file case ran as root, so it proves nothing about permissions.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 204. Audit note: ninety-eighth pass that found no defect (no change)
+- What was tried on 2026-12-11: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0). New angle: `reschedule.sh` with nine hand-picked inputs: assisted solid at stage 0, importance 5 at stage 7 (clamped to the 30 day cap), failed at stage 3, a custom list shorter than the stage, a space-separated list, a single 3650 day interval, superseded, a blank list and a list with an empty entry (`1,,2`). Eight exited 0 with stages and dates that fit the rules in the script header. The blank list exited 1 with a plain message. The empty entry in `1,,2` is read as `1,2`, which matches how commas are treated as spaces, so no change was made.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
