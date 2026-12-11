@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 217: a one hundred and tenth audit pass found no defect. Docs only.
 - Roadmap item 216: the recall hook now reads a space or tab before the colon in `profile.md` and `scheduler.md` (`daily_limit : 0`). Before, such an opt-out was ignored and the hook still nudged. Ordinary files behave the same. 5 new checks in `scripts/test-reschedule.sh`.
 - Roadmap item 215: a one hundred and ninth audit pass found no defect. Docs only.
 - Roadmap item 200: a ninety-fourth audit pass found no defect. Docs only.

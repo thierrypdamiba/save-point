@@ -606,3 +606,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 217. Audit note: one hundred and tenth pass that found no defect (no change)
+- What was tried on 2026-12-11: `mcp-server` `npm ci` and `npm run check` (passed). All 32 `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (32 of 32 exit 0). `npm test` was not counted this run because its output was filtered. New angle: odd inputs by hand in a throwaway `SAVE_POINT_HOME`. `reschedule.sh` with tab separated and newline separated intervals gave the stage and a due date that matched the list. `check-due.sh` with `profile.md` as a folder exited 0 and printed nothing. `hash-answer.sh` gave the same digest for CRLF and LF text. `stats.sh` on an empty repository folder printed zeros and exited 0.
+- Not tried: macOS. An unreadable `profile.md` (the run was root, so the file stayed readable). Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
