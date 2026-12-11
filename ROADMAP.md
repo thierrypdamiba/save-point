@@ -688,6 +688,12 @@ Audit passes that found no defect are in `docs/audit-log.md`. Add a new one ther
 - How to verify: `grep -c '^### .*Audit note' ROADMAP.md` gives 0, and `docs/audit-log.md` holds 64 headings. The link check passes.
 - Size: small. Status: done.
 
+### 216. Recall hook must read a space before the colon
+- What to change: `check-due.sh` matched a setting only as `key:` at the start of the line, so `interruption_style : manual_only` or `daily_limit : 0` (valid YAML) read as missing and the hook still nudged. It now accepts spaces or a tab before the colon. A longer key such as `daily_limit_extra` still does not match. Found in a fresh audit by writing hand-edited profiles with a due repository as control.
+- Who benefits: a person or team admin who hand-edits `profile.md` to turn prompts off and writes the colon with a space.
+- How to verify: `sh scripts/test-reschedule.sh`. 5 new checks. The first fails on the old script (`not quiet: space before colon, manual_only`).
+- Size: small. Status: done (dev, see CHANGELOG). The form `key:value` with no space after the colon is still not read; YAML does not read it as a pair either.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

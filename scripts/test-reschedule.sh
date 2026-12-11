@@ -238,6 +238,19 @@ rm -f "$S/scheduler.md"
 printf -- '--- \ninterruption_style: natural_boundaries\n---\n' > "$S/profile.md"
 chk "fence trailing space, natural_boundaries" nudge
 rm -f "$S/profile.md"
+# YAML allows spaces or a tab before the colon. Before the fix these opt-outs were read as missing and
+# the hook still nudged. A key that only starts with the same letters must not match.
+printf -- '---\ninterruption_style : manual_only\n---\n' > "$S/profile.md"
+chk "space before colon, manual_only" quiet
+printf -- '---\ndaily_limit\t:\t0\n---\n' > "$S/profile.md"
+chk "tab around colon, daily_limit 0" quiet
+printf -- '---\nquestions_per_interruption  : 0\r\n---\n' > "$S/profile.md"
+chk "space before colon with CRLF, questions_per_interruption 0" quiet
+printf -- '---\ndaily_limit_extra: 0\n---\n' > "$S/profile.md"
+chk "longer key is not daily_limit" nudge
+printf -- '---\ninterruption_style : natural_boundaries\n---\n' > "$S/profile.md"
+chk "space before colon, natural_boundaries" nudge
+rm -f "$S/profile.md"
 # The hook output must be valid JSON whatever a repository_name holds: quotes, backslashes,
 # angle brackets, UTF-8 and control bytes. A broken line here would reach every prompt.
 if command -v python3 >/dev/null 2>&1; then

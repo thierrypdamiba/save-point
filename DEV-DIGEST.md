@@ -2,7 +2,7 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-12-09 (item 169). Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
+Last updated: 2026-12-11 (item 216). Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
 
 ## Decisions waiting for you
 
@@ -28,7 +28,7 @@ Full list: "Needs the owner" in `ROADMAP.md` (15 items). The ones that matter mo
 
 Recall hook (`check-due.sh`):
 - Stays quiet and exits 0 on odd input: no `HOME`, huge numbers, leading zeros, odd repository names, bad UTF-8 (15, 17, 41, 50).
-- Reads hand-edited values: quotes, trailing notes, byte-order mark, `3H` unit case, ISO timestamps only (30, 43, 45, 60).
+- Reads hand-edited values: quotes, trailing notes, byte-order mark, `3H` unit case, ISO timestamps only (30, 43, 45, 60), space before the colon (216).
 - Opt-outs hold, even if the fence line has a trailing space (86): unknown `interruption_style` stays quiet, unknown `cross_repo_recall` is off, `daily_limit: 0` and `questions_per_interruption: 0` mean no unsolicited prompts (25, 28, 31, 32).
 - Cheaper per prompt with many repositories: 100 repositories 0.64 s to 0.23 s (88), and 500 due repositories 4.4 s to 2.2 s (169). A future `last_prompt_at` no longer mutes it (29). Nudge names at most 5 repositories (49). Works with a space in the path (18). Quotes and notes in `recall.md` names are stripped (48).
 
