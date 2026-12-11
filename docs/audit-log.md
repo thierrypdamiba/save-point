@@ -546,3 +546,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 206. Audit note: one hundredth pass that found no defect (no change)
+- What was tried on 2026-12-11: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0). New angle: `reschedule.sh` with ten malformed argument sets: a leading zero stage (`08`), upper case quality, `False` with a capital, importance 0 and 6, stage -1 and 8, nine intervals, a decreasing list (`7,1`) and a fractional interval (`1.5`). Each printed one plain line (usage or the reason) on stderr. No traceback or shell error appeared. Exit codes were not checked, because they were read through a pipe.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. The 12 `check-*.sh` scripts were not run. `shellcheck` is not installed here.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
