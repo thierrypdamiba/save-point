@@ -694,6 +694,12 @@ Audit passes that found no defect are in `docs/audit-log.md`. Add a new one ther
 - How to verify: `sh scripts/test-reschedule.sh`. 5 new checks. The first fails on the old script (`not quiet: space before colon, manual_only`).
 - Size: small. Status: done (dev, see CHANGELOG). The form `key:value` with no space after the colon is still not read; YAML does not read it as a pair either.
 
+### 219. The Codex agent manifest must be checked in CI
+- What to change: `save-point/agents/openai.yaml` is what Codex reads for the skill name and starter prompt. No check looked at it, so a bad edit (empty field, tab indent, a prompt that no longer names `$save-point`) would ship unnoticed. Added `scripts/check-agent-manifest.sh` and `scripts/test-check-agent-manifest.sh`, run in CI. Found in a fresh audit that listed every tracked config file and asked which ones CI parses.
+- Who benefits: a Codex user, who would see a blank or wrong skill chip, and a maintainer editing the file.
+- How to verify: `sh scripts/test-check-agent-manifest.sh` runs 9 checks. Each of 7 broken copies fails with a message, and the real file passes.
+- Size: small. Status: done (dev, see CHANGELOG). The check reads text with `sed`, so it is not a full YAML parser. Not tested in a real Codex host.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
