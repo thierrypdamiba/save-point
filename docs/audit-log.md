@@ -528,3 +528,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
 
+
+### 203. Audit note: ninety-seventh pass that found no defect (no change)
+- What was tried on 2026-12-11: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0). New angle: the recall hook with a state folder whose path holds a space, a relative `SAVE_POINT_HOME`, a symlinked repository folder, and an unreadable `recall.md`. Each exited 0. The space and relative cases nudged as expected. A symlinked repository folder is counted as a second repository (`2 repository/ies (acme, acme)`). That needs the person to link a folder by hand, so no change was made.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. The unreadable file case ran as root, so it proves nothing about permissions.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
