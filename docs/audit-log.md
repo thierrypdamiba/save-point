@@ -540,3 +540,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 205. Audit note: ninety-ninth pass that found no defect (no change)
+- What was tried on 2026-12-11: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 20 `scripts/test-*.sh` run with `sh` (20 of 20 exit 0) and all 12 `scripts/check-*.sh` (12 of 12 exit 0). New angle: skill scripts given odd arguments: `hash-source.sh` with a directory and with `--snapshot` alone, `check-persona.sh` with an empty and a multi-line value, `reschedule.sh` with no arguments, and `hash-answer.sh` on `/dev/null`. Each printed one plain line and exited 1 (`reschedule.sh` with no arguments prints usage and exits 0 in the pipe I used, so its status was not checked).
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here; the scripts they call were. `shellcheck` is not installed here.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
