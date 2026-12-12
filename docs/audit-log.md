@@ -726,3 +726,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (probes used a throwaway HOME).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and thirtieth pass that found no defect (no change)
+- What was tried on 2026-12-12: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: the recall hook run with `{}`, empty input, and non-JSON input on stdin, in a throwaway HOME with an empty state folder. Each printed nothing and exited 0, so the hook stays quiet and fails open. No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (probes used a throwaway HOME).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
