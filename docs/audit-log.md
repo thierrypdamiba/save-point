@@ -648,3 +648,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and seventeenth pass that found no defect (no change)
+- What was tried on 2026-12-12: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (0 failed). New angle: `hash-source.sh` and `derive-repo-id.sh --doc` given file names with a space, a leading dash, an embedded newline, a duplicate, an empty file and random binary, plus `--snapshot` with a trailing slash and a nested new folder. Digests were right, snapshot files were named by digest with mode 0600 in a 0700 folder, and every exit was 0. One note: a file name with a newline prints across two lines, since the output is line based. No honest workflow makes such a name, so no change.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (probes used a throwaway HOME).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
