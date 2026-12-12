@@ -630,3 +630,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 222. Audit note: one hundred and fourteenth pass that found no defect (no change)
+- What was tried on 2026-12-12: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (none failed). New angle: `install.sh claude` and `install.sh --uninstall claude` against five unusable `settings.json` files in a throwaway HOME: truncated JSON, a top level array, `UserPromptSubmit` as a string, an inner `hooks` as a string, and an array holding `null` and a number. Every case left the file byte for byte unchanged, printed the manual-step note, and exited 0. An empty file got the hook registered. No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
