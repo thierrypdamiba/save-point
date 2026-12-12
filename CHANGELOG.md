@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 223: a one hundred and twenty-ninth audit pass found no defect. Docs only.
 - Roadmap item 222: a one hundred and twenty-fourth audit pass found no defect. Docs only.
 - Roadmap item 221: a one hundred and thirteenth audit pass found no defect. Docs only.
 - Roadmap item 219: `scripts/check-agent-manifest.sh` checks `save-point/agents/openai.yaml`, the file Codex reads. CI fails if the file is missing, uses a tab indent, lacks `interface:`, has an empty field, or its prompt does not name `$save-point`. No shipped file changed. CI and tests only.

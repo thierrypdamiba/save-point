@@ -720,3 +720,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and twenty-ninth pass that found no defect (no change)
+- What was tried on 2026-12-12: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: the installer into a HOME where `~/.claude/skills` is a symlink to another folder, then uninstall twice, then `settings.json` set to `{"hooks":[]}`, `{"hooks":{"UserPromptSubmit":{}}}`, `{"hooks":{"UserPromptSubmit":[null]}}` and `[]`. The skill landed in the link target, the hook was removed, and the second uninstall said `nothing to remove` with exit 0. Each odd settings file was left byte for byte as it was, the installer printed `could not update ... register the recall hook manually`, and `--require-hook` exited 1. No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (probes used a throwaway HOME).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
