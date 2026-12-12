@@ -624,3 +624,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 221. Audit note: one hundred and thirteenth pass that found no defect (no change)
+- What was tried on 2026-12-12: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (none failed). New angle: `reschedule.sh` and `check-persona.sh` given no arguments, an empty argument and seven extra arguments. `reschedule.sh` printed its usage and exited 1 each time. `check-persona.sh` printed its usage for no arguments and a plain `invalid persona` line for the others, all exit 1. No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
