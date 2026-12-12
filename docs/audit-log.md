@@ -636,3 +636,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 223. Audit note: one hundred and fifteenth pass that found no defect (no change)
+- What was tried on 2026-12-12: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 of 34 exit 0). New angle: every relative link and every `#anchor` link in all tracked Markdown files, checked against files on disk and headings. No broken link. The one anchor the check flagged (`#alpha-status` in the README) matches the heading at README line 238 and was a fault in the check, not in the docs.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
