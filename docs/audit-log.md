@@ -618,3 +618,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### 220. Audit note: one hundred and twelfth pass that found no defect (no change)
+- What was tried on 2026-12-12: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (none failed). New angle: repository id from five spellings of one remote: https with `.git`, scp style `git@host:path`, `ssh://`, https with user and token and a trailing slash, and an upper case host. All gave `github.com/acme/repo` and the same id, with no credentials in the output. No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
