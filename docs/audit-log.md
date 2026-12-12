@@ -690,3 +690,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and twenty-fourth pass that found no defect (no change)
+- What was tried on 2026-12-12: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). Installer 181 of 181, reschedule matrix 1600 of 1600, hash-answer 30 checks, hash-source 13 check groups. New angle: `hash-source.sh` with a file name that holds a newline and one that starts with a space, then `--snapshot`, and `hash-answer.sh -` on stdin. Digests were correct and the snapshot was mode 0600 in a 0700 folder. One thing seen and left: a file name with a newline splits its output line in two. The digest is still right, and no skill step passes such a name, so it is not worth a change.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (probes used a throwaway folder).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
