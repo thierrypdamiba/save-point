@@ -654,3 +654,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (probes used a throwaway HOME).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and eighteenth pass that found no defect (no change)
+- What was tried on 2026-12-12: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (0 failed). New angle: `reschedule.sh` given no arguments, one argument, a wrong stage, a negative stage, an unknown quality and a 20 digit stage. All printed the usage lines and exited 1. `derive-repo-id.sh` in a new repository with no commits printed a path and an id, exit 0. `stats.sh` on an empty directory and on an empty `recall.md` printed zero counts, exit 0. No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
