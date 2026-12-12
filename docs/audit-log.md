@@ -672,3 +672,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and twenty-first pass that found no defect (no change)
+- What was tried on 2026-12-12: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (0 failed). New angle: every `scripts/`, `assets/`, `features/` and `reference/` path named in `SKILL.md`, the feature and reference files, the assets and the agent manifest, and every `save-point/...` path named in the README, `docs/`, `eval/README.md` and `CONTRIBUTING.md`, checked against files on disk. None was missing.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
