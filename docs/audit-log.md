@@ -660,3 +660,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and nineteenth pass that found no defect (no change)
+- What was tried on 2026-12-12: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (0 failed). New angle: `stats.sh` given a folder with no state files, an empty `savepoint.md`, a `savepoint.md` with NUL bytes, and two attempts with the same `q1` heading. All gave exit 0 and counts that match the rules (the duplicate heading counts as two attempts, which is the attempt-level rule). `check-persona.sh` with no arguments printed its usage line and exit 1.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (probes used a throwaway HOME).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
