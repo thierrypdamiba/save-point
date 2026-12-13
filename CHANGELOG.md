@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 234: a new MCP server test starts the real process and checks that it answers `initialize` and `list_skills` over stdio. Tests only. No server code changed.
 - Roadmap item 233: a one hundred and forty-fourth audit pass found no defect. Docs only.
 - Roadmap item 232: a one hundred and forty-third audit pass found no defect. Docs only.
 - Roadmap item 231: a one hundred and forty-second audit pass found no defect. Docs only.

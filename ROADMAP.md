@@ -712,6 +712,12 @@ Audit passes that found no defect are in `docs/audit-log.md`. Add a new one ther
 - How to verify: `sh scripts/test-install.sh` runs 201 checks. 9 new ones fail on the old installer: the exit code, the named paths and the message. Both option orders leave every file byte for byte as it was.
 - Size: small. Status: done (dev, see CHANGELOG). Tried on Linux only. Dry run of the Codex and Goose removal paths share the same code but have no separate check.
 
+### 234. Test the real MCP server process over stdio
+- What to change: `mcp-server/test/startup.test.ts` only started the real process and checked that it exited. The tests that talk to the server use an in-memory link, so the stdio wiring in `src/index.ts` was never exercised. Added a test that starts the process, sends `initialize` and a `list_skills` call as JSON lines, and checks both replies and an empty stderr. Found in a fresh audit by driving the process by hand.
+- Who benefits: an MCP-only user, and a maintainer who edits `index.ts` or upgrades the MCP SDK. A break in the stdio path would show as a server that starts and never answers.
+- How to verify: `cd mcp-server && npm test` runs 18 tests, 18 pass. With `serveStdio` in `index.ts` replaced by a no-op, the new test fails (3 failures in that run, one of them the new test).
+- Size: small. Status: done (dev, see CHANGELOG). Tried on Node 22 only here. Node 20 is checked by the `mcp-node20` CI job.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
