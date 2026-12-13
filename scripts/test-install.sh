@@ -49,6 +49,16 @@ check "malformed settings unchanged by install" cmp -s "$HOME/before" "$HOME/.cl
 inst --uninstall claude >/dev/null 2>&1
 check "malformed settings unchanged by uninstall" cmp -s "$HOME/before" "$HOME/.claude/settings.json"
 
+# 4b. a compact settings file keeps every key and value after install and uninstall (only the layout changes)
+newhome; mkdir "$HOME/.claude"
+printf '{"model":"x","env":{"A":"b"},"hooks":{"Stop":[{"hooks":[{"type":"command","command":"echo hi"}]}]}}' > "$HOME/.claude/settings.json"
+inst claude >/dev/null 2>&1; inst --uninstall claude >/dev/null 2>&1
+check "compact settings keep content after install and uninstall" python3 -c "
+import json,sys
+a=json.load(open('$HOME/.claude/settings.json'))
+b={'model':'x','env':{'A':'b'},'hooks':{'Stop':[{'hooks':[{'type':'command','command':'echo hi'}]}]}}
+sys.exit(0 if a==b else 1)"
+
 # 5. install then uninstall leaves a settings file with no entry byte-identical
 newhome; mkdir "$HOME/.claude"
 printf '{\n  "model": "x"\n}\n' > "$HOME/.claude/settings.json"

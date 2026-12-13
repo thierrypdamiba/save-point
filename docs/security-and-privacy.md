@@ -30,7 +30,7 @@ The last row is the large one. The host model reads repository files through the
 | Preferences, schedule, answers, recall state | `~/.save-point/` (directory `0700`, files `0600`, as set by the skill in `SKILL.md`) | The host model, following `SKILL.md` |
 | Copies of files cited in document mode, named by SHA-256 | `~/.save-point/repositories/<id>/snapshots/` (directory `0700`, copies `0600`) | `save-point/scripts/hash-source.sh` |
 | The installed skill | `~/.claude/skills/save-point`, `~/.codex/skills/save-point`, `~/.agents/skills/save-point` | `install.sh` |
-| One hook entry in `~/.claude/settings.json` | Claude Code only | `install.sh`, through a temp file and rename. It leaves the file alone if the JSON is malformed |
+| One hook entry in `~/.claude/settings.json` | Claude Code only | `install.sh`, through a temp file and rename. It leaves the file alone if the JSON is malformed. When it does write, it rewrites the whole file with 2 space indents, so a compact or differently indented file shows a whole-file diff in a dotfiles repository. Keys, values and order are kept |
 
 Save Point does not write into the repository or document folder you are being quizzed on. The skill says so as an invariant, and CI checks that document mode leaves the folder unchanged (see `.github/workflows/ci.yml`, step "verify document identity and source digests").
 
