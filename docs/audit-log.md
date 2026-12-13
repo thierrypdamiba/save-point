@@ -828,3 +828,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (the probe used a throwaway folder; the real folder does not exist here).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and forty-seventh pass that found no defect (no change)
+- What was tried on 2026-12-13: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `install.sh claude` when `~/.claude/skills` is a regular file. It exited 1 with `could not write the new install for Claude Code; the existing install was left as it was` and left the file as it was. A read-only `~/.claude` was not tested because this run is root, which ignores the mode.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (the probe used a throwaway HOME).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
