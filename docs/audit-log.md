@@ -810,3 +810,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (it does not exist here; the probe used a throwaway HOME).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and forty-fourth pass that found no defect (no change)
+- What was tried on 2026-12-13: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All scripts named `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `reschedule.sh` given an interval list split by a newline (accepted, same result as a comma list), an extra fifth argument after the list, a stage with a leading zero (`01`), and an importance with a leading zero (`03`). The last three printed the usage line and exited 1. No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
