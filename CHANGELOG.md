@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 233: a one hundred and forty-fourth audit pass found no defect. Docs only.
 - Roadmap item 232: a one hundred and forty-third audit pass found no defect. Docs only.
 - Roadmap item 231: a one hundred and forty-second audit pass found no defect. Docs only.
 - Roadmap item 230: `./install.sh --uninstall --dry-run` now lists what a removal would delete and changes nothing. Before, it was refused. Install and plain uninstall behave the same. 13 new checks replace 1 old one in `scripts/test-install.sh` (201 total).
