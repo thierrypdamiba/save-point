@@ -822,3 +822,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (the probe used a throwaway folder).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and forty-sixth pass that found no defect (no change)
+- What was tried on 2026-12-13: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `stats.sh` on a `savepoint.md` with headings inside a multi-line comment, a heading that opens a comment on its own line, a comment that closes before a heading, and a heading that follows `-->` on the same line. Headings inside the comment were not counted. A heading that opens a comment was counted once. A heading that does not start its line was not counted. Output matched `SKILL.md`.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (the probe used a throwaway folder; the real folder does not exist here).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
