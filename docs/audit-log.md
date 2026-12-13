@@ -780,3 +780,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and thirty-ninth pass that found no defect (no change)
+- What was tried on 2026-12-13: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `check-due.sh` with 300 repository folders under one state root, all past due. It exited 0 in about 1.3 seconds, printed one line of valid JSON, named five repositories and said "and 295 more".
+- Not tried: macOS. A read-only state folder (the run is root, so permissions do not apply). Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (the probe used a throwaway folder).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
