@@ -852,3 +852,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and fifty-first pass that found no defect (no change)
+- What was tried on 2026-12-13: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `install.sh --dry-run --ref` with a value that holds shell syntax (`a;touch /tmp/pwned`, `$(id)`), a path (`../x`), a space and a leading dash. The first four were passed to `git clone` as one quoted word, git reported the branch as not found, and the installer exited 1 with nothing written to HOME. No command ran. The leading dash was refused with one line. Also read `check-due.sh` against the `next_due_at` rule in `SKILL.md` and `assets/recall.md` (snooze, dismissal, pending): the hook reads only the summary field, as the rule says.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (the probes used a throwaway HOME).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
