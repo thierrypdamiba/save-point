@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 237: a one hundred and fiftieth audit pass found no defect. Docs only.
 - Roadmap item 236: a one hundred and forty-eighth audit pass found no defect. Docs only.
 - Roadmap item 235: a one hundred and forty-seventh audit pass found no defect. Docs only.
 - Roadmap item 234: a new MCP server test starts the real process and checks that it answers `initialize` and `list_skills` over stdio. Tests only. No server code changed.
