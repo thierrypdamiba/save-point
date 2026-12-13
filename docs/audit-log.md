@@ -834,3 +834,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (the probe used a throwaway HOME).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and forty-eighth pass that found no defect (no change)
+- What was tried on 2026-12-13: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: bad and odd arguments to `hash-source.sh` (a file name with a newline, the same file twice, `--snapshot` with no directory), `hash-answer.sh` on empty input, and `check-persona.sh` with no argument, an empty name and a blank custom text. Each gave the documented result or one plain usage or error line with exit 1. A file name with a newline prints on two lines in the digest list. That is not a defect today, since the skill only names ordinary paths.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (the probes used a throwaway folder).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
