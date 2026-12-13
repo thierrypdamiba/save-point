@@ -804,3 +804,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (the probe used a throwaway folder).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and forty-third pass that found no defect (no change)
+- What was tried on 2026-12-13: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `--uninstall --dry-run` for each host after a real install of all three in a throwaway HOME. Claude Code named the skill folder and the hook entry. Codex and Goose named only their skill folder, since they have no hook. Each exited 0 and left 43 files in place. A real `--uninstall` then left 1 file (`.claude/settings.json`, kept with the hook entry removed). No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (it does not exist here; the probe used a throwaway HOME).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.

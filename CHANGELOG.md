@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 232: a one hundred and forty-third audit pass found no defect. Docs only.
 - Roadmap item 231: a one hundred and forty-second audit pass found no defect. Docs only.
 - Roadmap item 230: `./install.sh --uninstall --dry-run` now lists what a removal would delete and changes nothing. Before, it was refused. Install and plain uninstall behave the same. 13 new checks replace 1 old one in `scripts/test-install.sh` (201 total).
 - Roadmap item 229: `install.sh` now edits a `settings.json` that starts with a byte-order mark, and keeps the mark. Before, it left the file alone and asked you to add the recall hook by hand. Files without a mark behave the same. 8 new checks in `scripts/test-install.sh` (189 total).
