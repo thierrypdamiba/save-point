@@ -2,7 +2,7 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-12-11 (item 229). Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
+Last updated: 2026-12-11 (item 230). Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
 
 ## Decisions waiting for you
 
@@ -19,7 +19,7 @@ Full list: "Needs the owner" in `ROADMAP.md` (15 items). The ones that matter mo
 - `./install.sh --uninstall [host]` removes the skill and the hook entry, keeps your records (3).
 - `./install.sh --ref <tag>` pins, upgrades or rolls back. A `VERSION` file records it (4).
 - `./install.sh --dry-run [host]` writes nothing and shows what would change (16).
-- `./install.sh --help` and `-h` show flags and hosts (21).
+- `./install.sh --help` and `-h` show flags and hosts (21). `--uninstall --dry-run` previews a removal (230).
 - `./install.sh --version` prints the checkout version and installs nothing (64).
 - `./install.sh --require-hook` exits 1 if the hook was not registered (69).
 - `./install.sh claude codex` accepts several hosts in one command (76).

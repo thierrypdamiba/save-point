@@ -2,7 +2,7 @@
 # Install the Save Point skill for one or more Agent Skills hosts.
 # Usage: ./install.sh [--ref <tag|branch>] [claude|codex|goose|all ...]   (default: all detected hosts)
 #        --ref pins the install to a tag or branch: it always clones that ref, even from a checkout.
-#        --dry-run prints what would be written and writes nothing under HOME.
+#        --dry-run prints what would be written (or, with --uninstall, removed) and changes nothing under HOME.
 #        --require-hook exits 1 if the recall hook could not be registered (the skill is still installed).
 #        ./install.sh --uninstall [claude|codex|goose|all ...]   (removes the skill and the recall hook entry;
 #                                                              never touches ~/.save-point)
@@ -29,12 +29,12 @@ while [ $# -gt 0 ]; do
       cat <<'U'
 Usage: ./install.sh [--ref <tag|branch>] [--dry-run] [--require-hook] [host ...]
        ./install.sh --version
-       ./install.sh --uninstall [host ...]
+       ./install.sh [--dry-run] --uninstall [host ...]
 
 Installs the Save Point skill. With no host it installs for every host it finds.
 
   --ref <tag|branch>  pin the install to a tag or branch (always clones it)
-  --dry-run           print what would be written and write nothing
+  --dry-run           print what would be written (or removed, with --uninstall) and change nothing
   --require-hook      exit 1 if the recall hook could not be registered;
                       the skill is still installed and the note goes to stderr
   --uninstall         remove the skill and the recall hook entry (Claude Code)
@@ -54,7 +54,6 @@ U
   esac
 done
 [ -z "$ref" ] || [ "$mode" = install ] || { echo "error: --ref does not apply to --uninstall" >&2; exit 1; }
-[ "$dry" = 0 ] || [ "$mode" = install ] || { echo "error: --dry-run does not apply to --uninstall" >&2; exit 1; }
 [ "$require_hook" = 0 ] || [ "$mode" = install ] || { echo "error: --require-hook does not apply to --uninstall" >&2; exit 1; }
 [ -n "${HOME:-}" ] || { echo "error: HOME is not set; the installer needs it to find your host folders" >&2; exit 1; }
 # Hosts come after the options. An option after a host would otherwise be ignored, and
@@ -202,10 +201,11 @@ unregister_claude_hook() {
   settings="$HOME/.claude/settings.json"
   [ -f "$settings" ] || return 0
   command -v python3 >/dev/null 2>&1 || { echo "note: python3 not found — remove the recall hook from $settings by hand"; return 0; }
-  python3 - "$settings" <<'PY' 2>/dev/null \
+  python3 - "$settings" "$dry" <<'PY' 2>/dev/null \
     || echo "note: could not update $settings safely — remove the recall hook by hand"
 import json, os, sys, tempfile
 path = os.path.realpath(sys.argv[1])     # a symlinked settings file stays a symlink
+dry = sys.argv[2] == "1"
 raw = open(path, "rb").read()
 bom = raw.startswith(b"\xef\xbb\xbf")       # keep a byte-order mark if the file has one
 text = raw.decode("utf-8-sig")
@@ -227,6 +227,9 @@ for e in entries:
         kept.append(e)
 if not changed:
     sys.exit(0)
+if dry:
+    print("dry run: would remove the recall hook from " + path)
+    sys.exit(0)
 if kept:
     data["hooks"]["UserPromptSubmit"] = kept
 else:
@@ -247,8 +250,12 @@ PY
 remove_from() {
   host=$1; dest="$2/save-point"
   if [ -d "$dest" ]; then
-    rm -rf "$dest"
-    echo "removed for $host: $dest"
+    if [ "$dry" = 1 ]; then
+      echo "dry run: would remove for $host: $dest"
+    else
+      rm -rf "$dest"
+      echo "removed for $host: $dest"
+    fi
     installed=$((installed + 1))
   fi
 }
@@ -259,6 +266,7 @@ if [ "$mode" = uninstall ]; then
   want codex  && remove_from "Codex"       "$HOME/.codex/skills"
   want goose  && remove_from "Goose"       "$HOME/.agents/skills"
   [ "$installed" -gt 0 ] || echo "nothing to remove"
+  [ "$dry" = 0 ] || echo "dry run done, nothing was removed."
   echo "your records in ~/.save-point were not touched"
   exit 0
 fi
