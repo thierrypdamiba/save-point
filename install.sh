@@ -170,8 +170,11 @@ import json, os, sys, tempfile
 path, cmd = sys.argv[1], sys.argv[2]
 path = os.path.realpath(path)            # a symlinked settings file (dotfile managers) stays a symlink
 data = {}
+bom = False
 if os.path.exists(path):
-    text = open(path, encoding="utf-8").read()
+    raw = open(path, "rb").read()
+    bom = raw.startswith(b"\xef\xbb\xbf")   # keep a byte-order mark if the file has one
+    text = raw.decode("utf-8-sig")
     if text.strip():
         data = json.loads(text)          # malformed JSON -> abort, file untouched
 hooks = data.setdefault("hooks", {})
@@ -183,7 +186,7 @@ for e in entries:
             sys.exit(0)
 entries.append({"hooks": [{"type": "command", "command": cmd}]})
 fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".", prefix=".save-point-")
-with os.fdopen(fd, "w", encoding="utf-8") as f:
+with os.fdopen(fd, "w", encoding="utf-8-sig" if bom else "utf-8") as f:
     json.dump(data, f, indent=2, ensure_ascii=False)
     f.write("\n")
 if os.path.exists(path):
@@ -203,7 +206,9 @@ unregister_claude_hook() {
     || echo "note: could not update $settings safely — remove the recall hook by hand"
 import json, os, sys, tempfile
 path = os.path.realpath(sys.argv[1])     # a symlinked settings file stays a symlink
-text = open(path, encoding="utf-8").read()
+raw = open(path, "rb").read()
+bom = raw.startswith(b"\xef\xbb\xbf")       # keep a byte-order mark if the file has one
+text = raw.decode("utf-8-sig")
 if not text.strip():
     sys.exit(0)
 data = json.loads(text)                  # malformed JSON -> abort, file untouched
@@ -229,7 +234,7 @@ else:
     if not data["hooks"]:
         del data["hooks"]
 fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".", prefix=".save-point-")
-with os.fdopen(fd, "w", encoding="utf-8") as f:
+with os.fdopen(fd, "w", encoding="utf-8-sig" if bom else "utf-8") as f:
     json.dump(data, f, indent=2, ensure_ascii=False)
     f.write("\n")
 if os.path.exists(path):

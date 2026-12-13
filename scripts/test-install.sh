@@ -301,5 +301,20 @@ check "multi dry run writes nothing" test "$(ls -A "$HOME/.claude" "$HOME/.codex
 check "all with a host installs every detected host" inst claude all
 check "claude claude installs once" inst claude claude
 
+# A settings.json that starts with a byte-order mark (Windows editors add one).
+bomhookcount() { python3 -c 'import json,sys
+d=json.loads(open(sys.argv[1],encoding="utf-8-sig").read())
+print(sum(1 for e in d.get("hooks",{}).get("UserPromptSubmit",[]) for h in e.get("hooks",[]) if "save-point/scripts/check-due.sh" in h.get("command","")))' "$1"; }
+newhome; mkdir "$HOME/.claude"
+printf '\357\273\277{"model":"x"}\n' > "$HOME/.claude/settings.json"
+check "BOM settings: install exits 0" inst claude
+check "BOM settings: hook registered" test "$(bomhookcount "$HOME/.claude/settings.json")" = 1
+check "BOM settings: mark kept" sh -c "head -c 3 '$HOME/.claude/settings.json' | od -An -tx1 | grep -q 'ef bb bf'"
+check "BOM settings: other keys kept" grep -q '"model": "x"' "$HOME/.claude/settings.json"
+check "BOM settings: uninstall exits 0" inst --uninstall claude
+check "BOM settings: hook removed" test "$(bomhookcount "$HOME/.claude/settings.json")" = 0
+check "BOM settings: mark kept after uninstall" sh -c "head -c 3 '$HOME/.claude/settings.json' | od -An -tx1 | grep -q 'ef bb bf'"
+check "BOM settings: model kept after uninstall" grep -q '"model": "x"' "$HOME/.claude/settings.json"
+
 echo "install tests: $run run, $pass passed, $fail failed"
 [ "$fail" = 0 ]

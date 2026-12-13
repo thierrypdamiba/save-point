@@ -700,6 +700,12 @@ Audit passes that found no defect are in `docs/audit-log.md`. Add a new one ther
 - How to verify: `sh scripts/test-check-agent-manifest.sh` runs 9 checks. Each of 7 broken copies fails with a message, and the real file passes.
 - Size: small. Status: done (dev, see CHANGELOG). The check reads text with `sed`, so it is not a full YAML parser. Not tested in a real Codex host.
 
+### 229. Installer must edit a settings.json that starts with a byte-order mark
+- What to change: `install.sh` read `settings.json` as plain UTF-8, so a file that began with a byte-order mark (Windows Notepad adds one) failed to parse. The skill was installed, the file was left alone, and the person was told to register the hook by hand. Install and uninstall now read the file with the mark dropped and write it back with the mark kept. Files without a mark are written as before. Found in a fresh audit by installing into a settings file with a mark.
+- Who benefits: a person who edited `~/.claude/settings.json` in a Windows editor, and an admin rolling out to such machines. They would otherwise have no recall hook and a note to fix it by hand.
+- How to verify: `sh scripts/test-install.sh` runs 189 checks. 3 new ones fail on the old installer (hook not registered, other keys lost, model key lost after uninstall).
+- Size: small. Status: done (dev, see CHANGELOG). Not tested in Claude Code itself with a marked file.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

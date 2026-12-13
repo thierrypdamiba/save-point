@@ -2,7 +2,7 @@
 
 What is on `dev` and not yet on `main`. Written for a two-minute read.
 
-Last updated: 2026-12-11 (item 219). Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
+Last updated: 2026-12-11 (item 229). Rule for runs: add one line to the right group below, with the roadmap item number. Do not add audit-only passes here. Full detail is in `CHANGELOG.md` and `ROADMAP.md`.
 
 ## Decisions waiting for you
 
@@ -33,7 +33,7 @@ Recall hook (`check-due.sh`):
 - Cheaper per prompt with many repositories: 100 repositories 0.64 s to 0.23 s (88), and 500 due repositories 4.4 s to 2.2 s (169). A future `last_prompt_at` no longer mutes it (29). Nudge names at most 5 repositories (49). Works with a space in the path (18). Quotes and notes in `recall.md` names are stripped (48).
 
 Installer (`install.sh`):
-- `--ref` with no tag (a flag in its place) is refused before any clone (104). Keeps a symlinked `settings.json` a symlink (20). Does not delete the working install if the copy fails (51). Refuses arguments after the host (35). Plain error when `HOME` is unset (57).
+- `--ref` with no tag (a flag in its place) is refused before any clone (104). Keeps a symlinked `settings.json` a symlink (20). Does not delete the working install if the copy fails (51). Refuses arguments after the host (35). Plain error when `HOME` is unset (57). Edits a `settings.json` that starts with a byte-order mark (229).
 
 Other scripts:
 - `stats.sh`: reads CRLF files, trailing notes, quotes, HTML comment headings; errors on a missing directory or no argument instead of printing zeros (11, 23, 33, 36, 44, 52).
