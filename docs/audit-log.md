@@ -786,3 +786,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. A read-only state folder (the run is root, so permissions do not apply). Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (the probe used a throwaway folder).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and fortieth pass that found no defect (no change)
+- What was tried on 2026-12-13: `mcp-server` `npm ci`, `npm run check` and `npm test` (17 of 17). 26 of the `scripts/test-*.sh` files run with `sh` (26 run, 0 failed); the four `scripts/check-*.sh` files were skipped in this loop. No roadmap item was ready, so this was a fresh audit. New angle: `hash-answer.sh` on one answer given as a file with CRLF line endings, as LF on stdin, and with no final newline. All three gave the same digest. A byte-order mark at the start changed the digest, as the canonical form in SKILL.md says it should (no rule strips it). No defect.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
