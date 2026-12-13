@@ -706,6 +706,12 @@ Audit passes that found no defect are in `docs/audit-log.md`. Add a new one ther
 - How to verify: `sh scripts/test-install.sh` runs 189 checks. 3 new ones fail on the old installer (hook not registered, other keys lost, model key lost after uninstall).
 - Size: small. Status: done (dev, see CHANGELOG). Not tested in Claude Code itself with a marked file.
 
+### 230. Installer dry run must also work for an uninstall
+- What to change: `./install.sh --uninstall --dry-run` was refused with `--dry-run does not apply to --uninstall`. An IT reviewer could preview an install but not a removal. It now lists the skill folders it would remove and the recall hook entry it would take out, and changes nothing. Option order does not matter. Found in a fresh audit by combining flags.
+- Who benefits: an IT admin who wants to see what a removal touches on a managed machine before running it.
+- How to verify: `sh scripts/test-install.sh` runs 201 checks. 9 new ones fail on the old installer: the exit code, the named paths and the message. Both option orders leave every file byte for byte as it was.
+- Size: small. Status: done (dev, see CHANGELOG). Tried on Linux only. Dry run of the Codex and Goose removal paths share the same code but have no separate check.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

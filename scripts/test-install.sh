@@ -161,7 +161,25 @@ done
 check "dry run names every file a real install writes" test "$miss" = 0
 rm -rf "$T"
 newhome; mkdir "$HOME/.claude"
-nocheck "dry run with uninstall is refused" inst --uninstall --dry-run claude
+# dry run of an uninstall: names what it would remove and changes nothing
+T=$(mktemp -d)
+tree() { (cd "$HOME" && find . -type f | sort | xargs cksum); }
+inst claude >/dev/null 2>&1
+before=$(tree)
+for order in "--uninstall --dry-run" "--dry-run --uninstall"; do
+  inst $order claude > "$T/out" 2>&1; rc=$?
+  check "uninstall dry run ($order) exits 0" test "$rc" = 0
+  check "uninstall dry run ($order) names the skill folder" grep -q "would remove for Claude Code: $HOME/.claude/skills/save-point" "$T/out"
+  check "uninstall dry run ($order) names the hook entry" grep -q "would remove the recall hook from" "$T/out"
+  check "uninstall dry run ($order) says nothing was removed" grep -q "nothing was removed" "$T/out"
+  check "uninstall dry run ($order) changes no file" test "$(tree)" = "$before"
+done
+inst --uninstall claude >/dev/null 2>&1
+check "real uninstall after dry run removes the skill" test ! -e "$HOME/.claude/skills/save-point"
+check "real uninstall after dry run removes the hook" sh -c "! grep -q check-due.sh '$HOME/.claude/settings.json'"
+inst --uninstall --dry-run claude > "$T/out" 2>&1
+check "uninstall dry run with nothing installed says so" grep -q "nothing to remove" "$T/out"
+rm -rf "$T"
 check "dry run with no host dirs and explicit host writes nothing" sh -c "sh '$root/install.sh' --dry-run goose >/dev/null 2>&1; test ! -e '$HOME/.agents'"
 
 # 14. a HOME with a space: the registered hook command must still run
