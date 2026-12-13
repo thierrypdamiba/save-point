@@ -718,6 +718,12 @@ Audit passes that found no defect are in `docs/audit-log.md`. Add a new one ther
 - How to verify: `cd mcp-server && npm test` runs 18 tests, 18 pass. With `serveStdio` in `index.ts` replaced by a no-op, the new test fails (3 failures in that run, one of them the new test).
 - Size: small. Status: done (dev, see CHANGELOG). Tried on Node 22 only here. Node 20 is checked by the `mcp-node20` CI job.
 
+### 238. Say that the installer rewrites settings.json with 2 space indents
+- What to change: found in a fresh audit. `install.sh` and `--uninstall` write `settings.json` with `json.dump(indent=2)`, so a compact or 4 space file changes in every line, even when the only change is one hook entry (or none, after uninstall). Content and key order are kept. The byte-identical claim in item 3 holds only for files already in that layout. `docs/security-and-privacy.md` now says so. A new check in `scripts/test-install.sh` proves a compact file keeps every key and value through install and uninstall. No installer code changed.
+- Who benefits: a person who tracks `~/.claude/settings.json` in a dotfiles repository, and an IT reviewer who diffs the file before and after.
+- How to verify: `sh scripts/test-install.sh` runs 202 checks, 202 pass. The doc line is the only claim added.
+- Size: small. Status: done (dev, see CHANGELOG). Not done: preserving the original layout, which needs a text level edit and carries more risk than the doc note.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
