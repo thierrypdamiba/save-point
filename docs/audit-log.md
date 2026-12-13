@@ -840,3 +840,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (the probes used a throwaway folder).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and forty-ninth pass that found no defect (no change)
+- What was tried on 2026-12-13: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `derive-repo-id.sh` on a git worktree, a subfolder of a repository and a bare repository, and `check-persona.sh` with no argument and with a two word name. The worktree and the main checkout get different ids, which is the no remote rule already written in item 98. A subfolder gives the id of its repository. A bare repository is refused with one line that names `--doc`. The persona script printed one usage or error line and exited 1 each time. All behaved as documented.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. `shellcheck` is not installed here. The real `~/.save-point` was not touched (the probes used a throwaway folder).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
