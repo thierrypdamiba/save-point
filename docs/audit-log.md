@@ -912,3 +912,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and sixty-first pass that found no defect (no change)
+- What was tried on 2026-12-14: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `check-persona.sh` with odd input. A newline, a control character, a blank description, a double quote and a backslash were refused with one plain line and exit 1. An apostrophe, `--`, `-n` and a colon with a `#` were accepted and printed as one quoted value. A missing name printed the usage line and exited 1. Several words after `custom` are joined into one description. `hash-source.sh` with a file name that holds a space and one that holds a newline gave correct digests. The newline name prints over two lines, the same as `sha256sum` does, so it was left alone.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
