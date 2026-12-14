@@ -900,3 +900,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. The `scripts/test-*.sh` and CI shell steps were not run as a whole in this pass. Evals not run: no scenario relates to this note. The real `~/.save-point` was not touched (a temporary `HOME` was used).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and fifty-ninth pass that found no defect (no change)
+- What was tried on 2026-12-14: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `install.sh` with a `HOME` that contains spaces, for `claude` and `codex`, then a second `claude` install and `--uninstall claude`. All four exited 0, the Codex skill files landed under the spaced path, and the uninstall named the settings file and said records were not touched.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (a throwaway `HOME` was used).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
