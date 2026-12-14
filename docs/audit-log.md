@@ -990,3 +990,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and seventy-fourth pass that found no defect (no change)
+- What was tried on 2026-12-14: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). No roadmap item was ready, so this was a fresh audit. New angle: the built MCP server over stdio with bad input. A line that is not JSON, a `load_skill` call with a number as the name, and an unknown method. The bad line was ignored, the number was refused with `expected "save-point"` and `isError: true`, and the unknown method got `-32601 Method not found`. The server stayed up and exited 0 when input closed. Nothing was written to the repository.
+- Not tried: macOS, other MCP hosts, and the shell suites in this pass. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
