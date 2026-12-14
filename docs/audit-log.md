@@ -966,3 +966,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and seventieth pass that found no defect (no change)
+- What was tried on 2026-12-14: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` run with `sh` (21 run, 0 failed) and all `scripts/check-*.sh` exit 0 (13 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: where the installer is run from. `install.sh claude` called by absolute path from an unrelated folder, `--dry-run` through a symlink to the script, and `--dry-run codex` by a relative path. All three worked, and the real install held `SKILL.md`, `VERSION`, `agents`, `assets` and `scripts`. `derive-repo-id.sh --doc` also gave an id from an unrelated folder.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
