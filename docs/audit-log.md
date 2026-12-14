@@ -948,3 +948,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and sixty-seventh pass that found no defect (no change)
+- What was tried on 2026-12-14: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` run with `sh` (21 run, 0 failed) and all `scripts/check-*.sh` exit 0. No roadmap item was ready, so this was a fresh audit. New angles: `install.sh --ref` given `-x`, `--upload-pack=touch /tmp/pwn`, an empty string, `a b` and `../x` (flag-like and empty values refused before any clone, the others fail with one clear error, nothing ran); and `check-due.sh` with a missing `SAVE_POINT_HOME`, a `profile.md` that is a directory, an unreadable home and an empty `recall.md` (all exit 0 with empty stdout and stderr).
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
