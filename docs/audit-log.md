@@ -936,3 +936,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and sixty-fifth pass that found no defect (no change)
+- What was tried on 2026-12-14: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` and `scripts/check-*.sh` run with `sh` (34 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `install.sh claude` and `--uninstall claude` on seven odd `settings.json` shapes, each in a throwaway `HOME`: `{"hooks":[]}`, `{"hooks":null}`, `{"hooks":{"UserPromptSubmit":"x"}}`, `{"hooks":{"UserPromptSubmit":null}}`, `{"hooks":{"UserPromptSubmit":[{"hooks":"y"}]}}`, `[]` and `null`. In every case the installer installed the skill, printed the note to register the hook by hand, exited 0, and left the file byte for byte as it was. Uninstall exited 0 each time.
+- Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
