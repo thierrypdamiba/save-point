@@ -972,3 +972,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and seventy-first pass that found no defect (no change)
+- What was tried on 2026-12-14: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). No roadmap item was ready, so this was a fresh audit. New angle: the recall hook against hostile state files. A 30 MB `profile.md`, a directory named `profile.md`, a `profile.md` with mode 000 (run as root, so the unreadable case is not a real test), and JSON on stdin. Every case printed nothing and exited 0. The 30 MB file took 0.44 s.
+- Not tried: macOS, and an unreadable file as a non-root user. The shell check scripts and `test-*.sh` suites were not rerun in this pass. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
