@@ -894,3 +894,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (a temporary `HOME` was used).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and fifty-eighth pass that found no defect (no change)
+- What was tried on 2026-12-14: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). No roadmap item was ready, so this was a fresh audit. New angle: the recall hook on CRLF state files. A CRLF `profile.md` with `interruption_style: manual_only` and `daily_limit: 0` stayed quiet with exit 0. A CRLF `recall.md` with a past `next_due_at` gave the normal nudge naming the repository without a stray carriage return. Also ran `check-persona.sh` with empty, `custom`, `custom:`, `Custom: x` and unknown names: each gave one plain error line and no stored value.
+- Not tried: macOS. The `scripts/test-*.sh` and CI shell steps were not run as a whole in this pass. Evals not run: no scenario relates to this note. The real `~/.save-point` was not touched (a temporary `HOME` was used).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
