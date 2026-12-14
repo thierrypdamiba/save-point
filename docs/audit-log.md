@@ -996,3 +996,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS, other MCP hosts, and the shell suites in this pass. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and seventy-fifth pass that found no defect (no change)
+- What was tried on 2026-12-14: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` run with `sh` (21 run, 0 failed) and all `scripts/check-*.sh` exit 0 (13 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: a HOME path with a dollar sign, double and single quotes, and a space. `install.sh claude` installed and wrote the hook command as `"$HOME/.claude/skills/save-point/scripts/check-due.sh"`, so the path is read at run time and not pasted into the settings file. The command ran from that HOME and exited 0.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
