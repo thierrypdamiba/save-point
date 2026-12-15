@@ -1008,3 +1008,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and seventy-seventh pass that found no defect (no change)
+- What was tried on 2026-12-15: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` run with `sh` (21 run, 0 failed) and all `scripts/check-*.sh` exit 0 (13 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `check-due.sh` with bad `next_due_at` values in a recall file. `2026-13-45T25:61:61Z`, `2020-02-30T00:00:00Z` and `0000-00-00T00:00:00Z` each exited 0 with no output. `2020-01-01T00:00:00Z` exited 0 and printed the nudge. A first attempt used the wrong directory name (`repos`, not `repositories`) and proved nothing, so it was redone. `install.sh claude` with a settings file holding `{"hooks": 5}` left the file unchanged and printed the manual hook note.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
