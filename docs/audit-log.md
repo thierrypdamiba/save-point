@@ -1026,3 +1026,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (it does not exist here).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and eightieth pass that found no defect (no change)
+- What was tried on 2026-12-15: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` run with `sh` (21 run, 0 failed) and all `scripts/check-*.sh` exit 0 (13 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angles: `derive-repo-id.sh` with six spellings of one remote (ssh, https, trailing slash, credentials, mixed case host and path) gave one ID. `check-due.sh` with a repository folder holding a space, a hidden folder, and a folder named `recall.md` named only the real one and exited 0. `check-persona.sh` refuses `custom: a lead` (the stored form) with a message that names the accepted form, so it was left alone. A first fixture put `next_due_at` in the file body, not the frontmatter, and proved nothing, so it was redone.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (it does not exist here).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
