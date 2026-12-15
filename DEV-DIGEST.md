@@ -6,13 +6,13 @@ Last updated: 2026-12-14 (item 239). Rule for runs: add one line to the right gr
 
 ## Decisions waiting for you
 
-Full list: "Needs the owner" in `ROADMAP.md` (15 items). The ones that matter most:
+Full list: "Needs the owner" in `ROADMAP.md` (19 items). The ones that matter most:
 
 - Tag a release? Version is 0.12.0, latest tag is v0.9.0 (1, 4).
 - Add a format marker to state files? It touches record formats and the study (2).
 - Count `skipped` and `deferred` as closes in stats? SKILL.md says no, the script says yes (11, item 61).
 - Recall nudge repeats on every prompt until a question is delivered. Change that? (9)
-- Meaning of `daily_limit: off` (8). Publish the MCP server to npm (3). macOS CI runner (6). Should a worktree of a no-remote repository share its ID? (15). Dependabot, CODEOWNERS, branch protection, CI action SHA pins, `npm audit` in CI (10, 12, 13).
+- Meaning of `daily_limit: off` (8). Publish the MCP server to npm (3). macOS CI runner (6). Should a worktree of a no-remote repository share its ID? (15). Dependabot, CODEOWNERS, branch protection, CI action SHA pins, `npm audit` in CI (10, 12, 13). Slow or pause the hourly maintainer, which has found no defect for many runs (19).
 
 ## New options (opt-in, defaults unchanged)
 
