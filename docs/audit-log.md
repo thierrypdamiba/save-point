@@ -1044,3 +1044,10 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (it does not exist here).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and eighty-third pass that found no defect (no change)
+- What was tried on 2026-12-15: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All 21 `scripts/test-*.sh` run with `sh` (0 failed) and all 13 `scripts/check-*.sh` exit 0. No roadmap item was ready, so this was a fresh audit. New angles: every skill script run with no arguments (usage line, exit 1 each; `check-due.sh` quiet, exit 0), and `check-due.sh` on a state folder holding a folder named `a b`, a folder named `recall.md`, a dangling link and a plain file next to one due repository. It named the due one and exited 0. None is a defect.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (it does not exist here).
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
+
