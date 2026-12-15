@@ -1032,3 +1032,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (it does not exist here).
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and eighty-first pass that found no defect (no change)
+- What was tried on 2026-12-15: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` run with `sh` (21 run, 0 failed) and all `scripts/check-*.sh` exit 0 (13 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `install.sh claude` and `--uninstall claude` when `~/.claude/skills/save-point` is a symbolic link to a folder holding a file. The install replaced the link with a real folder and left the old target and its file alone. The uninstall removed the new folder and the hook entry. Nothing outside the skill path was deleted. A dotfile manager would see its link replaced, which is a layout change and not data loss, so it is not listed as an item.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (it does not exist here).
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
