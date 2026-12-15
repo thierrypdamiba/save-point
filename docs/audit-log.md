@@ -1002,3 +1002,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and seventy-sixth pass that found no defect (no change)
+- What was tried on 2026-12-15: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` run with `sh` (21 run, 0 failed) and all `scripts/check-*.sh` exit 0 (13 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: `reschedule.sh` with out of range and malformed arguments. Stage 8, importance 0 and 6, stage `00` and `+1`, capitalized quality and boolean, and a sixth argument each printed the usage line and exited 1. Interval lists `1,1`, a blank list and `1,5,x` gave a plain reason. Stage 7 with default intervals gave stage 3 and 90 days. Importance 5 with a one entry list of 3650 days was capped at 30 days.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
