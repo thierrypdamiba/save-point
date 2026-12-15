@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 241: a one hundred and seventy-eighth audit pass found no defect. Docs only.
 - Roadmap item 240: a one hundred and seventy-sixth audit pass found no defect. Docs only.
 - Roadmap item 239: a one hundred and fifty-fifth audit pass found no defect. Docs only.
 - Roadmap item 238: `docs/security-and-privacy.md` says the installer rewrites `settings.json` with 2 space indents, and a new installer check shows a compact file keeps its content. Docs and tests only.

@@ -1014,3 +1014,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable.
 - Size: small. Status: done.
+
+### Audit note: one hundred and seventy-eighth pass that found no defect (no change)
+- What was tried on 2026-12-15: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All scripts named `scripts/test-*.sh` run with `sh` (21 run, 0 failed) and all `scripts/check-*.sh` exit 0 (13 run, 0 failed). No roadmap item was ready, so this was a fresh audit. New angle: bad argument values for `reschedule.sh`, `check-persona.sh` and `hash-source.sh`. Stage `08`, `+1`, `0x1` and `9`, quality `Solid` or `great`, `FALSE`, and importance `05` each printed the usage lines and exited 1. A leading space in the stage did the same. Interval lists `1,,7`, `1,7,` and `,1,7` were read as `1, 7`, and an empty list was refused with a clear reason. An empty file name for `hash-source.sh` gave `error: not a file:` and exit 1. A first attempt at the argument loop passed everything as one string and proved nothing, so it was redone with plain arguments.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable.
+- Size: small. Status: done.
