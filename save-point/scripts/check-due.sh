@@ -23,7 +23,8 @@ tab=$(printf '\t')
 # A byte-order mark (Windows Notepad adds one) hid the opening fence, so every setting read as
 # missing and a `manual_only` opt-out was ignored.
 frontmatter() {
-  [ -f "$1" ] || { echo ""; return; }
+  # A file the hook cannot read counts as missing. Under set -e a failed awk would exit 2 and block the prompt.
+  [ -f "$1" ] && [ -r "$1" ] || { echo ""; return; }
   awk -v key="$2" '
     FNR == 1 { sub(/^\357\273\277/, "") }
     { sub(/\r$/, "") }
@@ -35,7 +36,7 @@ frontmatter() {
       sub(/^[^:]*:[ \t]*/, ""); sub(/[ \t]+$/, ""); print; exit
     }
     fence >= 2 { exit }
-  ' "$1"
+  ' "$1" 2>/dev/null || :
 }
 
 # setting <file> <key> -> frontmatter value as YAML would read it for a person's hand edit:

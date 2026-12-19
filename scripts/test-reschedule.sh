@@ -363,3 +363,27 @@ for list in "" "1, 3, 7, 14, 90" "45, 90" "5"; do
   done
 done
 echo "reschedule matrix: $matrix cases matched the SKILL.md rules"
+
+# An unreadable recall.md or profile.md must not block the prompt: exit 0, no stderr, and the
+# readable due repository is still named. Root can read any file, so this runs as user 65534
+# through setpriv and is skipped with a note when that is not possible.
+if command -v setpriv >/dev/null 2>&1 && [ "$(id -u)" = 0 ] && setpriv --reuid=65534 --regid=65534 --clear-groups true 2>/dev/null; then
+  U=$(mktemp -d); chmod 755 "$U"
+  mkdir -p "$U/repositories/bad" "$U/repositories/good"
+  printf -- '---\nrepository_name: bad\nnext_due_at: 2020-01-01T00:00:00Z\n---\n' > "$U/repositories/bad/recall.md"
+  printf -- '---\nrepository_name: good\nnext_due_at: 2020-01-01T00:00:00Z\n---\n' > "$U/repositories/good/recall.md"
+  printf -- '---\ndaily_limit: 3\n---\n' > "$U/profile.md"
+  chmod 755 "$U/repositories" "$U/repositories/bad" "$U/repositories/good"; chmod 644 "$U/repositories/good/recall.md" "$U/profile.md"
+  chmod 000 "$U/repositories/bad/recall.md"
+  uout=$(setpriv --reuid=65534 --regid=65534 --clear-groups env SAVE_POINT_HOME="$U" sh save-point/scripts/check-due.sh 2>"$U/err" </dev/null) && urc=0 || urc=$?
+  [ "$urc" = 0 ] || { echo "FAIL unreadable recall.md: exit $urc"; exit 1; }
+  [ ! -s "$U/err" ] || { echo "FAIL unreadable recall.md: stderr: $(cat "$U/err")"; exit 1; }
+  case "$uout" in *'(good)'*) ;; *) echo "FAIL unreadable recall.md: good repository not named: $uout"; exit 1 ;; esac
+  chmod 000 "$U/profile.md"
+  setpriv --reuid=65534 --regid=65534 --clear-groups env SAVE_POINT_HOME="$U" sh save-point/scripts/check-due.sh >/dev/null 2>"$U/err" </dev/null && urc=0 || urc=$?
+  [ "$urc" = 0 ] && [ ! -s "$U/err" ] || { echo "FAIL unreadable profile.md: exit $urc"; exit 1; }
+  chmod -R u+rwX "$U"; rm -rf "$U"
+  echo "unreadable state files: hook exits 0 quietly"
+else
+  echo "skip unreadable state files check: needs root with setpriv"
+fi

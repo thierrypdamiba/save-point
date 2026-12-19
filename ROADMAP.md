@@ -724,6 +724,12 @@ Audit passes that found no defect are in `docs/audit-log.md`. Add a new one ther
 - How to verify: `sh scripts/test-install.sh` runs 202 checks, 202 pass. The doc line is the only claim added.
 - Size: small. Status: done (dev, see CHANGELOG). Not done: preserving the original layout, which needs a text level edit and carries more risk than the doc note.
 
+### 244. Recall hook must not block the prompt on an unreadable state file
+- What to change: `check-due.sh` ran `awk` on a `recall.md` with mode 000 and, under `set -e`, exited 2 with `awk: cannot open ... (Permission denied)`. Exit 2 blocks the person's prompt in Claude Code. An unreadable file now counts as missing, and awk errors are ignored. Found in a fresh audit by running the hook as user 65534. The previous pass ran it as root and could not prove the case.
+- Who benefits: anyone with a shared or copied `~/.save-point` where one file has the wrong owner or mode, who would find every prompt blocked.
+- How to verify: `sh scripts/test-reschedule.sh` prints `unreadable state files: hook exits 0 quietly`. On the old script it fails with `FAIL unreadable recall.md: exit 2`. The case needs root and `setpriv`, and is skipped with a note otherwise.
+- Size: small. Status: done (dev, see CHANGELOG). Not run on macOS. Evals not run in this environment.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
