@@ -1057,3 +1057,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: one hundred and eighty-fifth pass that found no defect (no change)
+- What was tried on 2026-12-19: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All 21 `scripts/test-*.sh` run with `sh` (0 failed) and all 13 `scripts/check-*.sh` exit 0. `sh -n` on every tracked `.sh` file (no error). No roadmap item was ready, so this was a fresh audit. New angle: `check-due.sh` on a state folder with a `recall.md` set to mode 000 stayed quiet and exited 0. This ran as root, so the mode did not block the read and the case is not proven.
+- Not tried: macOS, and the unreadable file case as a non-root user. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
