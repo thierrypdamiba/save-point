@@ -1087,3 +1087,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: one hundred and ninetieth pass that found no defect (no change)
+- What was tried on 2026-12-20: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All 21 `scripts/test-*.sh` run with `sh` (0 failed) and all 13 `scripts/check-*.sh` exit 0. No roadmap item was ready and no `auto/` pull request was open, so this was a fresh audit. New angle: every em dash in the README and `docs/*.md`. The ones in `docs/quickstart.md` (installer sample output) and `docs/state-formats.md` (the literal entry heading format) are quoted program text, not prose, so they stay.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
