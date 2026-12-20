@@ -73,3 +73,13 @@ rc=0; out=$(sh save-point/scripts/stats.sh 2>"$x.err2") || rc=$?
 [ -z "$out" ] || { echo "FAIL no args stdout"; exit 1; }
 [ "$(wc -l < "$x.err2" | tr -d ' ')" = 1 ] || { echo "FAIL no args stderr not one line"; exit 1; }
 grep -q '^usage: stats.sh' "$x.err2" || { echo "FAIL no args message"; exit 1; }
+
+# A byte-order mark on the first line must not hide the first heading (editors such as Notepad add one).
+b=$(mktemp -d)
+printf '\357\273\277## q1 — solid @ 2026-12-01\n\n## q2 — shaky @ 2026-12-02\n' > "$b/savepoint.md"
+printf '\357\273\277## q1 — t\n- stage: 2\n- last_quality: solid\n\n## q2 — u\n- stage: 1\n- last_quality: shaky\n' > "$b/recall.md"
+out=$(sh save-point/scripts/stats.sh "$b")
+for l in 'closes: 2' 'closes_solid: 1' 'items: 2' 'stage1: 1' 'stage2: 1' 'quality_solid: 1'; do
+  echo "$out" | grep -qx "$l" || { echo "FAIL BOM: missing '$l'"; echo "$out"; exit 1; }
+done
+echo "stats: BOM case passed"

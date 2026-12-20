@@ -736,6 +736,12 @@ Audit passes that found no defect are in `docs/audit-log.md`. Add a new one ther
 - How to verify: cases in `scripts/test-reschedule.sh` with a repeated `interruption_style` and `daily_limit` that match the decision.
 - Size: small. Status: blocked on the owner (Needs the owner 20).
 
+### 246. Stats script must read state files that start with a byte-order mark
+- What to change: `stats.sh` did not see the first heading of a `savepoint.md` or `recall.md` that began with a byte-order mark, so that entry was left out of the HUD totals (`closes: 0`, `items: 0` for a one entry file). The recall hook already drops the mark (item 45). Now `stats.sh` drops it from line 1. Files without a mark give the same output. Found in a fresh audit by running the script on a marked file.
+- Who benefits: a person who edits `recall.md` or `savepoint.md` in Windows Notepad and reads the HUD lifetime numbers, which would be one entry short with no sign why.
+- How to verify: `sh scripts/test-stats.sh` prints `stats: BOM case passed`. On the old script the new check fails with `FAIL BOM: missing 'closes: 2'`.
+- Size: small. Status: done (dev, see CHANGELOG). Not run on macOS (the awk escape `\357` is read by gawk and mawk here). Evals not run in this environment.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

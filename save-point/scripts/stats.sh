@@ -18,6 +18,8 @@ r="$dir/recall.md"
 # than adding one. All three are reported separately.
 if [ -f "$w" ]; then
   awk '
+    # A byte-order mark added by an editor must not hide the first heading.
+    NR == 1 { sub(/^\357\273\277/, "") }
     { sub(/[ \t\r]+$/, "") }
     !c && /^## q[0-9]+ — / {
       s = $0; sub(/^## q[0-9]+ — /, "", s); sub(/ @ .*/, "", s)
@@ -41,6 +43,8 @@ fi
 # Current knowledge state across recall items.
 if [ -f "$r" ]; then
   awk '
+    # A byte-order mark added by an editor must not hide the first heading.
+    NR == 1 { sub(/^\357\273\277/, "") }
     { sub(/[ \t\r]+$/, "") }
     # A value a person annotated by hand ("stage: 2 # note") counts as the value. Headings keep their text.
     !/^##/ { sub(/[ \t]+#.*$/, "") }
