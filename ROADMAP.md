@@ -730,6 +730,12 @@ Audit passes that found no defect are in `docs/audit-log.md`. Add a new one ther
 - How to verify: `sh scripts/test-reschedule.sh` prints `unreadable state files: hook exits 0 quietly`. On the old script it fails with `FAIL unreadable recall.md: exit 2`. The case needs root and `setpriv`, and is skipped with a note otherwise.
 - Size: small. Status: done (dev, see CHANGELOG). Not run on macOS. Evals not run in this environment.
 
+### 245. Recall hook reads the first of two identical keys (open question, no change yet)
+- What to change: with `interruption_style: natural_boundaries` and, further down the same frontmatter, `interruption_style: manual_only`, `check-due.sh` reads the first line and nudges. A person who appends the opt-out at the bottom, instead of editing the old line, keeps getting prompts. Found in a fresh audit on 2026-12-20 by running the hook on such a profile with a due repository (it printed a nudge, exit 0). YAML calls a repeated key invalid and parsers disagree on which wins. Decide: last wins, any opt-out wins, or leave it and document "first line wins" in `profile.md`. Not changed here, because it alters how a scheduling setting is read.
+- Who benefits: a person or team admin who hand-edits `profile.md` to turn prompts off by adding a line.
+- How to verify: cases in `scripts/test-reschedule.sh` with a repeated `interruption_style` and `daily_limit` that match the decision.
+- Size: small. Status: blocked on the owner (Needs the owner 20).
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
@@ -751,3 +757,4 @@ Audit passes that found no defect are in `docs/audit-log.md`. Add a new one ther
 17. Whether to add a plugin icon (item 162). `claude plugin validate .` warns `ICON_MISSING`. A listing may take the icon only once, at first save or submission, so pick it before the plugin is listed. It must be a square PNG or JPEG, 512 to 2048 px, under 2 MB.
 18. Whether answer digests should treat the same text in different Unicode forms (composed or decomposed accents) as equal (found in the run 96 audit). Today `hash-answer.sh` hashes bytes after CRLF and quote-marker cleanup, so "café" typed two ways gives two digests. Changing it alters `answer_sha256` values and so touches comparability across study versions. It only matters if the same answer is compared across tools that normalize differently.
 19. How often this maintainer should run. Audit pass 183 on 2026-12-15 was the latest of many in a row that found no defect: no roadmap item is ready, all 21 test scripts, all 13 check scripts and all 18 MCP tests pass, and probes of the hook with odd state folders (spaces, a directory named recall.md, a dangling link, a plain file) behaved correctly. More hourly runs now mostly add audit log entries. Options: slow the schedule (daily or weekly), pause it until you promote `dev`, or leave it. Only you can change the schedule.
+20. Which line should win when a profile setting appears twice (item 245): the first (today), the last, or the stricter opt-out. It only affects hand-edited files.
