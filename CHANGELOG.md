@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 245: a one hundred and eighty-seventh audit pass found no defect. Docs only.
 - Roadmap item 244: the recall hook exits 0 and stays quiet when a `recall.md` or `profile.md` cannot be read. Before, it exited 2, which blocks the prompt.
 - Roadmap item 243: a one hundred and eighty-fourth audit pass found no defect. Docs only.
 - Roadmap item 242: a one hundred and eightieth audit pass found no defect. Docs only.
