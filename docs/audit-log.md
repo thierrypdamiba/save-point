@@ -1075,3 +1075,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (it does not exist here).
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: one hundred and eighty-eighth pass that found no defect (no change)
+- What was tried on 2026-12-20: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All 21 `scripts/test-*.sh` run with `sh` (0 failed) and all 13 `scripts/check-*.sh` exit 0. `sh -n` on every tracked `.sh` file (no error). No roadmap item was ready and no `auto/` pull request was open, so this was a fresh audit. New angle: `check-due.sh` on a due repository folder named `-dash repo` named it and exited 0. `stats.sh` on that folder gave counts and exit 0. `stats.sh -- <dir>` prints the usage line and exits 1, unlike the three scripts that accept `--`. State folders are absolute paths under `~/.save-point`, so a leading `--` is not expected there, and it is noted and not changed.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` was not touched (it does not exist here).
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
