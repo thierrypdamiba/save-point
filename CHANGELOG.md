@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 247: a two hundred and fourth audit pass found no defect. Docs only.
 - Roadmap item 246: `stats.sh` now reads `savepoint.md` and `recall.md` files that start with a byte-order mark. Before, the first entry was left out of the HUD totals. Files without a mark give the same output. 1 new check group in `scripts/test-stats.sh`.
 - Roadmap item 245: a one hundred and eighty-seventh audit pass found no defect. Docs only.
 - Roadmap item 244: the recall hook exits 0 and stays quiet when a `recall.md` or `profile.md` cannot be read. Before, it exited 2, which blocks the prompt.
