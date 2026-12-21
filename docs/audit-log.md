@@ -1195,3 +1195,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` does not exist here and was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and eighth pass that found no defect (no change)
+- What was tried on 2026-12-21: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All 21 `scripts/test-*.sh` run with `sh` (0 failed) and all 13 `scripts/check-*.sh` exit 0. No roadmap item was ready and no `auto/` pull request was open, so this was a fresh audit. New angle: `stats.sh` on an empty folder (zero totals, exit 0), `hash-answer.sh` with empty input and with a missing file, `hash-source.sh` with a folder and with no arguments, `derive-repo-id.sh` on a missing path, and `check-due.sh` with empty input. Each gave a clear message or the expected output, with exit 1 for the refusals.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The CI shell steps were not run as a whole here. The real `~/.save-point` does not exist here and was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
