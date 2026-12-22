@@ -1237,3 +1237,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` does not exist here and was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and fifteenth pass that found no defect (no change)
+- What was tried on 2026-12-22: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` files were run once each: 34 ran, 34 passed, 0 failed. No roadmap item was ready and no `auto/` pull request was open, so this was a fresh audit. New angle: `save-point/scripts/hash-answer.sh` with odd input, and `install.sh` with bad flags, in a temp HOME. Empty input and a NUL byte are refused with exit 1. CRLF and LF text give the same hash. A trailing newline does not change the hash. `install.sh --bogus` and `--ref` with no value print a clear error. `--dry-run --uninstall` on an empty HOME removes nothing and says so. No defect.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` does not exist here and was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
