@@ -1225,3 +1225,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` does not exist here and was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and thirteenth pass that found no defect (no change)
+- What was tried on 2026-12-22: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` files were run once each: 34 ran, 34 passed, 0 failed. No roadmap item was ready and no `auto/` pull request was open, so this was a fresh audit. New angle: `check-due.sh` with impossible calendar dates in a temp state folder. `next_due_at: 2020-02-31T00:00:00Z` printed nothing and exited 0. `last_prompt_at: 2026-02-30T00:00:00Z` and `flow_until: 2099-13-45T00:00:00Z` were read as unset, so a due repository still nudged (exit 0), the same as the control run.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` does not exist here and was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
