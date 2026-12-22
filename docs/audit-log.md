@@ -1219,3 +1219,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` does not exist here and was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and twelfth pass that found no defect (no change)
+- What was tried on 2026-12-22: `mcp-server` `npm ci`, `npm run check` and `npm test` (18 of 18). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` files were run once each: 34 ran, 34 passed, 0 failed. No roadmap item was ready and no `auto/` pull request was open, so this was a fresh audit. New angle: `derive-repo-id.sh` on 11 remote shapes. SSH and HTTPS forms, upper case, a trailing slash and a trailing `.git` all gave `github.com/acme/api` and the same id. Credentials in a URL were dropped. A port was dropped, a path remote and a `file://` remote gave the path, and a repository with only an `upstream` remote used it. A URL with a query string keeps the query in the id, which no real remote has.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` does not exist here and was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
