@@ -1255,3 +1255,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` does not exist here and was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and eighteenth pass that found no defect (no change)
+- What was tried on 2026-12-22: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 34 `scripts/test-*.sh` and `scripts/check-*.sh` files were run once each: 34 ran, 34 passed, 0 failed. No roadmap item was ready and no `auto/` pull request was open, so this was a fresh audit. New angle: speed of `check-due.sh` with 500 repository folders, each with an overdue `recall.md`, in a temp state folder. It exited 0 in about 0.6 seconds and printed nothing, since the default cross repository setting is off for a prompt outside those repositories. The hook runs on every prompt, and this cost is small.
+- Not tried: macOS, and the same run with cross repository recall turned on. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` does not exist here and was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
