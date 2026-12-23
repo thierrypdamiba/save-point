@@ -1321,3 +1321,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and twenty-ninth pass that found no defect (no change)
+- What was tried on 2026-12-23: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` files ran once each: 21 ran, 21 passed, 0 failed. All `scripts/check-*.sh` files ran once each and exited 0. No roadmap item was ready and no `auto/` pull request was open. New angle: `reschedule.sh` and the other skill scripts with no input, extra arguments, padded numbers, empty or oversized intervals. Each gave a usage line or a plain error. `1,,3` and `1,3,` are read as `1, 3` (empty entries dropped), which is lenient but harmless. `--help` on the skill scripts is read as a file or persona name and gives a plain error.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched (it does not exist here).
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
