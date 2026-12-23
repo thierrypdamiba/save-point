@@ -1303,3 +1303,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and twenty-sixth pass that found no defect (no change)
+- What was tried on 2026-12-23: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` files ran once each: 21 ran, 21 passed, 0 failed. All `scripts/check-*.sh` files ran once each and exited 0. No roadmap item was ready and no `auto/` pull request was open. New angle: the installer with a `HOME` that ends in a slash, then `--uninstall`, then `--version`, then an empty host argument. Install and uninstall exited 0, the skill folder was removed, `--version` printed 0.12.0, and the empty host gave `unknown host:` and exit 1.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
