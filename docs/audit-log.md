@@ -1339,3 +1339,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched (it does not exist here).
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and thirty-second pass that found no defect (no change)
+- What was tried on 2026-12-23: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` files ran once each: 21 ran, 21 passed, 0 failed. All 13 `scripts/check-*.sh` files ran once each and exited 0. New probe: `install.sh --dry-run` with a `HOME` path that contains a space and no host folders. It wrote nothing and told the user to name a host. No roadmap item was ready and no `auto/` pull request was open.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched (it does not exist here).
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
