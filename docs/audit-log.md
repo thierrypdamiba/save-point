@@ -1381,3 +1381,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and thirty-ninth pass that found no defect (no change)
+- What was tried on 2026-12-24: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. New probe: `check-due.sh` with an empty environment and a `recall.md` whose `stage` line uses a tab after the colon. It exited 0 and stayed quiet. `stats.sh` ran on the same folder and exited 0. I did not compare the stage it read, so this probe shows no crash and nothing more.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
