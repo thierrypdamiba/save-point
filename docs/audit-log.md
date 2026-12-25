@@ -1417,3 +1417,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and forty-fifth pass that found no defect (no change)
+- What was tried on 2026-12-25: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. `sh -n` on `install.sh` and the 7 skill scripts: clean. Probe: `reschedule.sh` with no arguments, a bad stage (`08`, `+1`, `-1`), a bad importance (`05`), an upper case quality, and interval lists `1e3`, `1,,3`, `,1,3,`, `0,1`, `3,3` and nine entries. Bad input gave one usage or reason line and exit 1. Lists with empty entries were normalized to `1, 3` and exit 0, as the header comment allows ("commas, spaces, or both"). No defect.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
