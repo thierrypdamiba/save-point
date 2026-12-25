@@ -1465,3 +1465,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched (it does not exist here).
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and fifty-third pass that found no defect (no change)
+- What was tried on 2026-12-25: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. `sh -n` on `install.sh` and the 7 skill scripts: clean. Probe in a temporary directory: `hash-source.sh` on a symbolic link to a file, with and without `--snapshot`. It hashed the target's bytes and the snapshot held the same bytes (mode 0600, folder 0700). `reschedule.sh` and `check-persona.sh` with no or wrong arguments print one usage line.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched (it does not exist here).
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
