@@ -1519,3 +1519,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and sixty-second pass that found no defect (no change)
+- What was tried on 2026-12-26: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. Probe: `install.sh claude` as user 65534 into a HOME it could not enter (the probe was flawed: the temp folder was root-only). It exited 1 with `error: could not write the new install for Claude Code; the existing install was left as it was`, after some raw `mkdir` and `rm` lines, and left nothing behind. `install.sh claude --bogus` is refused with the documented message. No defect.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
