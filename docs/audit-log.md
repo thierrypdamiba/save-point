@@ -1741,3 +1741,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and ninety-ninth pass that found no defect (no change)
+- What was tried on 2026-12-29: `mcp-server` `npm ci`, `npm run check` (clean), `npm test` (18 of 18) and `npm audit` (0 vulnerabilities). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. Probes in a temp HOME: `install.sh claude` into a new HOME installed version 0.12.0 and registered the hook, exit 0. `--ref v0.9.0 --version` printed 0.12.0 (the version of the checkout, as documented). `install.sh claude --uninstall` was refused with a plain message. The read-only HOME case could not be tested because this session runs as root.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
