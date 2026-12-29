@@ -1771,3 +1771,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: three hundred and fourth pass that found no defect (no change)
+- What was tried on 2026-12-29: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. Installer probes in a temp HOME: options after the host were refused with a plain message. `--dry-run claude` and `--uninstall --dry-run codex` wrote nothing. `--ref` with no value and `--ref=` were refused. No defect. The installer's own messages use em dashes. That is shipped output, not new prose, so it was left alone.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
