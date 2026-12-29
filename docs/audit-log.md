@@ -1735,3 +1735,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched (it does not exist here).
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: two hundred and ninety-eighth pass that found no defect (no change)
+- What was tried on 2026-12-29: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. Probes in a temp HOME: `install.sh --uninstall` with nothing installed said so and exited 0. A second Goose install replaced the first and exited 0. `--uninstall --dry-run codex` with nothing installed exited 0 and removed nothing. A misspelled host (`claud`) exited 1 with a plain line. The recall hook with a relative `SAVE_POINT_HOME` and with JSON on stdin exited 0 and printed nothing. No defect.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
