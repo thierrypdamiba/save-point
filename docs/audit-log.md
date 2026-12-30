@@ -1861,3 +1861,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: three hundred and nineteenth pass that found no defect (no change)
+- What was tried on 2026-12-30: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. Probes: `stats.sh` on a missing folder, `hash-answer.sh` with empty input, `hash-answer.sh` on `a` with LF and with CRLF (same digest), `reschedule.sh --check-intervals '1, 3 7'` (printed `1, 3, 7`), `check-persona.sh 'Bad Name'` (refused, exit 1), and `check-due.sh` with `HOME` set to a missing folder (exit 0, no output). All behaved as documented. No defect.
+- Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched (it does not exist here).
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
