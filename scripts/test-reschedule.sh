@@ -39,7 +39,7 @@ expect "1 90" 0 solid false 3 "45, 90"
 test "$(sh save-point/scripts/reschedule.sh --check-intervals '1 3 7 14 90')" = "1, 3, 7, 14, 90"
 test "$(sh save-point/scripts/reschedule.sh --check-intervals ' 1,3 , 7')" = "1, 3, 7"
 test "$(sh save-point/scripts/reschedule.sh --check-intervals '1 2 3 4 5 6 7 8')" = "1, 2, 3, 4, 5, 6, 7, 8"
-for bad in '' '7 3 1' '1 1 7' '0 7' '1.5 7' '-1 7' '07 9' 'soon later' '*' '1 2 3 4 5 6 7 8 9' '1 4000' '99999999999999999999'; do
+for bad in '' '7 3 1' '1 1 7' '0 7' '1.5 7' '-1 7' '07 9' 'soon later' '*' '1 2 3 4 5 6 7 8 9' '1 4000' '99999999999999999999' '1,,2' '1,2,' ',1,2' '1, ,2' ','; do
   if out=$(sh save-point/scripts/reschedule.sh --check-intervals "$bad" 2>/dev/null); then echo "FAIL illegal list accepted: '$bad'"; exit 1; fi
   test -z "$out" || { echo "FAIL illegal list printed a value: '$bad'"; exit 1; }
   sh save-point/scripts/reschedule.sh --check-intervals "$bad" 2>&1 | grep -q '^invalid intervals: ' || { echo "FAIL no reason given for: '$bad'"; exit 1; }

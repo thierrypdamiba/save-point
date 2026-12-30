@@ -749,6 +749,12 @@ Audit passes that found no defect are in `docs/audit-log.md`. Add a new one ther
 - How to verify: `sh scripts/test-repo-id.sh` passes with three new credential cases. On the old script it fails with `FAIL credentials kept for https://user:p@ss@github.com/Octo/API.git: ss@github.com/octo/api`.
 - Size: small. Status: done (dev, see CHANGELOG). Ids change only for remotes of that malformed shape, where they were wrong. Ordinary ids are unchanged. Evals not run in this environment.
 
+### 255. Interval lists must refuse an empty entry
+- What to change: `reschedule.sh --check-intervals '1,,2'`, `'1,2,'` and `',1,2'` were accepted and printed `1, 2`, so the empty entry was dropped without a word. SKILL.md says an illegal list is refused and never repaired by dropping an entry. The script now refuses a list with an empty entry, a leading comma or a trailing comma. Lists with spaces, commas or both, as before, give the same output. Found in a fresh audit by feeding odd lists to the script.
+- Who benefits: a person who types or hand-edits `recall_intervals` with a stray comma, who would otherwise store a list they did not write.
+- How to verify: `sh scripts/test-reschedule.sh`. 5 new bad lists. The first fails on the old script (`FAIL illegal list accepted: '1,,2'`).
+- Size: small. Status: done (dev, see CHANGELOG). A hand-edited `recall_intervals` with a stray comma now counts as the default, as SKILL.md says for any illegal list. Default intervals are unchanged. Evals not run in this environment.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.
