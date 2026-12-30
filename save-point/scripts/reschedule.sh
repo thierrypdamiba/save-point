@@ -26,6 +26,11 @@ usage() {
 
 # parse_intervals <list> -> the days, space-separated, on stdout; or the reason on stderr and status 1.
 parse_intervals() {
+  # An empty entry between commas, or a comma at either end, is not a whole number of days.
+  # Refuse it; do not repair the list by dropping the entry.
+  case $(printf '%s' "$1" | tr -d ' \t') in
+    ,*|*,|*,,*) echo "invalid intervals: '$1' has an empty entry; give whole numbers of days with no gaps between commas" >&2; return 1 ;;
+  esac
   set -f
   # shellcheck disable=SC2046
   set -- $(printf '%s' "$1" | tr ',' ' ')
