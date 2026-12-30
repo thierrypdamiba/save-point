@@ -1801,3 +1801,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: three hundred and ninth pass that found no defect (no change)
+- What was tried on 2026-12-30: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. `derive-repo-id.sh` was probed with six remote shapes: userinfo with an encoded password and a trailing slash, `ssh://` with a port, scp style without `.git`, `file://`, and a remote with a query string or a fragment. The first three give the same id, `file://` gives the path. A remote with `?x=1` or `#frag` keeps that suffix in the id, so it differs from the plain URL. Git hosts do not hand out such remotes in normal use, and a change would alter repo ids that study records may already hold, so nothing was changed.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
