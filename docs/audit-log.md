@@ -1789,3 +1789,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: three hundred and seventh pass that found no defect (no change)
+- What was tried on 2026-12-30: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. Probes in a temp HOME: `install.sh --dry-run` with no host, with an unknown option, and with an option after the host gave plain errors. `stats.sh` on the repository folder it expects ran. `check-due.sh` on a state folder with a profile and no due items stayed quiet and exited 0. `derive-repo-id.sh` on a malformed scp-style remote exited 1 with a plain message.
+- Not tried: macOS. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
