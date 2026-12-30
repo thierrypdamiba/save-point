@@ -743,6 +743,12 @@ Audit passes that found no defect are in `docs/audit-log.md`. Add a new one ther
 - How to verify: `sh scripts/test-stats.sh` prints `stats: BOM case passed`. On the old script the new check fails with `FAIL BOM: missing 'closes: 2'`.
 - Size: small. Status: done (dev, see CHANGELOG). Not run on macOS (the awk escape `\357` is read by gawk and mawk here). Evals not run in this environment.
 
+### 247. Repository id must drop credentials that hold an unencoded @
+- What to change: found in a fresh audit by running `derive-repo-id.sh` on odd remotes. `https://user:p@ss@github.com/Acme/Repo.git` gave `ss@github.com/acme/repo`. SKILL.md says to drop any credentials. The script stripped only up to the first `@`, so part of the password stayed in the canonical string (which is written to state files) and the id differed from the same repository cloned without credentials. Now the script strips userinfo up to the last `@` of the authority. Not changed: a password with an unencoded `/` (the URL is ambiguous).
+- Who benefits: a person who cloned with a token in the URL, and anyone who shares `~/.save-point` or pastes state files in an issue.
+- How to verify: `sh scripts/test-repo-id.sh` passes with three new credential cases. On the old script it fails with `FAIL credentials kept for https://user:p@ss@github.com/Octo/API.git: ss@github.com/octo/api`.
+- Size: small. Status: done (dev, see CHANGELOG). Ids change only for remotes of that malformed shape, where they were wrong. Ordinary ids are unchanged. Evals not run in this environment.
+
 ## Needs the owner
 
 1. Releases. Version is 0.12.0 but the latest tag is v0.9.0. Decide whether to tag a release from main, and who owns the changelog on release.

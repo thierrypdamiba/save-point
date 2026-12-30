@@ -47,18 +47,24 @@ if [ -n "$doc" ]; then
 elif [ -z "$url" ]; then
   canonical="$root"   # no remotes: absolute resolved path, verbatim
 else
-  canonical=$(printf '%s' "$url" | awk '{
+  canonical=$(printf '%s' "$url" | awk '
+  function strip_userinfo(s,   a, i, auth) {
+    a = index(s, "/"); auth = (a > 0) ? substr(s, 1, a - 1) : s
+    for (i = length(auth); i > 0; i--) if (substr(auth, i, 1) == "@") return substr(s, i + 1)
+    return s
+  }
+  {
     u = $0
     if (u ~ /^[A-Za-z][A-Za-z0-9+.-]*:\/\//) {
       sub(/^[A-Za-z][A-Za-z0-9+.-]*:\/\//, "", u)          # scheme
-      sub(/^[^\/@]*@/, "", u)                              # userinfo
+      u = strip_userinfo(u)                                # userinfo, up to the last @ of the authority
       slash = index(u, "/"); colon = index(u, ":")         # :port after host
       if (colon > 0 && (slash == 0 || colon < slash)) {
         port = (slash > 0) ? substr(u, colon + 1, slash - colon - 1) : substr(u, colon + 1)
         if (port ~ /^[0-9]+$/) u = substr(u, 1, colon - 1) ((slash > 0) ? substr(u, slash) : "")
       }
     } else {
-      sub(/^[^\/@]*@/, "", u)                              # userinfo
+      u = strip_userinfo(u)                                # userinfo
       sub(/:/, "/", u)                                     # SCP form: first colon becomes a slash
     }
     while (u ~ /\/$/ || u ~ /\.git$/) { sub(/\/+$/, "", u); sub(/\.git$/, "", u) }

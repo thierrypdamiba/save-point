@@ -15,6 +15,14 @@ for url in 'https://GitHub.com/Octo/API.git' 'git@github.com:octo/api.git' 'ssh:
   test "$canonical" = "github.com/octo/api" || { echo "FAIL canonical for $url: $canonical"; exit 1; }
   test "$id" = "540b016418280e51939c" || { echo "FAIL id for $url: $id"; exit 1; }
 done
+# Credentials must be dropped in full, even when the password holds an unencoded @.
+for url in 'https://user:p@ss@github.com/Octo/API.git' 'https://tok@github.com/octo/api' 'user:p@ss@github.com:octo/api.git'; do
+  d=$(mktemp -d)
+  git -C "$d" init -q
+  git -C "$d" remote add origin "$url"
+  canonical=$(sh save-point/scripts/derive-repo-id.sh "$d" | head -1)
+  test "$canonical" = "github.com/octo/api" || { echo "FAIL credentials kept for $url: $canonical"; exit 1; }
+done
 d=$(mktemp -d)
 git -C "$d" init -q
 sh save-point/scripts/derive-repo-id.sh "$d" | head -1 | grep -q '^/' || { echo "FAIL no-remote case"; exit 1; }
