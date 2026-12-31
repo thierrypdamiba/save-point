@@ -1891,3 +1891,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: three hundred and twenty-fourth pass that found no defect (no change)
+- What was tried on 2026-12-31: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. Probes in a new temp HOME: `hash-answer.sh` on `a` with no newline, one newline and extra newlines (same digest each time), and `reschedule.sh --check-intervals` on `0`, `3,1`, `1,,3`, `1 2`, `-1`, `1.5` and a 20 digit number (all refused with a plain reason except `1 2`, which printed `1, 2`). `install.sh --dry-run all` in an empty HOME named the hosts to pick and wrote nothing. All behaved as documented. The temp HOME stayed empty.
+- Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
