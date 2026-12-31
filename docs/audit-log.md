@@ -1885,3 +1885,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: three hundred and twenty-third pass that found no defect (no change)
+- What was tried on 2026-12-31: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. Probes in a new temp HOME: `hash-answer.sh` on `a` (known digest), `stats.sh` on a missing folder (plain error, exit 1), `stats.sh` on a one entry file with a byte-order mark (counted as stage 3), `install.sh --dry-run goose` and `--dry-run all` (nothing written), `install.sh codex extra` (refused), `derive-repo-id.sh` in a new git folder, `check-due.sh` on a due repository, `reschedule.sh` with no arguments (usage, exit 0 from the pipe).
+- Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
