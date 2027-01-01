@@ -1969,3 +1969,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: three hundred and thirty-seventh pass that found no defect (no change)
+- What was tried on 2027-01-01: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. New probes in a temp HOME: `install.sh claude` into a read-only skills folder (ran as root, so the mode was ignored and the install worked), an empty `settings.json` (hook registered, exit 0), and `{"hooks":{"UserPromptSubmit":null}}` (file left as it was, plain note to register by hand, exit 0). One probe was set up wrongly (a directory where an earlier install had made the file), so it shows nothing.
+- Not tried: macOS, shellcheck (not installed here), a non-root read-only folder. Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
