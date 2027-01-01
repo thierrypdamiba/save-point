@@ -1939,3 +1939,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: the `claude` command is present but no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: three hundred and thirty-second pass that found no defect (no change)
+- What was tried on 2027-01-01: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test`. All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. New probes in a temp folder: `stats.sh` on a folder of empty `recall.md` and `savepoint.md` (all zeros, exit 0), `reschedule.sh` with no arguments (usage), `check-persona.sh` with an empty name and with `custom` and no text (each a plain line), and `hash-answer.sh` on an answer of only spaces, only a tab, and only `>` plus spaces. Those three print a digest and exit 0, because the script refuses only input that is empty after cleanup, not blank text. That is a judgment call, not a defect: the digest is not the well known empty one, and a blank answer cannot be told from a real one by the script. Left as is.
+- Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
