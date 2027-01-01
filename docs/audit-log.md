@@ -1933,3 +1933,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: three hundred and thirty-first pass that found no defect (no change)
+- What was tried on 2027-01-01: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. New probes in a temp HOME: `install.sh --version` (printed 0.12.0, exit 0) and `install.sh --uninstall --dry-run claude` on an empty HOME (said nothing to remove, exit 0, HOME stayed empty).
+- Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: the `claude` command is present but no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
