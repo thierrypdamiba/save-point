@@ -2005,3 +2005,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: three hundred and forty-third pass that found no defect (no change)
+- What was tried on 2027-01-02: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. New probes with an empty temporary home: `check-persona.sh` with an empty string, bare `custom`, a two line value and two arguments each gave one plain `invalid persona` line and exit 1. `check-due.sh` with stdin closed and with empty stdin exited 0 and printed nothing. `reschedule.sh` with no arguments printed usage and exited 1. Nothing was written to the home folder.
+- Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
