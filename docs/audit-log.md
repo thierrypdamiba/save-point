@@ -2011,3 +2011,9 @@ Passes that probed Save Point and found no defect. They moved here from `ROADMAP
 - Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
 - Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
 - Size: small. Status: done.
+
+### Audit note: three hundred and forty-fourth pass that found no defect (no change)
+- What was tried on 2027-01-02: `mcp-server` `npm ci`, `npm run check` (clean) and `npm test` (18 of 18). All 21 `scripts/test-*.sh` and 13 `scripts/check-*.sh` files ran once each: 34 ran, 34 passed, 0 failed. New probes in a temp home: `install.sh --uninstall` with nothing installed said so, exited 0 and wrote nothing. `derive-repo-id.sh` gave one id for five spellings of one remote (scp style, `ssh://` with a port, trailing slash, upper case host, no `.git`). `hash-source.sh` on a directory gave a plain error and exit 1. `hash-source.sh` on a file whose name holds a newline prints the name across two lines. That is legal but odd, and no caller is known to produce it, so no change.
+- Not tried: macOS, shellcheck (not installed here). Evals not run in this environment: no scenario relates to this note. The real `~/.save-point` was not touched.
+- Who benefits: the next maintainer. Verify: not applicable. See Needs the owner 19 about run frequency.
+- Size: small. Status: done.
