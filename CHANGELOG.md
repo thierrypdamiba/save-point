@@ -5,6 +5,7 @@ Newest first. This file follows the idea of Keep a Changelog. Anything on `dev` 
 ## Unreleased
 
 ### Changed
+- Roadmap item 257: a three hundred and forty-third audit pass found no defect. Docs only.
 - Roadmap item 256: a three hundred and thirty-fourth audit pass found no defect. Docs only.
 - Roadmap item 255: `reschedule.sh` now refuses an interval list with an empty entry (`1,,2`, `1,2,`, `,1,2`). Before, it dropped the empty entry and used the rest, which SKILL.md says never to do. Valid lists give the same output. 5 new bad lists in `scripts/test-reschedule.sh`.
 - Roadmap item 254: a two hundred and eightieth audit pass found no defect. Docs only.
